@@ -3,7 +3,7 @@ Contributors: galdub, tomeraharon
 Tags: whatsapp, facebook messenger, click to chat, chat, chat button, call now button
 Requires at least: 3.1
 Tested up to: 4.9.8
-Stable tag: 1.1
+Stable tag: 1.1.1
 Plugin URI: https://chaty.app
 
 Chat with your website visitors via their favorite channels.
@@ -11,14 +11,18 @@ Show a chat button on the bottom of your site and communicate with your customer
 
 == Description ==
 
-Chat with your website visitors via their favorite channels.
-Show a chat button on the bottom of your site and communicate with your customers.
+<strong>Chat with your website visitors via their favorite channels.
+Show a chat button on the bottom of your site and communicate with your customers.</strong>
 
 * Get more leads and calls
 * Improve your customer support
 * Direct customers to your store's location
 
-[youtube  https://www.youtube.com/watch?v=rCyl93U9LRs]
+= The ultimate click to chat and call now button =
+Are you looking for a chat button or a click to call button? Want to make it easier for your potential customers to contact you via Facebook Messenger or Telegram?
+
+Chaty is the perfect chat plugin for you! With Chaty you can display call widget, Whatsapp button, email button, SMS button, Google Maps button, Vkontakte button, Line.me button, Viber button and other chat widgets.
+
 
 = Choose from 16 different channels =
 WhatsApp chat
@@ -43,30 +47,29 @@ Launch a Poptin popup
 2. Select the location of the widget (bottom left/right)
 3. Add a  custom Call-To-Action beside your widget
 4. Choose between 7 different colors
+5. You decide if you want to show the widget on mobile & desktop, or both!
 
 = What do you get in the Pro plan? =
-Unlock the Pro features for only $2.39/month (paid annually).
+Unlock the Pro features for only $28.68/year
 You will get all the features of the free plan, plus:
 1. Show all the channels you want at the same time (16)
 2. Customize the chat button widget color with HEX code
 3. Change the location of the widget on the screen by the pixel
 4. Remove the "Get widget" link on the chat button
-
+5. Coming soon!! - new chat buttons designs and the ability to display different channels on different devices (desktop and mobile) & change widget size
 
 = How does each channel work? =
 * WhatsApp chat - add your phone number and once the visitors click on the WhatsApp chat button, WhatsApp chat interface will be launched. On desktop it will launch desktop WhatsApp web interface, and on mobile it will launch the WhatsApp app conversation window.
 
-
 * Facebook Messenger - add the link to your Facebook business page (fan page), and once the visitors click on the Facebook Messenger button, a chat window will appear and they will be able to send you a message. You will get the message into your Facebook page inbox.
 
-
-* Email - add your business email, and once the visitors click on the email button, their email client will be launched. For example Gmail or Outlook. 
+* Email - add your business email, and once the visitors click on the email button, their email client will be launched. For example Gmail or Outlook.
 
 * SMS - add your phone number, and let your visitors send you a direct SMS via their mobile devices.
 
-* Snapchat - add your Snapchat username and let your visitors find you easily on Snapchat.
+* Snapchat - is a multimedia messaging app used globally. Snapchat lets you talk with your friends, view live stories from around the world, and explore news. Add your Snapchat username and let your visitors find you easily on Snapchat.
 
-* Skype - add your Skype username and let your visitors call and message you easily via Skype.
+* Skype - Skype is a telecommunications app that provides free online voice calls, video chat calls, messaging, affordable international calling to mobiles or landlines. Add your Skype username and let your visitors call and message you easily via Skype.
 
 * Vkontakte -  is a russian online social network. Vkontakte is available in a few languages and it is very popular among Russian-speaking users. Add you Vkontakte username and let your visitors contact you directly through the app.
 
@@ -74,9 +77,10 @@ You will get all the features of the free plan, plus:
 
 * Telegram - is a instant messaging and voice over IP app developed by Telegram Messenger LLP. Add your Telegram username and let your visitors contact your directly via Telegram app.
 
-* Line - Line is a free app for instant communications on desktop and mobile devices. With Line you can send texts, images, video and audio, and conduct free VoIP conversations and video conferences. Add your Line URL and let your visitors contact you easily via Line app.
+* Line.me - Line is a free app for instant communications on desktop and mobile devices. With Line you can send texts, images, video and audio, and conduct free VoIP conversations and video conferences. Add your Line URL and let your visitors contact you easily via Line app.
 
-* WeChat - is a Chinese multi-purpose messaging, social media and mobile payment app. Add your WeChat User ID and let your visitors message you directly via WeChat.
+* WeChat - is a Chinese multi-purpose messaging, social media and mobile payment app. Add your WeChat User ID and let your visitors search for you easily WeChat app.
+
 
 * Viber - is a cross-platform instant messaging and voice over IP app. Add your phone number and let you visitors call you and message your via the Viber chat button. 
 
@@ -87,8 +91,6 @@ You will get all the features of the free plan, plus:
 * Link to an external channel/contact page - add a link to any web-page you want (for example, contact page) and drive more visitors to get in touch with you.
 
 * Launch a Poptin popup - add a ‘direct link’ of your popup from your Poptin.com account, and launch a popup with a contact form when the visitor clicks on the button.
-
-Chaty is a great chat plugin alternative to Whatshelp, Call Now Button, Call Now Icon, Quick Call Button, Lead Call Buttons, WhatsApp me, Excitel, Facebook Messenger Chat For WordPress, Fast Live Chat, Live Chat with Facebook Messenger, Zotabox, GetSiteControl, Mobile Call Now, and more. 
 
 == Installation ==
 1. Install and activate Chaty plugin on your WordPress website
@@ -109,9 +111,11 @@ Yes! Just choose the Phone icon and add your phone number.
 = I don’t see the widget on my site, what should I do? =
 Please make sure you’ve chosen at least one channel and clicked on the “SAVE CHANGES” button.
 
+= How do I activate my pro plan? =
+Once you've purchased your pro plan, go to the Chaty plugin page on your website, and click on the "Enter Token" button. Fill out your token and click on the "Upgrade Now" button.
+
 == Screenshots ==
 
-1. Add live chat widgets to your site with ease
-2. Choose from a variety of click to chat channels
-3. Add a custom call-to-action message to your widget
-4. All the popular click to chat channels included in the free plan
+1. Choose from a variety of click to chat channels
+2. Add a custom call-to-action message to your widget
+3. All the popular click to chat channels included in the free plan

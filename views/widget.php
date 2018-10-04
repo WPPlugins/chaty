@@ -25,7 +25,7 @@
     "color":"<?php echo ($bg_color) ? $bg_color : '#A886CD'; ?>",
     "cta":"<?php
       if(get_option('cht_cta')){
-             $cta =nl2br(get_option('cht_cta'));
+             $cta =nl2br(htmlspecialchars(addslashes(get_option('cht_cta'))));
              echo str_replace(array("\r","\n"),"",$cta);
       }  ?>",
     "link_active":"<?php echo get_option('cht_credit') ?>",

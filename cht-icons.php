@@ -5,7 +5,7 @@
   Description: Chat with your website visitors via their favorite channels. Show a chat icon on the bottom of your site and communicate with your customers.
   Author: Chaty
   Author URI: https://chaty.app
-  Version: 1.1
+  Version: 1.1.1
   License: GPL2
 */
 
