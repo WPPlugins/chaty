@@ -9,7 +9,7 @@
             <div>
                 <label class="switch">
                     <span class="switch__label"><?php _e('Off', CHT_OPT);?></span>
-                    <input type="checkbox" name="cht_active" value="1" <?php echo (!empty(get_option('cht_active'))) ? 'checked' : ''; ?>>
+                    <input data-gramm_editor="false" type="checkbox" name="cht_active" value="1" <?php echo (!empty(get_option('cht_active'))) ? 'checked' : ''; ?>>
                     <span class="switch__styled"></span>
                     <span class="switch__label"><?php _e('On', CHT_OPT);?></span>
                 </label>

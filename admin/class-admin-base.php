@@ -126,6 +126,7 @@ class CHT_Admin_Base
 
         if (self::$response == null || self::$checked_token == false) {
              self::$response = wp_remote_request('https://go.chaty.app/api/is-pro-account-check?domain='.$this->get_site().'&token='.$token);
+//             self::$response = wp_remote_request('https://dev.chaty.app/public/api/is-pro-account?domain='.$this->get_site().'&token='.$token);
         }
         $body = null;
         if(empty(self::$response->errors)){
@@ -353,21 +354,19 @@ class CHT_Admin_Base
     {
         if(get_option('cht_cta')){
             $res = [];
-            $cta =nl2br(htmlspecialchars(addslashes(get_option('cht_cta'))));
-            $lines = explode("\n", $cta);
-            foreach ($lines as $index => $line) {
-                $line = str_replace(array("\r","\n", "<br />"),"",$line);
-                $words = explode(' ', $line);
-                $res[$index] = $words[0] . ' ';
-                for($i = 1; $i<count($words); $i++) {
-                    if (strlen($res[$index]) + strlen($words[$i]) > 25) {
-                        break;
-                    }
-                    $res[$index] .= $words[$i] . ' ';
+            $str = str_replace(array("\n", "\r"), "", get_option('cht_cta'));
+            $words = explode(" ", $str);
+
+            $line = 0;
+            for($i=0; $i<count($words); $i++) {
+                $res[$line] .= htmlspecialchars($words[$i], ENT_QUOTES)." ";
+                if ($i == count($words)-1) break;
+                if (mb_strlen($res[$line]) + mb_strlen($words[$i+1]) > 26) {
+                    $line++;
                 }
-                $res[$index] = substr($res[$index], 0, 25);
             }
-            return implode('</br>', $res);
+
+            return trim(implode('</br>', $res));
         }
         return '';
     }

@@ -122,11 +122,11 @@
         </div>
     </div>
     <div class="switch-preview">
-        <input type="radio" id="previewDesktop" name="switchPreview" class="js-switch-preview switch-preview__input" checked="checked">
+        <input data-gramm_editor="false" type="radio" id="previewDesktop" name="switchPreview" class="js-switch-preview switch-preview__input" checked="checked">
         <label for="previewDesktop" class="switch-preview__label switch-preview__desktop">
             <?php _e('Desktop', CHT_OPT); ?>
         </label>
-        <input type="radio" id="previewMobile" name="switchPreview" class="js-switch-preview switch-preview__input">
+        <input data-gramm_editor="false" type="radio" id="previewMobile" name="switchPreview" class="js-switch-preview switch-preview__input">
         <label for="previewMobile" class="switch-preview__label switch-preview__mobile">
             <?php _e('Mobile', CHT_OPT); ?>
         </label>
@@ -162,7 +162,7 @@
             <?php endforeach; ?>
         <?php endif; ?>
     </div>
-   <input type="text" class="add_slug"
+   <input data-gramm_editor="false" type="text" class="add_slug"
                        name="cht_numb_slug"
                        placeholder="test"
                        value="<?php echo esc_attr(get_option('cht_numb_slug')); ?>"
@@ -198,6 +198,7 @@
                                        class="channels__input"
                                        name="cht_social_<?php echo esc_attr($social['slug']); ?>[value]"
                                        value="<?php echo esc_attr($value['value']); ?>"
+                                       data-gramm_editor="false"
                                 >
                                 <button class="btn-cancel" data-social="<?php echo esc_attr($social['slug']); ?>">
                                     <svg width="14" height="13" viewBox="0 0 14 13" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -214,6 +215,7 @@
                                            data-type="<?php echo str_replace(' ','_',strtolower(esc_attr($this->del_space($social['slug'])))); ?>"
                                            name="cht_social_<?php echo esc_attr($social['slug']); ?>[is_desktop]"
                                            value="checked"
+                                           data-gramm_editor="false"
                                         <?php echo isset($value['is_desktop']) ? $value['is_desktop'] : '' ; ?>
                                     >
                                     <span class="channels__view-txt">Desktop</label>
@@ -225,6 +227,7 @@
                                            data-type="<?php echo str_replace(' ','_',strtolower(esc_attr($this->del_space($social['slug'])))); ?>"
                                            name="cht_social_<?php echo esc_attr($social['slug']); ?>[is_mobile]"
                                            value="checked"
+                                           data-gramm_editor="false"
                                         <?php echo isset($value['is_mobile']) ? $value['is_mobile'] : '' ; ?>
                                     >
                                     <span class="channels__view-txt">Mobile</span>
@@ -249,7 +252,7 @@
                 </svg>
             </div>
 
-            <input type="text" placeholder="<?php _e('Phone number', CHT_OPT);?>">
+            <input data-gramm_editor="false" type="text" placeholder="<?php _e('Phone number', CHT_OPT);?>">
 
             <div class="input-example">
                 <?php _e('For example', CHT_OPT);?>: +1507854875
@@ -316,7 +319,7 @@
             <div class="form-horizontal__item">
                 <label><?php _e('Token number', CHT_OPT); ?>:</label>
                 <div>
-                    <input type="text" placeholder="XXXX-XXXX-XXXX">
+                    <input data-gramm_editor="false" type="text" placeholder="XXXX-XXXX-XXXX">
                 </div>
             </div>
 

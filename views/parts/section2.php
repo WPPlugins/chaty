@@ -273,7 +273,7 @@
         }
       }
             </script>
-        <textarea type="text" class="test_textarea" cols="40" rows="2" name="cht_cta" value="<?php  $cta =nl2br(get_option('cht_cta'));
+        <textarea type="text" data-gramm_editor="false"  class="test_textarea" cols="40" rows="2" name="cht_cta" value="<?php  $cta =nl2br(get_option('cht_cta'));
          echo str_replace(array("\r","\n"),"",$cta); ?>" placeholder="<?php _e('Message us!', CHT_OPT);?>" onkeydown="return limitLines(this, event)"><?php  echo get_option('cht_cta'); ?></textarea>
             </div>
         </div>
@@ -287,7 +287,8 @@
                            class="custom-control-input js-widget-i "
                            value="chat-base"
                            data-type="chat-base"
-                        <?php echo (esc_attr(get_option('widget_icon')) == 'chat-base') ? 'checked' : '' ?>
+                           data-gramm_editor="false"
+                            <?php echo (esc_attr(get_option('widget_icon')) == 'chat-base') ? 'checked' : '' ?>
                     >
                     <i class="icon-chat" data-type="chat-base">
                         <svg version="1.1" id="ch" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="-496 507.7 54 54" style="enable-background:new -496 507.7 54 54;" xml:space="preserve">
@@ -300,12 +301,13 @@
                     </i>
                     <span class="custom-control-label"></span>
                 </label>
-                <label class="custom-control custom-radio">
+                <label class="custom-control custom-radio <?php if(!$this->is_pro()) echo 'easy-modal-open'; ?>" href="#upgrade-modal">
                     <input type="radio"
                            name="widget_icon"
                            class="custom-control-input js-widget-i"
                            value="chat-smile"
                            data-type="chat-smile"
+                           data-gramm_editor="false"
                         <?php echo (esc_attr(get_option('widget_icon')) == 'chat-smile') ? 'checked' : '' ?>
                         <?php if(!$this->is_pro()) echo 'disabled'; ?>
                     >
@@ -325,12 +327,13 @@
                     </i>
                     <span class="custom-control-label"></span>
                 </label>
-                <label class="custom-control custom-radio">
+                <label class="custom-control custom-radio <?php if(!$this->is_pro()) echo 'easy-modal-open'; ?>" href="#upgrade-modal">
                     <input type="radio"
                            name="widget_icon"
                            class="custom-control-input js-widget-i"
                            value="chat-bubble"
                            data-type="chat-bubble"
+                           data-gramm_editor="false"
                         <?php echo (esc_attr(get_option('widget_icon')) == 'chat-bubble') ? 'checked' : '' ?>
                         <?php if(!$this->is_pro()) echo 'disabled'; ?>
                     >
@@ -348,12 +351,13 @@
                     </i>
                     <span class="custom-control-label"></span>
                 </label>
-                <label class="custom-control custom-radio">
+                <label class="custom-control custom-radio <?php if(!$this->is_pro()) echo 'easy-modal-open'; ?>" href="#upgrade-modal">
                     <input type="radio"
                            name="widget_icon"
                            class="custom-control-input js-widget-i"
                            value="chat-db"
                            data-type="chat-db"
+                           data-gramm_editor="false"
                         <?php echo (esc_attr(get_option('widget_icon')) == 'chat-db') ? 'checked' : '' ?>
                         <?php if(!$this->is_pro()) echo 'disabled'; ?>
                     >
@@ -370,7 +374,7 @@
                     </i>
                     <span class="custom-control-label"></span>
                 </label>
-                <label class="custom-control custom-radio" for="uploadInput">
+                <label class="custom-control custom-radio <?php if(!$this->is_pro()) echo 'easy-modal-open'; ?>" href="#upgrade-modal" for="uploadInput">
                     <div class="form-group">
                         <div id="elPreviewImage"></div>
                         <div class="file-loading">
@@ -388,6 +392,7 @@
                                name="widget_icon"
                                class="custom-control-input js-widget-i js-upload"
                                value="chat-image"
+                               data-gramm_editor="false"
                             <?php if(!$this->is_pro()) echo 'disabled'; ?>
                                data-type="chat-image"
                                id="uploadInput"
@@ -440,6 +445,7 @@
                        max="100"
                        name="cht_widget_size"
                        class="widget-size__input"
+                       data-gramm_editor="false"
                        value="<?php  echo esc_attr(get_option('cht_widget_size')) ? esc_attr(get_option('cht_widget_size')) : 54 ; ?>"
                     <?php if(!$this->is_pro()) echo 'disabled'; ?>
                 >
@@ -463,6 +469,7 @@
                         <input type="checkbox"
                                class="custom-control-input"
                                disabled
+                               data-gramm_editor="false"
                         >
                         <span class="custom-control-label"><?php _e('Remove "Get widget" link', CHT_OPT);?> <a class="easy-modal-open" href="#upgrade-modal">(<?php _e('upgrade to pro', CHT_OPT);?>)</a></span>
                     </label>

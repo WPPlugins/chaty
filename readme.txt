@@ -1,9 +1,9 @@
-﻿=== Free WhatsApp, Facebook Messenger, Telegram, Email, Maps, Chat & Call button - Chaty ===
+﻿=== Free WhatsApp, Messenger, Telegram, Email, SMS, Maps, Chat & Call button - Chaty ===
 Contributors: galdub, tomeraharon
 Tags: whatsapp, facebook messenger, click to chat, chat, chat button, call now button
 Requires at least: 3.1
 Tested up to: 4.9.8
-Stable tag: 1.2
+Stable tag: 1.2.1
 Plugin URI: https://chaty.app
 
 Chat with your website visitors via their favorite channels.
@@ -119,9 +119,10 @@ Once you've purchased your pro plan, go to the Chaty plugin page on your website
 
 == Screenshots ==
 
-1. Choose from a variety of click to chat channels
-2. Add a custom call-to-action message to your widget
-3. All the popular click to chat channels included in the free plan
+1. All the popular click to chat channels included in the free plan
+2. Choose from a variety of click to chat channels
+3. Add a custom call-to-action message to your widget
+4. You can also create a single channel widget for click to chat, call and more
 
 == Changelog ==
 
@@ -139,3 +140,6 @@ Once you've purchased your pro plan, go to the Chaty plugin page on your website
 
 = 1.2 =
 Many cool new features including: new widget icons (including custom widget), decide which channels will be displayed on mobile/desktop, and change widget size
+
+= 1.2.1 =
+* Bug fixes
