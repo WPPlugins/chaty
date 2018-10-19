@@ -17,6 +17,7 @@ class CHT_Admin_Base
     protected $token;
     protected static $response = null;
     protected static $checked_token = false;
+    protected $upgrade_slug;
 
 
     public function __construct()
@@ -27,12 +28,14 @@ class CHT_Admin_Base
         $this->socials       = CHT_Social_Icons::get_instance()->get_icons_list();
         $this->colors        = CHT_Social_Icons::get_instance()->get_colors();
         $this->token         = $this->get_token();
+        $this->upgrade_slug  = $this->plugin_slug.'-upgrade';
 
         if ( is_admin() ) { // admin actions
             add_action('admin_menu', array($this, 'cht_admin_setting_page'));
             // Adds all of the options for the administrative settings
             add_action('admin_init', array($this, 'cht_register_inputs'));
             add_action('admin_head', array($this, 'cht_inline_css_admin'));
+            add_action('init', array($this, 'check_page_available'));
         }
         add_action('updated_option', array($this, 'cht_clear_all_caches'));
     }
@@ -97,14 +100,54 @@ class CHT_Admin_Base
             array($this, 'display_cht_admin_page'),
             plugins_url( 'chaty/icon/chaty.svg' )
         );
+
+        add_submenu_page(
+            $this->plugin_slug,
+            __('Settings', CHT_OPT),
+            __('Settings', CHT_OPT),
+            'manage_options',
+            $this->plugin_slug,
+            array($this, 'display_cht_admin_page')
+        );
+
+        $upgrade_page = add_submenu_page(
+            $this->plugin_slug,
+            __('Upgrade to Pro', CHT_OPT),
+            __('Upgrade to Pro', CHT_OPT),
+            'manage_options',
+            $this->upgrade_slug,
+            array($this, 'display_cht_admin_upgrade_page')
+        );
+        add_action( 'admin_print_styles-' . $upgrade_page, array( $this, 'enqueue_styles' ) );
     }
         // Load public-facing style sheet and JavaScript.
         add_action( 'admin_print_styles-' . $this->page, array( $this, 'enqueue_styles' ) );
         add_action( 'admin_print_scripts-' . $this->page, array( $this, 'enqueue_scripts' ) );
     }
 
+    public function check_page_available() {
+        if ($_GET['page'] == $this->upgrade_slug && $this->is_pro() && !$this->data_check()) {
+            wp_redirect(admin_url('admin.php?page=chaty-app'));
+            exit;
+        }
+
+        if ($_GET['page'] == $this->plugin_slug && $this->get_token() && $this->data_has_expired()) {
+            wp_redirect($this->getUpgradeMenuItemUrl());
+            exit;
+        }
+    }
+
+    public function getUpgradeMenuItemUrl() {
+        return admin_url('admin.php?page=chaty-app-upgrade');
+    }
+
+
     public function display_cht_admin_page() {
         include_once CHT_DIR . '/views/admin.php';
+    }
+
+    public function display_cht_admin_upgrade_page() {
+        include_once CHT_DIR . '/views/upgrade.php';
     }
 
     protected function get_token()
@@ -142,6 +185,11 @@ class CHT_Admin_Base
         } else {
             return false;
         }
+    }
+
+    public function data_has_expired()
+    {
+        return strtotime(date('Y-m-d')) > strtotime(date('Y-m-d', strtotime($this->data_activ())));
     }
 
     public function data_activ(){

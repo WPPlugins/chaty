@@ -73,12 +73,12 @@
                         <div class="color-picker-custom">
                             <?php if ($this->is_pro()) : ?>
                                 <div>
-                                <?php
-                                  $os = array("#86CD91", "#A886CD", "#4F6ACA", "#FF6060", "#000", "#EEF075", "#FF95EE");
-                                    if (in_array($color, $os)) {
-                                      $color = '';
-                                    }
-                                ?>
+                                    <?php
+                                      $os = array("#86CD91", "#A886CD", "#4F6ACA", "#FF6060", "#000", "#EEF075", "#FF95EE");
+                                        if (in_array($color, $os)) {
+                                          $color = '';
+                                        }
+                                    ?>
                                     <?php if($color): ?>
                                         <div class="circle" style="background-color: <?php echo $color;?> ">
 
@@ -91,20 +91,23 @@
                                 <div>
                                     <input type="input" name="cht_custom_color" placeholder="HEX code: #ffffff"
                                            value="<?php echo $color; ?>"
-                                    >
+                                    />
                                     <button class="btn-red">Ok</button>
                                 </div>
                             <?php else : ?>
 
-                                <div><div class="circle">?</div><?php _e('Custom color', CHT_OPT);?> <a class="easy-modal-open" href="#upgrade-modal"> (<?php _e('upgrade to pro', CHT_OPT);?>)</a>
-
-
+                                <div>
+                                    <div class="circle">?</div>
+                                    <?php _e('Custom color', CHT_OPT);?>
+                                    <a target="_blank" href="<?php echo $this->getUpgradeMenuItemUrl();?>">
+                                        (<?php _e('upgrade to pro', CHT_OPT);?>)
+                                    </a>
                                 </div>
 
                                 <div>
                                   <input type="input" name="cht_custom_colo" placeholder="HEX code: #ffffff"
                                            value="" readonly style="cursor:not-allowed;width: 172px;"
-                                    >
+                                  />
                                     <button class="btn-red"><?php _e('Ok', CHT_OPT);?></button>
                                 </div>
                             <?php endif; ?>
@@ -155,7 +158,7 @@
                            class="custom-control-input"
                            <?php echo ($position === "left") ? 'checked' : ''; ?>
                            value="left"
-                    >
+                    />
                     <span class="custom-control-label"><?php _e('Left', CHT_OPT);?></span>
                 </label>
 
@@ -165,7 +168,7 @@
                            class="custom-control-input"
                            <?php echo ($position === "right") ? 'checked' : ''; ?>
                            value="right"
-                    >
+                    />
                     <span class="custom-control-label"><?php _e('Right', CHT_OPT);?></span>
                 </label>
 
@@ -177,19 +180,19 @@
                                class="custom-control-input position-pro-radio"
                                <?php echo ($position === 'custom') ? 'checked' : ''; ?>
                                value="custom"
-                        >
+                        />
                         <span class="custom-control-label">
                             <?php _e('Custom', CHT_OPT);?>
                         </span>
                     </label>
-
-
                 <?php else: ?>
-                    <label class="custom-control custom-radio free-custom-radio">
+                    <span class="custom-control custom-radio free-custom-radio">
                         <input type="radio" class="custom-control-input" disabled>
-                        <span class="custom-control-label"><?php _e('Custom', CHT_OPT);?> <a class="easy-modal-open" href="#upgrade-modal">(<?php _e('upgrade to pro', CHT_OPT);?>)</a></span>
-                    </label>
+                        <span class="custom-control-label"><?php _e('Custom', CHT_OPT);?> </span>
+                    </span>
+                    <a target="_blank" href="<?php echo $this->getUpgradeMenuItemUrl();?>">(<?php _e('upgrade to pro', CHT_OPT);?>)</a>
                 <?php endif; ?>
+
                 <div id="positionPro">
                     <div class="position-pro">
                         <div>
@@ -280,7 +283,7 @@
 
         <div class="form-horizontal__item widget-icon__block">
             <label class="form-horizontal__item-label">Widget icon:</label>
-            <div class="widget-icon__wrap">
+            <label class="widget-icon__wrap">
                 <label class="custom-control custom-radio">
                     <input type="radio"
                            name="widget_icon"
@@ -301,7 +304,13 @@
                     </i>
                     <span class="custom-control-label"></span>
                 </label>
-                <label class="custom-control custom-radio <?php if(!$this->is_pro()) echo 'easy-modal-open'; ?>" href="#upgrade-modal">
+
+                <?php if(!$this->is_pro()): ?>
+                    <a class="custom-control custom-radio " href="<?php echo $this->getUpgradeMenuItemUrl();?>" target="_blank">
+                <?php else:?>
+                    <label class="custom-control custom-radio <?php if(!$this->is_pro()) echo 'easy-modal-open'; ?>" href="#upgrade-modal">
+                <?php endif;?>
+
                     <input type="radio"
                            name="widget_icon"
                            class="custom-control-input js-widget-i"
@@ -326,17 +335,26 @@
 
                     </i>
                     <span class="custom-control-label"></span>
-                </label>
-                <label class="custom-control custom-radio <?php if(!$this->is_pro()) echo 'easy-modal-open'; ?>" href="#upgrade-modal">
-                    <input type="radio"
-                           name="widget_icon"
-                           class="custom-control-input js-widget-i"
-                           value="chat-bubble"
-                           data-type="chat-bubble"
-                           data-gramm_editor="false"
-                        <?php echo (esc_attr(get_option('widget_icon')) == 'chat-bubble') ? 'checked' : '' ?>
-                        <?php if(!$this->is_pro()) echo 'disabled'; ?>
-                    >
+                <?php if(!$this->is_pro()): ?>
+                    </a>
+                <?php else:?>
+                    </label>
+                <?php endif;?>
+
+                <?php if(!$this->is_pro()): ?>
+                    <a class="custom-control custom-radio " href="<?php echo $this->getUpgradeMenuItemUrl();?>" target="_blank">
+                <?php else:?>
+                    <label class="custom-control custom-radio">
+                <?php endif;?>
+                        <input type="radio"
+                               name="widget_icon"
+                               class="custom-control-input js-widget-i"
+                               value="chat-bubble"
+                               data-type="chat-bubble"
+                               data-gramm_editor="false"
+                            <?php echo (esc_attr(get_option('widget_icon')) == 'chat-bubble') ? 'checked' : '' ?>
+                            <?php if(!$this->is_pro()) echo 'disabled'; ?>
+                        >
                     <i class="icon-chat" data-type="chat-bubble">
                         <svg version="1.1"  xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="-496.9 507.1 54 54" style="enable-background:new -496.9 507.1 54 54;" xml:space="preserve">
 <style type="text/css">.st1{fill:#FFFFFF;}</style>
@@ -350,8 +368,18 @@
 
                     </i>
                     <span class="custom-control-label"></span>
-                </label>
-                <label class="custom-control custom-radio <?php if(!$this->is_pro()) echo 'easy-modal-open'; ?>" href="#upgrade-modal">
+                    <?php if(!$this->is_pro()): ?>
+                        </a>
+                    <?php else:?>
+                        </label>
+                    <?php endif;?>
+
+
+                    <?php if(!$this->is_pro()): ?>
+                        <a class="custom-control custom-radio " href="<?php echo $this->getUpgradeMenuItemUrl();?>" target="_blank">
+                    <?php else:?>
+                        <label class="custom-control custom-radio">
+                    <?php endif;?>
                     <input type="radio"
                            name="widget_icon"
                            class="custom-control-input js-widget-i"
@@ -373,8 +401,17 @@
 
                     </i>
                     <span class="custom-control-label"></span>
-                </label>
-                <label class="custom-control custom-radio <?php if(!$this->is_pro()) echo 'easy-modal-open'; ?>" href="#upgrade-modal" for="uploadInput">
+                    <?php if(!$this->is_pro()): ?>
+                        </a>
+                    <?php else:?>
+                        </label>
+                    <?php endif;?>
+
+                <?php if(!$this->is_pro()): ?>
+                    <a class="custom-control custom-radio " href="<?php echo $this->getUpgradeMenuItemUrl();?>" target="_blank">
+                <?php else:?>
+                    <label class="custom-control custom-radio">
+                <?php endif;?>
                     <div class="form-group">
                         <div id="elPreviewImage"></div>
                         <div class="file-loading">
@@ -400,7 +437,11 @@
                         >
                         <span class="custom-control-label"></span>
                     <?php endif; ?>
-                </label>
+                <?php if(!$this->is_pro()): ?>
+                    </a>
+                <?php else:?>
+                    </label>
+                <?php endif;?>
 
 
                 <script type="text/javascript">
@@ -447,14 +488,14 @@
                        class="widget-size__input"
                        data-gramm_editor="false"
                        value="<?php  echo esc_attr(get_option('cht_widget_size')) ? esc_attr(get_option('cht_widget_size')) : 54 ; ?>"
-                    <?php if(!$this->is_pro()) echo 'disabled'; ?>
-                >
+                       <?php if(!$this->is_pro()) echo 'disabled'; ?>
+                />
                 <span class="custom-control-label">
-                px
+                    px
                     <?php if(!$this->is_pro()): ?>
-                        <a class="easy-modal-open" href="#upgrade-modal"> (<?php _e('upgrade to pro', CHT_OPT);?>)</a>
+                        <a target="_blank" href="<?php echo $this->getUpgradeMenuItemUrl();?>"> (<?php _e('upgrade to pro', CHT_OPT);?>)</a>
                     <?php endif ?>
-            </span>
+                </span>
             </div>
         </div>
 
@@ -471,10 +512,10 @@
                                disabled
                                data-gramm_editor="false"
                         >
-                        <span class="custom-control-label"><?php _e('Remove "Get widget" link', CHT_OPT);?> <a class="easy-modal-open" href="#upgrade-modal">(<?php _e('upgrade to pro', CHT_OPT);?>)</a></span>
+                        <span class="custom-control-label"><?php _e('Remove "Get widget" link', CHT_OPT);?></span>
                     </label>
+                    <a target="_blank" href="<?php echo $this->getUpgradeMenuItemUrl();?>">(<?php _e('upgrade to pro', CHT_OPT);?>)</a>
                 </div>
             <?php endif; ?>
         </div>
-    </div>
 </section>

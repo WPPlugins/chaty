@@ -3,11 +3,10 @@ Contributors: galdub, tomeraharon
 Tags: whatsapp, facebook messenger, click to chat, chat, chat button, call now button
 Requires at least: 3.1
 Tested up to: 4.9.8
-Stable tag: 1.2.1
+Stable tag: 1.2.2
 Plugin URI: https://chaty.app
 
-Chat with your website visitors via their favorite channels.
-Show a chat button on the bottom of your site and communicate with your customers.
+FREE customizable live chat and call buttons. Let your visitors contact you via Facebook Messenger, Whatsapp, Telegram, Viber, Email, SMS and more.
 
 == Description ==
 
@@ -40,7 +39,7 @@ Viber
 Waze
 Google maps
 Link to an external channel/contact page
-Launch a Poptin popup 
+Launch a Poptin popup
 
 = What do you get in the Free plan? =
 1. Show up to 2 different click to chat channels.
@@ -85,7 +84,7 @@ You will get all the features of the free plan, plus:
 * WeChat - is a Chinese multi-purpose messaging, social media and mobile payment app. Add your WeChat User ID and let your visitors search for you easily WeChat app.
 
 
-* Viber - is a cross-platform instant messaging and voice over IP app. Add your phone number and let you visitors call you and message your via the Viber chat button. 
+* Viber - is a cross-platform instant messaging and voice over IP app. Add your phone number and let you visitors call you and message your via the Viber chat button.
 
 * Waze - is a GPS navigation app that works on smartphones and tablets with GPS support, owned by Google. Add your Waze location link and direct your visitors to your store’s location via Waze app.
 
