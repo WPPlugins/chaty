@@ -2,8 +2,8 @@
 Contributors: galdub, tomeraharon
 Tags: whatsapp, facebook messenger, click to chat, chat, chat button, call now button
 Requires at least: 3.1
-Tested up to: 4.9.8
-Stable tag: 1.2.2
+Tested up to: 5.0
+Stable tag: 1.2.3
 Plugin URI: https://chaty.app
 
 FREE customizable live chat and call buttons. Let your visitors contact you via Facebook Messenger, Whatsapp, Telegram, Viber, Email, SMS and more.

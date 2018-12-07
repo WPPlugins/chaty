@@ -126,6 +126,7 @@ class CHT_Admin_Base
     }
 
     public function check_page_available() {
+        if (!isset($_GET['page'])) return;
         if ($_GET['page'] == $this->upgrade_slug && $this->is_pro() && !$this->data_check()) {
             wp_redirect(admin_url('admin.php?page=chaty-app'));
             exit;
