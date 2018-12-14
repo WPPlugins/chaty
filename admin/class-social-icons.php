@@ -30,6 +30,17 @@ class CHT_Social_Icons
         );
     }
 
+    public function get_widget_types()
+    {
+        return [
+            'default' => 'default',
+            'smile' => 'smile',
+            'points' => 'points',
+            'two' => 'two',
+            'custom' => 'custom'
+        ];
+    }
+
     public function get_icons_list()
     {
         return array(

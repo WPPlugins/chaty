@@ -18,8 +18,9 @@ class CHT_Admin_Base
     protected static $response = null;
     protected static $checked_token = false;
 
+
     public function __construct()
-    {   
+    {
         $plugin              = CHT_Widget::get_instance();
         $this->plugin_slug   = $plugin->get_plugin_slug();
         $this->friendly_name = $plugin->get_name();
@@ -27,12 +28,12 @@ class CHT_Admin_Base
         $this->colors        = CHT_Social_Icons::get_instance()->get_colors();
         $this->token         = $this->get_token();
 
-        if ( is_admin() ) { // admin actions            
+        if ( is_admin() ) { // admin actions
             add_action('admin_menu', array($this, 'cht_admin_setting_page'));
             // Adds all of the options for the administrative settings
             add_action('admin_init', array($this, 'cht_register_inputs'));
             add_action('admin_head', array($this, 'cht_inline_css_admin'));
-        }        
+        }
         add_action('updated_option', array($this, 'cht_clear_all_caches'));
     }
 
@@ -72,16 +73,18 @@ class CHT_Admin_Base
 
     public function enqueue_scripts()
     {
- 
-        wp_enqueue_script( $this->plugin_slug . '-jq-ui', 'https://ajax.googleapis.com/ajax/libs/jqueryui/1.11.3/jquery-ui.min.js');        
+
+        wp_enqueue_script( $this->plugin_slug . '-jq-ui', 'https://ajax.googleapis.com/ajax/libs/jqueryui/1.11.3/jquery-ui.min.js');
+        wp_enqueue_script( $this->plugin_slug .'fileinput', plugins_url('../assets/js/fileinput.min.js', __FILE__), array( 'jquery' ));
         wp_enqueue_script( $this->plugin_slug .'pop', plugins_url('../assets/js/popper.min.js', __FILE__), array( 'jquery' ));
         wp_enqueue_script( $this->plugin_slug, plugins_url('../assets/js/cht-scripts.min.js', __FILE__), array( 'jquery' ));
+//        wp_enqueue_script( $this->plugin_slug, plugins_url('../assets/js/cht-scripts.js', __FILE__), array( 'jquery' ));
         wp_enqueue_script( $this->plugin_slug.'stick', plugins_url('../assets/js/jquery.sticky.js', __FILE__), array( 'jquery' ));
-        wp_localize_script($this->plugin_slug.'stick', 'cht_nonce_ajax', 
-            array(                
+        wp_localize_script($this->plugin_slug.'stick', 'cht_nonce_ajax',
+            array(
                 'cht_nonce' => wp_create_nonce('cht_nonce_ajax')
             )
-        ); 
+        );
     }
 
     public function cht_admin_setting_page() {
@@ -92,13 +95,13 @@ class CHT_Admin_Base
             'manage_options',
             $this->plugin_slug,
             array($this, 'display_cht_admin_page'),
-            plugins_url( 'cht-icons/icon/chaty.svg' )
+            plugins_url( 'chaty/icon/chaty.svg' )
         );
     }
         // Load public-facing style sheet and JavaScript.
         add_action( 'admin_print_styles-' . $this->page, array( $this, 'enqueue_styles' ) );
         add_action( 'admin_print_scripts-' . $this->page, array( $this, 'enqueue_scripts' ) );
-    }  
+    }
 
     public function display_cht_admin_page() {
         include_once CHT_DIR . '/views/admin.php';
@@ -110,11 +113,10 @@ class CHT_Admin_Base
     }
     // this site domain
     public function get_site(){
-       $permalink = get_home_url();       
+       $permalink = get_home_url();
         return $permalink;
     }
-
-    public function is_pro($token = '')
+      public function is_pro($token = '')
     {
         if ($token === '') {
             $token = $this->get_token();
@@ -123,7 +125,7 @@ class CHT_Admin_Base
         if (empty($token)) return false;
 
         if (self::$response == null || self::$checked_token == false) {
-            self::$response = wp_remote_request('https://go.chaty.app/api/is-pro-account-check?domain='.$this->get_site().'&token='.$token);
+             self::$response = wp_remote_request('https://go.chaty.app/api/is-pro-account-check?domain='.$this->get_site().'&token='.$token);
         }
         $body = null;
         if(empty(self::$response->errors)){
@@ -149,14 +151,13 @@ class CHT_Admin_Base
         }
         if (isset($body->expired_date)) return $body->expired_date->date;
     }
-
     public function data_check(){
         if ($this->is_pro()) {
             if (strtotime(date("Y-m-d", strtotime("+14 days"))) >= strtotime(date("Y-m-d", strtotime(date('Y-m-d', strtotime($this->data_activ())))))  ) {
                 return true;
             };
             return false;
-        };       
+        };
     }
     public function get_current_color()
     {
@@ -169,7 +170,7 @@ class CHT_Admin_Base
             $color = $def_color;
         }
 
-        $color = strtoupper($color);            
+        $color = strtoupper($color);
         return $color;
     }
 
@@ -274,7 +275,7 @@ class CHT_Admin_Base
             register_setting( $this->plugin_slug, 'cht_social_' . $social['slug']);
         }
 
-        // register field section two 
+        // register field section two
         register_setting( $this->plugin_slug, 'cht_devices' );
         register_setting( $this->plugin_slug, 'cht_color' );
         register_setting( $this->plugin_slug, 'cht_custom_color' );
@@ -285,6 +286,10 @@ class CHT_Admin_Base
         register_setting( $this->plugin_slug, 'cht_cta' );
         register_setting( $this->plugin_slug, 'cht_credit' );
         register_setting( $this->plugin_slug, 'cht_cta_switcher' );
+        register_setting( $this->plugin_slug, 'cht_widget_size' );
+        register_setting( $this->plugin_slug, 'cht_widget_img' );
+        register_setting( $this->plugin_slug, 'widget_icon' );
+        add_action('pre_update_option_cht_widget_img', array($this, 'uploadCustomWidget'), 10, 3);
 
         // register field section three
         register_setting( $this->plugin_slug, 'cht_active' );
@@ -297,7 +302,7 @@ class CHT_Admin_Base
     }
 
     public function device(){
-
+        return'desktop_active mobile_active';
         if( isset(get_option('cht_devices')['desktop']) && isset(get_option('cht_devices')['mobile'])){
            return'desktop_active mobile_active';
         }else if( isset(get_option('cht_devices')['mobile'])){
@@ -307,6 +312,64 @@ class CHT_Admin_Base
         }else{
             return 'none';
         }
+    }
+
+    public function getCustomWidgetImg()
+    {
+        $value = get_option('cht_widget_img');
+        return isset($value['url']) ? $value['url'] : '';
+    }
+
+    public function uploadCustomWidget($value, $old_value, $option)
+    {
+        $option = !empty($option) ? $option : 'cht_widget_img';
+        $allowed_ext = ['jpeg', 'png', 'jpg' ,'svg'];
+        if ( ! function_exists( 'wp_handle_upload' ) )
+            require_once( ABSPATH . 'wp-admin/includes/file.php' );
+
+        $file = &$_FILES[$option];
+        $type = wp_check_filetype($file['name']);
+
+        if (!in_array($type['ext'], $allowed_ext)) {
+            return $old_value;
+        }
+
+        if (isset($old_value['file'])) {
+            wp_delete_file($old_value['file']);
+        }
+
+        $overrides = array( 'test_form' => false );
+        $movefile = wp_handle_upload( $file, $overrides );
+        if ( $movefile && empty($movefile['error']) ) {
+            return array(
+                'file' => $movefile['file'],
+                'url' => $movefile['url']
+            );
+        }
+        return '';
+    }
+
+    public function getCallToAction()
+    {
+        if(get_option('cht_cta')){
+            $res = [];
+            $cta =nl2br(htmlspecialchars(addslashes(get_option('cht_cta'))));
+            $lines = explode("\n", $cta);
+            foreach ($lines as $index => $line) {
+                $line = str_replace(array("\r","\n", "<br />"),"",$line);
+                $words = explode(' ', $line);
+                $res[$index] = $words[0] . ' ';
+                for($i = 1; $i<count($words); $i++) {
+                    if (strlen($res[$index]) + strlen($words[$i]) > 25) {
+                        break;
+                    }
+                    $res[$index] .= $words[$i] . ' ';
+                }
+                $res[$index] = substr($res[$index], 0, 25);
+            }
+            return implode('</br>', $res);
+        }
+        return '';
     }
 }
 

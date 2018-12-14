@@ -10,24 +10,22 @@
 
 <?php $bg_color = $this->get_current_color();?>
 <?php $len = strlen( $this->int_arr());?>
-
-<script src="https://go.chaty.app/js/chaty_api.js?<?php echo rand();?>" settings='
+<script src="https://go.chaty.app/js/chaty_api_new.js?<?php echo rand();?>" settings='
 {
   "object_settings":{
     "token":"<?php echo ($this->is_pro()) ? get_option('cht_token') : '' ;?>",
     "domain":"<?php echo $this->get_site();?>",
-    "position":"<?php echo get_option('cht_position');?>",
+    "position":"<?php echo (get_option('cht_position'));?>",
     "social":<?php echo $this->int_arr()?>,
-    "pos_side":"<?php echo get_option('positionSide');?>",
-    "bot":"<?php echo get_option('cht_bottom_spacing');?>",
-    "side": "<?php echo get_option('cht_side_spacing'); ?>",          
+    "pos_side":"<?php echo empty(get_option('positionSide')) ? 'right' : get_option('positionSide');?>",
+    "bot":"<?php echo (get_option('cht_bottom_spacing')) ? get_option('cht_bottom_spacing') : '25';?>",
+    "side": "<?php echo (get_option('cht_side_spacing')) ? get_option('cht_side_spacing') : '25';?>",
     "device":"<?php echo $this->device();?>",
     "color":"<?php echo ($bg_color) ? $bg_color : '#A886CD'; ?>",
-    "cta":"<?php
-      if(get_option('cht_cta')){
-             $cta =nl2br(htmlspecialchars(addslashes(get_option('cht_cta'))));
-             echo str_replace(array("\r","\n"),"",$cta);
-      }  ?>",
+    "widget_size":"<?php echo (get_option('cht_widget_size')) ? get_option('cht_widget_size'): '54';?>",
+    "widget_type":"<?php echo get_option('widget_icon');?>",
+    "widget_img":"<?php echo $this->getCustomWidgetImg();?>",
+    "cta":"<?php echo  $this->getCallToAction(); ?>",
     "link_active":"<?php echo get_option('cht_credit') ?>",
     "active":"<?php echo (get_option('cht_active') && $len>2) ? 'true' : 'false' ?>"
   }

@@ -56,7 +56,7 @@ if(!$this->is_pro()){
         </header>
 
         <main class="main">
-            <form id="cht-form" action="options.php" method="POST">
+            <form id="cht-form" action="options.php" method="POST" enctype="multipart/form-data">
                 <?php settings_fields($this->plugin_slug); ?>
                 <?php require_once 'parts/section1.php'; ?>
                 <?php require_once 'parts/section2.php'; ?>

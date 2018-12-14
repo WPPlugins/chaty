@@ -5,7 +5,7 @@
   Description: Chat with your website visitors via their favorite channels. Show a chat icon on the bottom of your site and communicate with your customers.
   Author: Chaty
   Author URI: https://chaty.app
-  Version: 1.1.3
+  Version: 1.2
   License: GPL2
 */
 
@@ -56,13 +56,20 @@ function cht_install(){
   update_option('cht_numb_slug',',Phone,Whatsapp');
   update_option('cht_social_whatsapp','' );
   update_option('cht_social_phone','');
-         
+  update_option('cht_widget_size','54');
+  update_option('widget_icon','chat-base');
+  update_option('cht_widget_img','');
+  update_option('cht_color','#A886CD');
 }
 
 function cht_uninstall(){
   update_option( 'cht_numb_slug','');
   update_option( 'cht_social_whatsapp','' );
-  update_option( 'cht_social_phone','');
+  update_option( 'cht_social_phone','' );
+  update_option( 'cht_widget_size','54' );
+  update_option( 'widget_icon','chat-base' );
+  update_option( 'cht_widget_img','' );
+  update_option('cht_color','#A886CD');
 }
 
 function cht_activation_redirect( $plugin ) {

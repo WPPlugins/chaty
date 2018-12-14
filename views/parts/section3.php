@@ -4,8 +4,8 @@
     </h1>
 
     <div class="form-horizontal">
-        <div class="form-horizontal__item">
-            <label><?php _e('Active', CHT_OPT);?>:</label>
+        <div class="form-horizontal__item flex-center">
+            <label class="form-horizontal__item-label"><?php _e('Active', CHT_OPT);?>:</label>
             <div>
                 <label class="switch">
                     <span class="switch__label"><?php _e('Off', CHT_OPT);?></span>

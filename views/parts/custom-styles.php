@@ -1,7 +1,7 @@
 <style>
     #positionPro {
         <?php if (get_option('cht_position') === 'custom') : ?>
-            display: inline-block;
+            display: block;
         <?php else : ?>
             display: none;
         <?php endif; ?>
@@ -20,8 +20,6 @@
     display: block !important;
     position: fixed !important;
     z-index: 1000013 !important;
-    left: 50% !important;
-    top: 150px !important;
     margin-left: -257.5px !important;
     margin-top: 0px !important;
   }
@@ -53,9 +51,9 @@
     width: 100% !important;
     background: rgb(0, 0, 0) !important;
     opacity: 0.5 !important;
-    overflow: auto !important;    
+    overflow: auto !important;
     margin-left: -160px;
-    margin-top: 32px;    
+    margin-top: 32px;
     }
  <?php }?>
 </style>

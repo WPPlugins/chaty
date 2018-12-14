@@ -3,7 +3,7 @@ Contributors: galdub, tomeraharon
 Tags: whatsapp, facebook messenger, click to chat, chat, chat button, call now button
 Requires at least: 3.1
 Tested up to: 4.9.8
-Stable tag: 1.1.3
+Stable tag: 1.2
 Plugin URI: https://chaty.app
 
 Chat with your website visitors via their favorite channels.
@@ -48,15 +48,18 @@ Launch a Poptin popup
 3. Add a  custom Call-To-Action beside your widget
 4. Choose between 7 different colors
 5. You decide if you want to show the widget on mobile & desktop, or both!
+6. New feature: now you can show different channels for mobile and desktop. E.g. On mobile you can display a call now button, Viber button, and a Telegram button, and on desktop you can display a WhatsApp button and a Facebook Messenger chat button.
+
 
 = What do you get in the Pro plan? =
-Unlock the Pro features for only $25/year
+Unlock the Pro features for only $28.68/year
 You will get all the features of the free plan, plus:
 1. Show all the channels you want at the same time (16)
 2. Customize the chat button widget color with HEX code
 3. Change the location of the widget on the screen by the pixel
-4. Remove the "Get widget" link on the chat button
-5. Coming soon!! - new chat buttons designs and the ability to display different channels on different devices (desktop and mobile) & change widget size
+4. New feature: Change the size of the widget
+5. New feature: Choose between new chat button designs or upload your own custom chat button design
+6. Remove the "Get widget" link on the chat button
 
 = How does each channel work? =
 * WhatsApp chat - add your phone number and once the visitors click on the WhatsApp chat button, WhatsApp chat interface will be launched. On desktop it will launch desktop WhatsApp web interface, and on mobile it will launch the WhatsApp app conversation window.
@@ -133,3 +136,6 @@ Once you've purchased your pro plan, go to the Chaty plugin page on your website
 
 = 1.1.3 =
 * Bug fixes.
+
+= 1.2 =
+Many cool new features including: new widget icons (including custom widget), decide which channels will be displayed on mobile/desktop, and change widget size
