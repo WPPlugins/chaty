@@ -329,7 +329,7 @@
 
     AddTokenBtn.on('click', function (e) {
       e.preventDefault();
-      var token = $('input[name="cht_token"]').val();
+      var token = $('input[name="cht_license_key"]').val();
 
       $.ajax({
         type: 'POST',

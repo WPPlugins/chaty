@@ -1,4 +1,4 @@
-<section class="section">
+<section class="section" xmlns="http://www.w3.org/1999/html">
     <h1 class="section-title">
         <strong><?php _e('Step', CHT_OPT);?> 2:</strong> <?php _e('Customize your widget', CHT_OPT);?>
     </h1>
@@ -330,8 +330,7 @@
                             <path class="st1" d="M-459.5,523.5H-482c-2.1,0-3.7,1.7-3.7,3.7v13.1c0,2.1,1.7,3.7,3.7,3.7h19.3l5.4,5.4c0.2,0.2,0.4,0.2,0.7,0.2
 	c0.2,0,0.2,0,0.4,0c0.4-0.2,0.6-0.6,0.6-0.9v-21.5C-455.8,525.2-457.5,523.5-459.5,523.5z"/>
                             <path class="st2" d="M-476.5,537.3c2.5,1.1,8.5,2.1,13-2.7"/>
-                            <path class="st2" d="M-460.8,534.5c-0.1-1.2-0.8-3.4-3.3-2.8"/>
-</svg>
+                            <path class="st2" d="M-460.8,534.5c-0.1-1.2-0.8-3.4-3.3-2.8"/></svg>
 
                     </i>
                     <span class="custom-control-label"></span>
@@ -365,7 +364,6 @@
 	 M-469.9,535.3c1.1,0,1.8-0.7,1.8-1.8c0-1.1-0.7-1.8-1.8-1.8c-1.1,0-1.8,0.7-1.8,1.8C-471.7,534.6-471,535.3-469.9,535.3z
 	 M-477,535.3c1.1,0,1.8-0.7,1.8-1.8c0-1.1-0.7-1.8-1.8-1.8c-1.1,0-1.8,0.7-1.8,1.8C-478.8,534.6-478.1,535.3-477,535.3z"/>
 </svg>
-
                     </i>
                     <span class="custom-control-label"></span>
                     <?php if(!$this->is_pro()): ?>
@@ -437,12 +435,15 @@
                         >
                         <span class="custom-control-label"></span>
                     <?php endif; ?>
+                    <span class="custom-control-label"></span>
                 <?php if(!$this->is_pro()): ?>
                     </a>
                 <?php else:?>
                     </label>
                 <?php endif;?>
-
+            <?php if(!$this->is_pro()): ?>
+                <a class="upgrade-link"  target="_blank" href="<?php echo $this->getUpgradeMenuItemUrl();?>">(<?php _e('upgrade to pro', CHT_OPT);?>)</a>
+            <?php endif;?>
 
                 <script type="text/javascript">
                     (function ($) {

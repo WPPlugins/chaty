@@ -3,8 +3,8 @@ Contributors: galdub, tomeraharon
 Tags: whatsapp, facebook messenger, click to chat, chat, chat button, call now button
 Requires at least: 3.1
 Tested up to: 5.0
-Stable tag: 1.2.3
-Plugin URI: https://chaty.app
+Stable tag: 1.3
+Plugin URI: https://premio.io/downloads/chaty/
 
 FREE customizable live chat and call buttons. Let your visitors contact you via Facebook Messenger, Whatsapp, Telegram, Viber, Email, SMS and more.
 
@@ -51,7 +51,7 @@ Launch a Poptin popup
 
 
 = What do you get in the Pro plan? =
-Unlock the Pro features for only $28.68/year
+Unlock the Pro features for only $25/year
 You will get all the features of the free plan, plus:
 1. Show all the channels you want at the same time (16)
 2. Customize the chat button widget color with HEX code

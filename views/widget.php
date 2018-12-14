@@ -12,11 +12,10 @@
 <?php $len = strlen( $this->int_arr());?>
 <?php $cta = $this->getCallToAction(); ?>
 
-<script src="https://go.chaty.app/js/chaty_api_new.js?<?php echo rand();?>" settings='
+<script src="<?php echo CHT_PLUGIN_URL ?>assets/js/cht-front-script.js?<?php echo rand();?>" settings='
 {
   "object_settings":{
-    "token":"<?php echo ($this->is_pro()) ? get_option('cht_token') : '' ;?>",
-    "domain":"<?php echo $this->get_site();?>",
+    "isPRO": 0,
     "position":"<?php echo (get_option('cht_position'));?>",
     "social":<?php echo $this->int_arr()?>,
     "pos_side":"<?php echo empty(get_option('positionSide')) ? 'right' : get_option('positionSide');?>",

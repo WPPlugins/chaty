@@ -18,30 +18,6 @@
          }
          return "";
     }
-
-    function check_token(){
-        $.ajax({
-        type: 'GET',
-        url: 'https://go.chaty.app/api/is-pro-account',
-        data: {
-            token: settings.object_settings.token,
-            domain:  settings.object_settings.domain
-        },
-        dataType: 'json',
-        // encode: true,
-
-            success: function (response) {
-              
-             $('body').addClass('pro_w')
-             
-               
-            },
-            error: function (xhr, status, error) {
-
-            }            
-
-        });
-    }
     // cookie
     var date = new Date();
         function track_user() {            
@@ -388,10 +364,10 @@
             // if(check_token()){
                 if( token != ''){
                     if(settings.object_settings.link_active != 1){
-                        text+='<div class="get '+no_active+'" style="opacity:0; position: absolute;width: 100%;text-align: center;"> <a href="https://chaty.app/?utm_source=wpplugin" target="_blank" style=" font-size: 11px;  top: -5px;  position: relative; color: #8c8585; ">Get Widget</a></div>'
+                        text+='<div class="get '+no_active+'" style="opacity:0; position: absolute;width: 100%;text-align: center;"> <a href="https://premio.io/downloads/chaty/?utm_source=wpplugin" target="_blank" style=" font-size: 11px;  top: -5px;  position: relative; color: #8c8585; ">Get Widget</a></div>'
                     }                
                 }else{
-                    text+='<div class="get" style="opacity:0; position: absolute;width: 100%;text-align: center;"> <a href="https://chaty.app/?utm_source=wpplugin" target="_blank" style=" font-size: 11px;  top: -5px;  position: relative; color: #8c8585;">Get Widget</a></div>'
+                    text+='<div class="get" style="opacity:0; position: absolute;width: 100%;text-align: center;"> <a href="https://premio.io/downloads/chaty/?utm_source=wpplugin" target="_blank" style=" font-size: 11px;  top: -5px;  position: relative; color: #8c8585;">Get Widget</a></div>'
                 }
 
                 text+='</div>';

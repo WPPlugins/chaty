@@ -15,7 +15,7 @@
             <div class="form-horizontal__item">
                 <label><?php _e('Token number', CHT_OPT); ?>:</label>               
                 <input type="text"
-                       name="cht_token"
+                       name="cht_license_key"
                        value="<?php echo esc_attr($this->token); ?>"
                        placeholder="XXXXXXXXXXXXXXXXX">                               
             </div>

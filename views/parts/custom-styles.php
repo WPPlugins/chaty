@@ -26,34 +26,4 @@
  .none_pro .easy-modal-close{
   display: none;
  }
-  <?php if(!$this->is_pro() && get_option('cht_token')!=''){ ?>
-    .lean-overlay{
-      display: block !important;
-    position: fixed !important;
-    z-index: 1000012 !important;
-    top: 0px !important;
-    left: 0px !important;
-    height: 100% !important;
-    width: 100% !important;
-    background: rgb(0, 0, 0) !important;
-    opacity: 0.5 !important;
-    overflow: auto !important;
-    margin-left: 160px;
-    margin-top: 32px;
-    }
-    html[dir="rtl"]  .lean-overlay{
-    display: block !important;
-    position: fixed !important;
-    z-index: 1000012 !important;
-    top: 0px !important;
-    left: 0px !important;
-    height: 100% !important;
-    width: 100% !important;
-    background: rgb(0, 0, 0) !important;
-    opacity: 0.5 !important;
-    overflow: auto !important;
-    margin-left: -160px;
-    margin-top: 32px;
-    }
- <?php }?>
 </style>

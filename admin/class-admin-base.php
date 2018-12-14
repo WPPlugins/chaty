@@ -38,6 +38,94 @@ class CHT_Admin_Base
             add_action('init', array($this, 'check_page_available'));
         }
         add_action('updated_option', array($this, 'cht_clear_all_caches'));
+
+        /* Send message to owner */
+        add_action( 'wp_ajax_nopriv_wcp_admin_send_message_to_owner', array( $this, 'wcp_admin_send_message_to_owner' ) );
+        add_action( 'wp_ajax_wcp_admin_send_message_to_owner', array( $this, 'wcp_admin_send_message_to_owner' ) );
+
+        /* ADD Upgrade link to plugin */
+        add_filter( 'plugin_action_links_' . CHT_PLUGIN_BASE, [ $this, 'plugin_action_links' ] );
+    }
+
+    public function plugin_action_links( $links ) {
+        $links['go_pro'] = '<a href="'.CHT_PRO_URL.'" target="_blank" class="chaty-plugins-gopro">'.__( 'Upgrade', 'stars-testimonials' ).'</a>';
+
+        wp_register_style( 'chaty-admin-custom-style', CHT_PLUGIN_URL.'/assets/css/admin-cht-style.css');
+        wp_enqueue_style( 'chaty-admin-custom-style' );
+
+        return $links;
+    }
+
+    public function wcp_admin_send_message_to_owner() {
+        $response = array();
+        $response['status'] = 0;
+        $response['error'] = 0;
+        $response['errors'] = array();
+        $response['message'] = "";
+        $errorArray = [];
+        $errorMessage = __("%s is required", CHT_OPT);
+        $postData = $_POST;
+        if(!isset($postData['textarea_text']) || trim($postData['textarea_text']) == "") {
+            $error = array(
+                "key"   => "textarea_text",
+                "message" => __("Please enter your message","wcp")
+            );
+            $errorArray[] = $error;
+        }
+        if(!isset($postData['user_email']) || trim($postData['user_email']) == "") {
+            $error = array(
+                "key"   => "user_email",
+                "message" => sprintf($errorMessage,__("Email","wcp"))
+            );
+            $errorArray[] = $error;
+        } else if(!filter_var($postData['user_email'], FILTER_VALIDATE_EMAIL)) {
+            $error = array(
+                'key' => "user_email",
+                "message" => "Email is not valid"
+            );
+            $errorArray[] = $error;
+        }
+        if(empty($errorArray)) {
+            $text_message = $postData['textarea_text'];
+            $email = $postData['user_email'];
+            $domain = site_url();
+
+            $subject = "Chaty bug report: ".$domain;
+            $headers = "MIME-Version: 1.0\r\n";
+            $headers .= "Content-Type: text/html; charset=UTF-8\r\n";
+            $headers .= 'Reply-To: '.$email.'\r\n';
+            $headers .= 'X-Mailer: PHP/' . phpversion();
+            ob_start();
+            ?>
+            <table border="0" cellspacing="0" cellpadding="5">
+                <tr>
+                    <th>Domain</th>
+                    <td><?php echo $domain ?></td>
+                </tr>
+                <tr>
+                    <th>Email</th>
+                    <td><?php echo $email ?></td>
+                </tr>
+                <tr>
+                    <th>Message</th>
+                    <td><?php echo nl2br($text_message) ?></td>
+                </tr>
+            </table>
+            <?php
+            $message = ob_get_clean();
+            $to = "contact+fromwp@premio.io";
+            $status = wp_mail($to, $subject, $message, $headers);
+            if($status) {
+                $response['status'] = 1;
+            } else {
+                $response['status'] = 0;
+                $response['message'] = "Not able to send mail";
+            }
+        } else {
+            $response['error'] = 1;
+            $response['errors'] = $errorArray;
+        }
+        echo json_encode($response);
     }
 
     public function del_space($text){
@@ -126,20 +214,11 @@ class CHT_Admin_Base
     }
 
     public function check_page_available() {
-        if (!isset($_GET['page'])) return;
-        if ($_GET['page'] == $this->upgrade_slug && $this->is_pro() && !$this->data_check()) {
-            wp_redirect(admin_url('admin.php?page=chaty-app'));
-            exit;
-        }
 
-        if ($_GET['page'] == $this->plugin_slug && $this->get_token() && $this->data_has_expired()) {
-            wp_redirect($this->getUpgradeMenuItemUrl());
-            exit;
-        }
     }
 
     public function getUpgradeMenuItemUrl() {
-        return admin_url('admin.php?page=chaty-app-upgrade');
+        return CHT_PRO_URL;
     }
 
 
@@ -153,7 +232,7 @@ class CHT_Admin_Base
 
     protected function get_token()
     {
-        return get_option('cht_token');
+        return get_option('cht_license_key');
     }
     // this site domain
     public function get_site(){
@@ -165,27 +244,7 @@ class CHT_Admin_Base
         if ($token === '') {
             $token = $this->get_token();
         }
-
-        if (empty($token)) return false;
-
-        if (self::$response == null || self::$checked_token == false) {
-             self::$response = wp_remote_request('https://go.chaty.app/api/is-pro-account-check?domain='.$this->get_site().'&token='.$token);
-//             self::$response = wp_remote_request('https://dev.chaty.app/public/api/is-pro-account?domain='.$this->get_site().'&token='.$token);
-        }
-        $body = null;
-        if(empty(self::$response->errors)){
-            $body = json_decode(self::$response['body']);
-        }
-
-        if (!empty($token)) {
-            self::$checked_token = true;
-        }
-
-        if (isset($body->is_pro) && $body->is_pro==true) {
-            return true;
-        } else {
-            return false;
-        }
+        return false;
     }
 
     public function data_has_expired()
@@ -203,9 +262,6 @@ class CHT_Admin_Base
     }
     public function data_check(){
         if ($this->is_pro()) {
-            if (strtotime(date("Y-m-d", strtotime("+14 days"))) >= strtotime(date("Y-m-d", strtotime(date('Y-m-d', strtotime($this->data_activ())))))  ) {
-                return true;
-            };
             return false;
         };
     }
@@ -213,7 +269,6 @@ class CHT_Admin_Base
     {
         $def_color = get_option('cht_color');
         $custom_color = get_option('cht_custom_color');
-
         if (!$def_color) {
             $color = $custom_color;
         } else {
@@ -312,7 +367,7 @@ class CHT_Admin_Base
         add_settings_field('cht_active', 'Active', '', $this->plugin_slug);
 
         // token
-        add_settings_field('cht_token', 'Token', '', $this->plugin_slug);
+        add_settings_field('cht_license_key', 'Token', '', $this->plugin_slug);
 
         // slug
         add_settings_field('cht_numb_slug', 'Numb', '', $this->plugin_slug);
@@ -345,7 +400,7 @@ class CHT_Admin_Base
         register_setting( $this->plugin_slug, 'cht_active' );
 
         // register field section token
-        register_setting( $this->plugin_slug, 'cht_token' );
+        register_setting( $this->plugin_slug, 'cht_license_key' );
 
         // register field section slug
         register_setting( $this->plugin_slug, 'cht_numb_slug' );
@@ -402,20 +457,9 @@ class CHT_Admin_Base
     public function getCallToAction()
     {
         if(get_option('cht_cta')){
-            $res = [];
-            $str = str_replace(array("\n", "\r"), "", get_option('cht_cta'));
-            $words = explode(" ", $str);
-
-            $line = 0;
-            for($i=0; $i<count($words); $i++) {
-                $res[$line] .= htmlspecialchars($words[$i], ENT_QUOTES)." ";
-                if ($i == count($words)-1) break;
-                if (mb_strlen($res[$line]) + mb_strlen($words[$i+1]) > 26) {
-                    $line++;
-                }
-            }
-
-            return trim(implode('</br>', $res));
+            $res = nl2br(get_option('cht_cta'));
+            $res = str_replace(array("\n", "\r"), "", $res);
+            return $res;
         }
         return '';
     }
