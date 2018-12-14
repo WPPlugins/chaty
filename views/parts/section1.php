@@ -1,5 +1,5 @@
 
-<section class="section one" <?php echo ($this->is_pro) ? 'id="pro"' : ''; ?> style="padding-bottom: 0; margin-bottom: -94px;
+<section class="section one" <?php echo ($this->is_pro()) ? 'id="pro"' : ''; ?> style="padding-bottom: 0; margin-bottom: -94px;
 ">
     <h1 class="section-title">
         <strong><?php _e('Step', CHT_OPT);?> 1:</strong> <?php _e('Choose your channels', CHT_OPT);?>
@@ -44,7 +44,7 @@
                         continue;
                     }?>
                     <?php $value = get_option('cht_social_' . $social['slug']) ?>
-                        <div class="channels-selected__item <?php echo ($this->is_pro) ? 'pro' : 'free'; ?> 1 available">
+                        <div class="channels-selected__item <?php echo ($this->is_pro()) ? 'pro' : 'free'; ?> 1 available">
                             <div class="icon icon-md active" data-title="<?php echo esc_attr($this->del_space($social['slug'])); ?>">
                                 <svg width="39" height="39" viewBox="0 0 39 39" fill="none" xmlns="http://www.w3.org/2000/svg" >
                                     <?php echo $social['svg']; ?>
@@ -94,7 +94,7 @@
             </button>
 
         </div>
-               <?php if (!$this->is_pro) : ?>
+               <?php if (!$this->is_pro()) : ?>
                 <div class="popover" style="position: relative;top: -121px;display: block;max-width: 448px;left: -12px;">
                     <a class="easy-modal-open" href="#upgrade-modal">
                         <?php _e('Get unlimited channels in the Pro plan', CHT_OPT);?>

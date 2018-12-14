@@ -97,7 +97,7 @@
                         </div>
 
                         <div class="color-picker-custom">
-                            <?php if ($this->is_pro) : ?>
+                            <?php if ($this->is_pro()) : ?>
                                 <div>
                                 <?php 
                                   $os = array("#86CD91", "#A886CD", "#4F6ACA", "#FF6060", "#000", "#EEF075", "#FF95EE");
@@ -195,7 +195,7 @@
                     <span class="custom-control-label"><?php _e('Right', CHT_OPT);?></span>
                 </label>
 
-                <?php if ($this->is_pro) : ?>
+                <?php if ($this->is_pro()) : ?>
                     <label class="custom-control custom-radio">
                         <input type="radio"
                                id="positionCustom"
@@ -302,7 +302,7 @@
 
         <?php // Credit ?>
         <div class="form-horizontal__item credit">
-            <?php if ($this->is_pro) : ?>
+            <?php if ($this->is_pro()) : ?>
                 <label></label>
                 <div>
             <?php else: ?>

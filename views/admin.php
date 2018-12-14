@@ -21,7 +21,7 @@ if(!$this->is_pro()){
             <img src="<?php echo esc_url(plugins_url('../assets/images/logo.svg', __FILE__)); ?>" alt="Chaty" class="logo">
              <?php settings_errors(); ?>
             <div class="ml-auto">
-                <?php if (!$this->is_pro && get_option('cht_token')==''): ?>
+                <?php if (!$this->is_pro() && get_option('cht_token')==''): ?>
                     <button class="btn-white easy-modal-open" href="#token-modal">
                         <?php _e('Enter Token', CHT_OPT); ?>
                     </button>
@@ -37,11 +37,11 @@ if(!$this->is_pro()){
                             <path d="M8.95 0.15C8.75 -0.0500001 8.45 -0.0500001 8.25 0.15L6.85 1.55C6.65 1.75 6.65 2.05 6.85 2.25C7.35 2.75 7.75 3.35 7.95 4.15C8.45 6.35 6.75 8.35 4.55 8.35H4.05V6.85C4.05 6.65 3.95 6.45 3.75 6.35C3.55 6.25 3.35 6.35 3.15 6.55L0.15 9.55C-0.0500001 9.75 -0.0500001 10.05 0.15 10.25L3.15 13.25C3.35 13.35 3.55 13.35 3.75 13.35C3.95 13.25 4.05 13.05 4.05 12.85V11.35H4.55C8.45 11.35 11.55 7.95 10.95 3.95C10.75 2.45 10.05 1.15 8.95 0.15Z" transform="translate(4.92456 2.64999)" fill="white"/>
                         </svg>
                 </button>                
-                    <?php if($this->is_pro): ?>
+                    <?php if($this->is_pro()): ?>
                        <p class="text_update" style="color:#fff; left: 0px;"><?php _e('Your Pro plan expires on', CHT_OPT);?> <?php echo date('F jS, Y',  strtotime($this->data_activ())) ;?></p>  
                     <?php endif ?>
 
-                    <?php elseif( !$this->data_check() && !$this->is_pro):?>
+                    <?php elseif( !$this->data_check() && !$this->is_pro()):?>
                            <button class="btn-red easy-modal-open" href="#upgrade-modal">
                         <?php _e('Upgrade Now', CHT_OPT); ?>
                         <svg width="17" height="19" viewBox="0 0 17 19" fill="none" xmlns="http://www.w3.org/2000/svg">

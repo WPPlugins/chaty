@@ -3,7 +3,7 @@ Contributors: galdub, tomeraharon
 Tags: whatsapp, facebook messenger, click to chat, chat, chat button, call now button
 Requires at least: 3.1
 Tested up to: 4.9.8
-Stable tag: 1.1.1
+Stable tag: 1.1.2
 Plugin URI: https://chaty.app
 
 Chat with your website visitors via their favorite channels.
@@ -119,3 +119,14 @@ Once you've purchased your pro plan, go to the Chaty plugin page on your website
 1. Choose from a variety of click to chat channels
 2. Add a custom call-to-action message to your widget
 3. All the popular click to chat channels included in the free plan
+
+== Changelog ==
+
+= 1.1 =
+* Initial release.
+
+= 1.1.1 =
+* Bug fixes.
+
+= 1.1.2 =
+* Bug fixes.

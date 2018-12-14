@@ -14,8 +14,9 @@ class CHT_Admin_Base
     public $page;
     public $socials;
     public $colors;
-    public $is_pro;
     protected $token;
+    protected static $response = null;
+    protected static $checked_token = false;
 
     public function __construct()
     {   
@@ -25,7 +26,6 @@ class CHT_Admin_Base
         $this->socials       = CHT_Social_Icons::get_instance()->get_icons_list();
         $this->colors        = CHT_Social_Icons::get_instance()->get_colors();
         $this->token         = $this->get_token();
-        $this->is_pro        = $this->is_pro();
 
         if ( is_admin() ) { // admin actions            
             add_action('admin_menu', array($this, 'cht_admin_setting_page'));
@@ -113,33 +113,45 @@ class CHT_Admin_Base
        $permalink = get_home_url();       
         return $permalink;
     }
-      public function is_pro($token = '')
-    {   
+
+    public function is_pro($token = '')
+    {
         if ($token === '') {
             $token = $this->get_token();
         }
-        $response = wp_remote_request('https://go.chaty.app/api/is-pro-account?domain='.$this->get_site().'&token='.$token);
-        
-        if(empty($response->errors)){
-             $response = json_decode($response['body']); 
-        }      
-        
-        if (isset($response->is_pro) && $response->is_pro==true) { 
+
+        if (empty($token)) return false;
+
+        if (self::$response == null || self::$checked_token == false) {
+            self::$response = wp_remote_request('https://go.chaty.app/api/is-pro-account?domain='.$this->get_site().'&token='.$token);
+        }
+        $body = null;
+        if(empty(self::$response->errors)){
+            $body = json_decode(self::$response['body']);
+        }
+
+        if (!empty($token)) {
+            self::$checked_token = true;
+        }
+
+        if (isset($body->is_pro) && $body->is_pro==true) {
             return true;
-        } else {  
+        } else {
             return false;
         }
     }
+
     public function data_activ(){
-        if ($this->is_pro) {
-            $response = wp_remote_request('https://go.chaty.app/api/is-pro-account?domain='.$this->get_site().'&token='.$this->get_token());
-            $resnonse = json_decode($response['body']);            
-            $time = $resnonse->expired_date->date;            
-            return $time;
+        if (!$this->is_pro()) return;
+        $body = null;
+        if(empty(self::$response->errors)){
+            $body = json_decode(self::$response['body']);
         }
+        if (isset($body->expired_date)) return $body->expired_date->date;
     }
+
     public function data_check(){
-        if ($this->is_pro) {
+        if ($this->is_pro()) {
             if (strtotime(date("Y-m-d", strtotime("+14 days"))) >= strtotime(date("Y-m-d", strtotime(date('Y-m-d', strtotime($this->data_activ())))))  ) {
                 return true;
             };

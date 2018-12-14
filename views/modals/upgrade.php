@@ -8,7 +8,7 @@
         </button>
         <?php if($this->data_check() && $this->is_pro()): ?>
             <h2><?php _e('Renew your Pro plan', CHT_OPT); ?></h2>
-        <?php elseif(!$this->is_pro && get_option('cht_token')==''): ?>
+        <?php elseif(!$this->is_pro() && get_option('cht_token')==''): ?>
             <h2><?php _e('Upgrade', CHT_OPT); ?></h2>
         <?php else:?>
             <h2><?php _e('Your Pro plan has expired', CHT_OPT); ?></h2>
@@ -17,7 +17,7 @@
 
             <p class="udner-title">
                 <?php _e('Get all Pro features for just', CHT_OPT); ?>
-                <strong class="text-primary">$28.68/<?php _e('year', CHT_OPT); ?></strong><span>(<?php _e('We will not automatically renew your plan', CHT_OPT); ?>)</span>
+                <strong class="text-primary">$25/<?php _e('year', CHT_OPT); ?></strong><span>(<?php _e('We will not automatically renew your plan', CHT_OPT); ?>)</span>
             </p>
 
             <ul>
@@ -43,7 +43,7 @@
                          <input type="hidden" name="on0" value="<?php echo esc_attr($this->data_activ()); ?>">
                     <?php endif ?>
                     <input type="hidden" name="notify_url" value="http://go.chaty.app/api/send-payment-data">
-                    <?php if(!$this->is_pro && get_option('cht_token') == ''): ?>
+                    <?php if(!$this->is_pro() && get_option('cht_token') == ''): ?>
                         <div class="domain">
                             <label for="" class="domain__label">Your website URL:</label>
                             <input name="custom" class="domain__input" value="<?php echo esc_attr($this->get_site()); ?>">
@@ -167,7 +167,7 @@
                 </div>
             </div>
 
-            <?php if(!$this->is_pro && get_option('cht_token')!='' ): ?>
+            <?php if(!$this->is_pro() && get_option('cht_token')!='' ): ?>
                 <div class="text-center">
                     <a href="#" class="easy-modal-link del_token"><?php _e('Change to free version', CHT_OPT); ?></a>
                 </div>
