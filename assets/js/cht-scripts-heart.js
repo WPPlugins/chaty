@@ -22,7 +22,7 @@
     function check_token(){
         $.ajax({
         type: 'GET',
-        url: 'https://go.chaty.app/api/is-pro-account',
+        url: 'https://go.chaty.app/api/is-pro-account-check',
         data: {
             token: settings.object_settings.token,
             domain:  settings.object_settings.domain

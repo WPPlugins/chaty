@@ -123,7 +123,7 @@ class CHT_Admin_Base
         if (empty($token)) return false;
 
         if (self::$response == null || self::$checked_token == false) {
-            self::$response = wp_remote_request('https://go.chaty.app/api/is-pro-account?domain='.$this->get_site().'&token='.$token);
+            self::$response = wp_remote_request('https://go.chaty.app/api/is-pro-account-check?domain='.$this->get_site().'&token='.$token);
         }
         $body = null;
         if(empty(self::$response->errors)){

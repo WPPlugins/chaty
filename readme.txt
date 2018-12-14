@@ -3,7 +3,7 @@ Contributors: galdub, tomeraharon
 Tags: whatsapp, facebook messenger, click to chat, chat, chat button, call now button
 Requires at least: 3.1
 Tested up to: 4.9.8
-Stable tag: 1.1.2
+Stable tag: 1.1.3
 Plugin URI: https://chaty.app
 
 Chat with your website visitors via their favorite channels.
@@ -50,7 +50,7 @@ Launch a Poptin popup
 5. You decide if you want to show the widget on mobile & desktop, or both!
 
 = What do you get in the Pro plan? =
-Unlock the Pro features for only $28.68/year
+Unlock the Pro features for only $25/year
 You will get all the features of the free plan, plus:
 1. Show all the channels you want at the same time (16)
 2. Customize the chat button widget color with HEX code
@@ -129,4 +129,7 @@ Once you've purchased your pro plan, go to the Chaty plugin page on your website
 * Bug fixes.
 
 = 1.1.2 =
+* Bug fixes.
+
+= 1.1.3 =
 * Bug fixes.
