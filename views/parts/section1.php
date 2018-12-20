@@ -339,7 +339,7 @@
         </div>
         <?php if (!$this->is_pro()) : ?>
             <div class="popover" style="position: relative;top: -100px;display: block;max-width: 448px;left: -12px;">
-                <a target="_blank" href="<?php echo $this->getUpgradeMenuItemUrl(); ?>">
+                <a  href="<?php echo $this->getUpgradeMenuItemUrl(); ?>">
                     <?php _e('Get unlimited channels in the Pro plan', CHT_OPT); ?>
                     <strong><?php _e('Upgrade Now', CHT_OPT); ?></strong>
                 </a>

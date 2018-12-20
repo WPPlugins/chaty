@@ -32,7 +32,7 @@ if (!$this->is_pro()) {
 
             <?php if ($this->data_check() && $this->is_pro()): ?>
 
-                <a class="btn-red" target="_blank" href="<?php echo $this->getUpgradeMenuItemUrl(); ?>">
+                <a class="btn-red" href="<?php echo $this->getUpgradeMenuItemUrl(); ?>">
                     <?php _e('Renew now', CHT_OPT); ?>
                     <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <path
@@ -50,7 +50,7 @@ if (!$this->is_pro()) {
 
             <?php elseif (!$this->data_check() && !$this->is_pro()): ?>
 
-                <a class="btn-red" target="_blank" href="<?php echo $this->getUpgradeMenuItemUrl(); ?>">
+                <a class="btn-red" href="<?php echo $this->getUpgradeMenuItemUrl(); ?>">
                     <?php _e('Upgrade Now', CHT_OPT); ?>
                     <svg width="17" height="19" viewBox="0 0 17 19" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <path

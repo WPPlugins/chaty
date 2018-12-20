@@ -713,7 +713,7 @@
     }
     $('.btn-help').click(function (event) {
       window.open(
-        'https://chaty.app/help',
+        'https://premio.io/downloads/chaty/#faq',
         '_blank' // <- This is what makes it open in a new window.
       );
     });

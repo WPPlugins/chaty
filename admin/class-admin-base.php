@@ -48,7 +48,7 @@ class CHT_Admin_Base
     }
 
     public function plugin_action_links( $links ) {
-        $links['go_pro'] = '<a href="'.CHT_PRO_URL.'" target="_blank" class="chaty-plugins-gopro">'.__( 'Upgrade', 'stars-testimonials' ).'</a>';
+        $links['go_pro'] = '<a href="'.CHT_PRO_URL.'" class="chaty-plugins-gopro">'.__( 'Upgrade', 'stars-testimonials' ).'</a>';
 
         wp_register_style( 'chaty-admin-custom-style', CHT_PLUGIN_URL.'/assets/css/admin-cht-style.css');
         wp_enqueue_style( 'chaty-admin-custom-style' );

@@ -99,7 +99,7 @@
                                 <div>
                                     <div class="circle">?</div>
                                     <?php _e('Custom color', CHT_OPT);?>
-                                    <a target="_blank" href="<?php echo $this->getUpgradeMenuItemUrl();?>">
+                                    <a href="<?php echo $this->getUpgradeMenuItemUrl();?>">
                                         (<?php _e('upgrade to pro', CHT_OPT);?>)
                                     </a>
                                 </div>
@@ -190,7 +190,7 @@
                         <input type="radio" class="custom-control-input" disabled>
                         <span class="custom-control-label"><?php _e('Custom', CHT_OPT);?> </span>
                     </span>
-                    <a target="_blank" href="<?php echo $this->getUpgradeMenuItemUrl();?>">(<?php _e('upgrade to pro', CHT_OPT);?>)</a>
+                    <a href="<?php echo $this->getUpgradeMenuItemUrl();?>">(<?php _e('upgrade to pro', CHT_OPT);?>)</a>
                 <?php endif; ?>
 
                 <div id="positionPro">
@@ -306,7 +306,7 @@
                 </label>
 
                 <?php if(!$this->is_pro()): ?>
-                    <a class="custom-control custom-radio " href="<?php echo $this->getUpgradeMenuItemUrl();?>" target="_blank">
+                    <a class="custom-control custom-radio " href="<?php echo $this->getUpgradeMenuItemUrl();?>" >
                 <?php else:?>
                     <label class="custom-control custom-radio <?php if(!$this->is_pro()) echo 'easy-modal-open'; ?>" href="#upgrade-modal">
                 <?php endif;?>
@@ -341,7 +341,7 @@
                 <?php endif;?>
 
                 <?php if(!$this->is_pro()): ?>
-                    <a class="custom-control custom-radio " href="<?php echo $this->getUpgradeMenuItemUrl();?>" target="_blank">
+                    <a class="custom-control custom-radio " href="<?php echo $this->getUpgradeMenuItemUrl();?>" >
                 <?php else:?>
                     <label class="custom-control custom-radio">
                 <?php endif;?>
@@ -374,7 +374,7 @@
 
 
                     <?php if(!$this->is_pro()): ?>
-                        <a class="custom-control custom-radio " href="<?php echo $this->getUpgradeMenuItemUrl();?>" target="_blank">
+                        <a class="custom-control custom-radio " href="<?php echo $this->getUpgradeMenuItemUrl();?>" >
                     <?php else:?>
                         <label class="custom-control custom-radio">
                     <?php endif;?>
@@ -406,7 +406,7 @@
                     <?php endif;?>
 
                 <?php if(!$this->is_pro()): ?>
-                    <a class="custom-control custom-radio " href="<?php echo $this->getUpgradeMenuItemUrl();?>" target="_blank">
+                    <a class="custom-control custom-radio " href="<?php echo $this->getUpgradeMenuItemUrl();?>" >
                 <?php else:?>
                     <label class="custom-control custom-radio">
                 <?php endif;?>
@@ -442,7 +442,7 @@
                     </label>
                 <?php endif;?>
             <?php if(!$this->is_pro()): ?>
-                <a class="upgrade-link"  target="_blank" href="<?php echo $this->getUpgradeMenuItemUrl();?>">(<?php _e('upgrade to pro', CHT_OPT);?>)</a>
+                <a class="upgrade-link" href="<?php echo $this->getUpgradeMenuItemUrl();?>">(<?php _e('upgrade to pro', CHT_OPT);?>)</a>
             <?php endif;?>
 
                 <script type="text/javascript">
@@ -494,7 +494,7 @@
                 <span class="custom-control-label">
                     px
                     <?php if(!$this->is_pro()): ?>
-                        <a target="_blank" href="<?php echo $this->getUpgradeMenuItemUrl();?>"> (<?php _e('upgrade to pro', CHT_OPT);?>)</a>
+                        <a href="<?php echo $this->getUpgradeMenuItemUrl();?>"> (<?php _e('upgrade to pro', CHT_OPT);?>)</a>
                     <?php endif ?>
                 </span>
             </div>
@@ -515,7 +515,7 @@
                         >
                         <span class="custom-control-label"><?php _e('Remove "Get widget" link', CHT_OPT);?></span>
                     </label>
-                    <a target="_blank" href="<?php echo $this->getUpgradeMenuItemUrl();?>">(<?php _e('upgrade to pro', CHT_OPT);?>)</a>
+                    <a href="<?php echo $this->getUpgradeMenuItemUrl();?>">(<?php _e('upgrade to pro', CHT_OPT);?>)</a>
                 </div>
             <?php endif; ?>
         </div>
