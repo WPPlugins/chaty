@@ -1,9 +1,9 @@
 ﻿=== Free WhatsApp, Messenger, Telegram, Email, SMS, Maps, Chat & Call button - Chaty ===
-Contributors: galdub, tomeraharon
+Contributors: galdub, tomeraharon, premio
 Tags: whatsapp, facebook messenger, click to chat, chat, chat button, call now button
 Requires at least: 3.1
-Tested up to: 5.0
-Stable tag: 1.3.1
+Tested up to: 5.1
+Stable tag: 1.3.2
 Plugin URI: https://premio.io/downloads/chaty/
 
 FREE customizable live chat and call buttons. Let your visitors contact you via Facebook Messenger, Whatsapp, Telegram, Viber, Email, SMS and more.
@@ -107,14 +107,14 @@ You can choose up to two channels (unlimited in the pro plan), display the widge
 = Is there a time limit for the free plan? =
 No. you can use the free plan as long as you want.
 
-= Can I show a Click To Call button on my site?? =
+= Can I show a Click To Call button on my site? =
 Yes! Just choose the Phone icon and add your phone number.
 
 = I don’t see the widget on my site, what should I do? =
 Please make sure you’ve chosen at least one channel and clicked on the “SAVE CHANGES” button.
 
 = How do I activate my pro plan? =
-Once you've purchased your pro plan, go to the Chaty plugin page on your website, and click on the "Enter Token" button. Fill out your token and click on the "Upgrade Now" button.
+Just follow our <a href="https://premio.io/wordpress-premio-pro-version-installation-guide/" target="_blank" title="WordPress installation guide">pro installation guide</a>.
 
 == Screenshots ==
 
