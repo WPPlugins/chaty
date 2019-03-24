@@ -170,7 +170,20 @@ class CHT_Frontend extends CHT_Admin_Base
                 }
                 if ($value = get_option('cht_social_' . $social['slug'])) {
                     if (!empty($value['value']) && (wp_is_mobile() ? isset($value['is_mobile']) : isset($value['is_desktop']))) {
-                        $arr[mb_strtolower($social['slug'])] = $value['value'];
+                        if($social['slug'] == "Viber") {
+                            $val = $value['value'];
+                            $fc = substr($val, 0, 1);
+                            if($fc == "+") {
+                                $length = -1*(strlen($val)-1);
+                                $val = substr($val, $length);
+                            }
+                            if(!wp_is_mobile()) {
+                                $val = "+".$val;
+                            }
+                            $arr[mb_strtolower($social['slug'])] = $val;
+                        } else {
+                            $arr[mb_strtolower($social['slug'])] = $value['value'];
+                        }
                     }
                 };
             endforeach;

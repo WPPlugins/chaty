@@ -89,16 +89,16 @@ if (!$this->is_pro()) {
             phoneNumberReg = /^[\+]?[(]?[0-9]{3}[)]?[-\s\.]?[0-9]{3}[-\s\.]?[0-9]{4,6}$/;
             if (jQuery("#cht-form #Whatsapp").length && jQuery("#cht-form #Whatsapp").val() != "") {
                 InputVal = jQuery.trim(jQuery("#cht-form #Whatsapp").val());
-                if (check_for_number_chaty(InputVal)) {
-                    alert("<?php echo __("For channel Whatsapp please enter a valid phone number", CHT_OPT) ?>");
+                if (check_for_number_chaty(InputVal, "Whatsapp")) {
+                    alert("<?php echo __("For channel Whatsapp, please enter a valid phone number", CHT_OPT) ?>");
                     jQuery("#cht-form #Whatsapp").focus();
                     return false;
                 }
             }
             if (jQuery("#cht-form #Phone").length && jQuery("#cht-form #Phone").val() != "") {
                 InputVal = jQuery.trim(jQuery("#cht-form #Phone").val());
-                if (check_for_number_chaty(InputVal)) {
-                    alert("<?php echo __("For channel Phone please enter a valid phone number", CHT_OPT) ?>");
+                if (check_for_number_chaty(InputVal, "Phone")) {
+                    alert("<?php echo __("For channel Phone, please enter a valid phone number", CHT_OPT) ?>");
                     jQuery("#cht-form #Phone").focus();
                     return false;
                 }
@@ -115,27 +115,32 @@ if (!$this->is_pro()) {
             }
             if (jQuery("#cht-form #SMS").length && jQuery("#cht-form #SMS").val() != "") {
                 InputVal = jQuery.trim(jQuery("#cht-form #SMS").val());
-                if (check_for_number_chaty(InputVal)) {
-                    alert("<?php echo __("For channel SMS please enter a valid phone number", CHT_OPT) ?>");
+                if (check_for_number_chaty(InputVal, "SMS")) {
+                    alert("<?php echo __("For channel SMS, please enter a valid phone number", CHT_OPT) ?>");
                     jQuery("#cht-form #SMS").focus();
                     return false;
                 }
             }
             if (jQuery("#cht-form #Viber").length && jQuery("#cht-form #Viber").val() != "") {
                 InputVal = jQuery.trim(jQuery("#cht-form #Viber").val());
-                if (check_for_number_chaty(InputVal)) {
-                    alert("<?php echo __("For channel Viber please enter a valid phone number", CHT_OPT) ?>");
+                if (check_for_number_chaty(InputVal, "Viber")) {
+                    alert("<?php echo __("For channel Viber, please enter a valid phone number", CHT_OPT) ?>");
                     jQuery("#cht-form #Viber").focus();
                     return false;
                 }
             }
-        });
+        }); 
     });
 
-    function check_for_number_chaty(phoneNumber) {
+    function check_for_number_chaty(phoneNumber, validationFor) {
         if(phoneNumber != "") {
             if(phoneNumber[0] == "+") {
-                phoneNumber.substr(1,phoneNumber.length)
+                phoneNumber = phoneNumber.substr(1,phoneNumber.length)
+            }
+            if(validationFor == "Phone") {
+                if (phoneNumber[0] == "*") {
+                    phoneNumber = phoneNumber.substr(1, phoneNumber.length)
+                }
             }
             if(isNaN(phoneNumber)) {
                 return true;

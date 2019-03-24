@@ -197,7 +197,8 @@
                     <div class="position-pro">
                         <div>
                             <label>Side selection:</label>
-                            <?php $pos_custom = empty(get_option('positionSide')) ? 'right' : get_option('positionSide'); ?>
+                            <?php $positionSide = get_option('positionSide') ?>
+                            <?php $pos_custom = empty($positionSide) ? 'right' : $positionSide; ?>
                             <div class="custom-control-group">
                                 <label class="custom-control custom-radio custom-radio-btn">
                                     <input type="radio" value="left" name="positionSide" class="custom-control-input"

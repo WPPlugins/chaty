@@ -86,14 +86,16 @@ class CHT_Admin_Base
             $errorArray[] = $error;
         }
         if(empty($errorArray)) {
+            global $current_user;
             $text_message = $postData['textarea_text'];
             $email = $postData['user_email'];
             $domain = site_url();
-
-            $subject = "Chaty bug report: ".$domain;
+            $user_name = $current_user->first_name." ".$current_user->last_name;
+            $subject = "Chaty request: ".$domain;
             $headers = "MIME-Version: 1.0\r\n";
             $headers .= "Content-Type: text/html; charset=UTF-8\r\n";
-            $headers .= 'Reply-To: '.$email.'\r\n';
+            $headers .= 'From: '.$user_name.' <'.$email.'>'.PHP_EOL ;
+            $headers .= 'Reply-To: '.$user_name.' <'.$email.'>'.PHP_EOL ;
             $headers .= 'X-Mailer: PHP/' . phpversion();
             ob_start();
             ?>
