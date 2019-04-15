@@ -1,4 +1,5 @@
-<div class="preview">
+<div class="preview-section-chaty">
+    <div class="preview" id="admin-preview">
     <h2><?php _e('Preview', CHT_OPT); ?>:</h2>
 
     <div class="page">
@@ -189,6 +190,7 @@
             <?php _e('Mobile', CHT_OPT); ?>
         </label>
     </div>
+</div>
 </div>
 <section class="section one" <?php echo ($this->is_pro()) ? 'id="pro"' : ''; ?> xmlns="http://www.w3.org/1999/html">
 

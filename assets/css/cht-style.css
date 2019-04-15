@@ -3407,3 +3407,18 @@ span.chaty-url {
 .chaty-option-box .page-options:hover .chaty-pro-feature {
     display: block;
 }
+.preview {
+    position: fixed;
+    top: 190px;
+    width: 337px;
+    height: 290px;
+    bottom: auto;
+}
+.preview-section-chaty {
+    position: static;
+    width: 352px;
+    height: 320px;
+    display: block;
+    vertical-align: baseline;
+    float: right;
+}
