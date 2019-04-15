@@ -96,35 +96,136 @@ class CHT_Frontend extends CHT_Admin_Base
                 $social_opt['is_mobile'] = isset($social_opt['is_mobile']) ? $social_opt['is_mobile'] : '';
             }
 
-            $html = '';
+            $social_opt['title'] = $item['title'];
+            ob_start();
+            $status = 0;
+            ?>
+            <li data-id="<?php echo $item['slug'] ?>" id="chaty-social-<?php echo $item['slug'] ?>">
+                <div class="channels-selected__item <?php echo ($status)?"img-active":"" ?> <?php echo ($this->is_pro()) ? 'pro' : 'free'; ?> 1 available">
+                    <div class="chaty-default-settings">
+                        <div class="move-icon">
+                            <img src="<?php echo plugin_dir_url("") ?>/chaty/assets/images/move-icon.png">
+                        </div>
+                        <div class="icon icon-md active" data-title="<?php echo $item['title']; ?>">
+                                <span class="default-chaty-icon custom-icon-<?php echo $item['slug'] ?> default_image_<?php echo $item['slug'] ?>" >
+                                    <svg width="39" height="39" viewBox="0 0 39 39" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <?php echo $item['svg']; ?>
+                                    </svg>
+                                </span>
+                        </div>
+                        <div class="channels__input-box">
+                            <input type="text"
+                                   class="channels__input"
+                                   name="cht_social_<?php echo esc_attr($item['slug']); ?>[value]"
+                                   value="<?php echo esc_attr($social_opt['value']); ?>"
+                                   data-gramm_editor="false"
+                                   id="<?php echo esc_attr($item['slug']); ?>"
+                                >
+                        </div>
+                        <div>
+                            <label class="channels__view"
+                                   for="<?php echo str_replace(' ', '_', esc_attr($this->del_space($item['slug']))); ?>Desktop">
+                                <input type="checkbox"
+                                       id="<?php echo str_replace(' ', '_', esc_attr($this->del_space($item['slug']))); ?>Desktop"
+                                       class="channels__view-check js-chanel-icon js-chanel-desktop"
+                                       data-type="<?php echo str_replace(' ', '_', strtolower(esc_attr($this->del_space($item['slug'])))); ?>"
+                                       name="cht_social_<?php echo esc_attr($item['slug']); ?>[is_desktop]"
+                                       value="checked"
+                                       data-gramm_editor="false"
+                                    <?php echo isset($social_opt['is_desktop']) ? $social_opt['is_desktop'] : ''; ?>
+                                    >
+                                <span class="channels__view-txt">Desktop</label>
+                            </label>
+                            <label class="channels__view"
+                                   for="<?php echo str_replace(' ', '_', esc_attr($this->del_space($item['slug']))); ?>Mobile">
+                                <input type="checkbox"
+                                       id="<?php echo str_replace(' ', '_', esc_attr($this->del_space($item['slug']))); ?>Mobile"
+                                       class="channels__view-check js-chanel-icon js-chanel-mobile"
+                                       data-type="<?php echo str_replace(' ', '_', strtolower(esc_attr($this->del_space($item['slug'])))); ?>"
+                                       name="cht_social_<?php echo esc_attr($item['slug']); ?>[is_mobile]"
+                                       value="checked"
+                                       data-gramm_editor="false"
+                                    <?php echo isset($social_opt['is_mobile']) ? $social_opt['is_mobile'] : ''; ?>
+                                    >
+                                <span class="channels__view-txt">Mobile</span>
+                            </label>
+                        </div>
+                        <div class="chaty-settings" onclick="toggle_chaty_setting('<?php echo esc_attr($item['slug']); ?>')">
+                            <a href="javascript:;"><span class="dashicons dashicons-admin-generic"></span></a>
+                        </div>
+                        <div class="input-example">
+                            <?php _e('For example', CHT_OPT); ?>: <?php echo $item['example']; ?>
+                        </div>
+                        <?php if($item['slug'] == "Viber") { ?>
+                            <div class="viber-help">
+                                <span>Try to remove the "+" and your country code</span>
+                                Doesn't work?
+                            </div>
+                        <?php } ?>
+                    </div>
+                    <div class="chaty-advance-settings">
+                        <div class="chaty-setting-col">
+                            <label>Icon Appearance</label>
+                            <div>
+                                <input readonly type="text" name="" class="chaty-color-field" value="" style="background-color: <?php echo $item['color'] ?>" />
 
-            $html .= '<div class="channels-selected__item ' . esc_attr($version) . ' available">';
-            $html .= '<div class="icon icon-md active" data-title="' . esc_attr($this->del_space($social)) . '">
-                            <svg width="39" height="39" viewBox="0 0 39 39" fill="none" xmlns="http://www.w3.org/2000/svg" >';
-            $html .= $item['svg'];
-            $html .= '</svg>';
-            $html .= '</div>';
-            $html .= '<div class="channels__input-box">';
-            $html .= '<input type="text" class="channels__input" id="' . esc_attr($social) . '" name="cht_social_' . esc_attr($social) . '[value]" value="' . esc_attr($social_opt['value']) . '">';
-            $html .= '<button class="btn-cancel" data-social="' . esc_attr($social) . '">
-                                <svg width="14" height="13" viewBox="0 0 14 13" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                    <rect width="15.6301" height="2.24494" rx="1.12247" transform="translate(2.26764 0.0615997) rotate(45)" fill="white"/>
-                                    <rect width="15.6301" height="2.24494" rx="1.12247" transform="translate(13.3198 1.649) rotate(135)" fill="white"/>
-                                </svg>
-                            </button>';
-            $html .= '</div>';
-            $html .= '<label class="channels__view" for="' . str_replace(' ', '_', esc_attr($this->del_space($social))) . 'Desktop">';
-            $html .= '<input type="checkbox" class="channels__view-check js-chanel-icon js-chanel-desktop" data-type="' . strtolower(esc_attr($this->del_space($social))) . '" id="' . esc_attr($social) . 'Desktop" name="cht_social_' . esc_attr($social) . '[is_desktop]" value="checked" ' . $social_opt['is_desktop'] . ' >';
-            $html .= '<span class="channels__view-txt">Desktop</span>';
-            $html .= '</label>';
-            $html .= '<label class="channels__view" for="' . str_replace(' ', '_', esc_attr($this->del_space($social))) . 'Mobile">';
-            $html .= '<input type="checkbox" class="channels__view-check js-chanel-icon js-chanel-mobile" data-type="' . strtolower(esc_attr($this->del_space($social))) . '" id="' . esc_attr($social) . 'Mobile" name="cht_social_' . esc_attr($social) . '[is_mobile]" value="checked" ' . $social_opt['is_mobile'] . ' >';
-            $html .= '<span class="channels__view-txt">Mobile</span>';
-            $html .= '</label>';
-            $html .= '<div class="input-example">' . __('For example:', 'chaty');
-            $html .= esc_html($item['example']);
-            $html .= '</div>';
-            $html .= '</div>';
+                                <a href="javascript:;" class="upload-chaty-icon"><span class="dashicons dashicons-upload"></span> Custom Image</a>
+                            </div>
+                        </div>
+                        <div class="clear clearfix"></div>
+                        <div class="chaty-setting-col">
+                            <label>On Hover Text</label>
+                            <div>
+                                <input readonly type="text" name="" value="<?php echo $social_opt['title'] ?>">
+                            </div>
+                        </div>
+                        <div class="clear clearfix"></div>
+                        <?php if($item['slug'] == "Whatsapp") { ?>
+                            <div class="clear clearfix"></div>
+                            <div class="chaty-setting-col">
+                                <label>Pre Set Message</label>
+                                <div>
+                                    <input id="cht_social_message_<?php echo esc_attr($item['slug']); ?>" type="text" name="" value="" >
+                                </div>
+                            </div>
+                        <?php } else if($item['slug'] == "Email") { ?>
+                            <div class="clear clearfix"></div>
+                            <div class="chaty-setting-col">
+                                <label>Mail Subject</label>
+                                <div>
+                                    <input id="cht_social_message_<?php echo esc_attr($item['slug']); ?>" type="text" name="" value="" >
+                                </div>
+                            </div>
+                        <?php } else if($item['slug'] == "WeChat") { ?>
+                            <div class="clear clearfix"></div>
+                            <div class="chaty-setting-col">
+                                <label>Upload QR Code</label>
+                                <div>
+                                    <a class="cht-upload-image " id="upload_qr_code" href="javascript:;" >
+                                        <span class="dashicons dashicons-upload"></span>
+                                    </a>
+                                </div>
+                            </div>
+                        <?php } ?>
+                        <div class="chaty-pro-feature">
+                            <a target="_blank" href="<?php echo $this->getUpgradeMenuItemUrl();?>">
+                                <?php _e('Upgrade to Pro', CHT_OPT);?>
+                            </a>
+                        </div>
+                    </div>
+                    <button class="btn-cancel" data-social="<?php echo esc_attr($item['slug']); ?>">
+                        <svg width="14" height="13" viewBox="0 0 14 13" fill="none"
+                             xmlns="http://www.w3.org/2000/svg">
+                            <rect width="15.6301" height="2.24494" rx="1.12247"
+                                  transform="translate(2.26764 0.0615997) rotate(45)" fill="white"/>
+                            <rect width="15.6301" height="2.24494" rx="1.12247"
+                                  transform="translate(13.3198 1.649) rotate(135)" fill="white"/>
+                        </svg>
+                    </button>
+                </div>
+            </li>
+            <?php
+            $html = ob_get_clean();
 
             echo json_encode($html);
         }

@@ -3,7 +3,7 @@ Contributors: galdub, tomeraharon, premio
 Tags: whatsapp, facebook messenger, click to chat, chat, chat button, call now button
 Requires at least: 3.1
 Tested up to: 5.1
-Stable tag: 1.3.4
+Stable tag: 2.0.1
 Plugin URI: https://premio.io/downloads/chaty/
 
 FREE customizable live chat and call buttons. Let your visitors contact you via Facebook Messenger, Whatsapp, Telegram, Viber, Email, SMS and more.
@@ -21,7 +21,6 @@ Show a chat button on the bottom of your site and communicate with your customer
 Are you looking for a chat button or a click to call button? Want to make it easier for your potential customers to contact you via Facebook Messenger or Telegram?
 
 Chaty is the perfect chat plugin for you! With Chaty you can display call widget, Whatsapp button, email button, SMS button, Google Maps button, Vkontakte button, Line.me button, Viber button and other chat widgets.
-
 
 = Choose from 16 different channels =
 WhatsApp chat
@@ -48,17 +47,23 @@ Launch a Poptin popup
 4. Choose between 7 different colors
 5. You decide if you want to show the widget on mobile & desktop, or both!
 6. New feature: now you can show different channels for mobile and desktop. E.g. On mobile you can display a call now button, Viber button, and a Telegram button, and on desktop you can display a WhatsApp button and a Facebook Messenger chat button.
+7. New feature: change the channel icons order using drag and drop interface.
 
 
 = What do you get in the Pro plan? =
 Unlock the Pro features for only $25/year
 You will get all the features of the free plan, plus:
+
 1. Show all the channels you want at the same time (16)
 2. Customize the chat button widget color with HEX code
 3. Change the location of the widget on the screen by the pixel
-4. New feature: Change the size of the widget
-5. New feature: Choose between new chat button designs or upload your own custom chat button design
+4. Change the size of the widget
+5. Choose between new chat button designs or upload your own custom chat button design
 6. Remove the "Get widget" link on the chat button
+7. New feature: you can show (or don't show) the chat widget using targeting rules such as specific pages, pages that contain a string, and pages that start or end with a string
+8. New feature: fully customize all chat icons including colors, text on hover, and even upload your own custom image per channel button. You can also translate the "Hide" text to your language now :)
+9. New feature: create a pre-set WhatsApp chat message and pre-set email subject line. When people click on your WhatsApp button or email icon, you pre-set message will be automatically loaded
+10. New feature: fire a Google Analytics event every time one of your channels buttons is clicked. That's great news for you, because now you can fully track any click to call, chat, navigate, and more
 
 = How does each channel work? =
 * WhatsApp chat - add your phone number and once the visitors click on the WhatsApp chat button, WhatsApp chat interface will be launched. On desktop it will launch desktop WhatsApp web interface, and on mobile it will launch the WhatsApp app conversation window.
@@ -81,8 +86,7 @@ You will get all the features of the free plan, plus:
 
 * Line.me - Line is a free app for instant communications on desktop and mobile devices. With Line you can send texts, images, video and audio, and conduct free VoIP conversations and video conferences. Add your Line URL and let your visitors contact you easily via Line app.
 
-* WeChat - is a Chinese multi-purpose messaging, social media and mobile payment app. Add your WeChat User ID and let your visitors search for you easily WeChat app.
-
+* WeChat - is a Chinese multi-purpose messaging, social media and mobile payment app. Add your WeChat User ID and let your visitors search for you easily WeChat app. In the pro plan, you can upload a QR code.
 
 * Viber - is a cross-platform instant messaging and voice over IP app. Add your phone number and let you visitors call you and message your via the Viber chat button.
 
@@ -90,9 +94,12 @@ You will get all the features of the free plan, plus:
 
 * Google maps - add your business location link as it shown on Google maps, and direct your visitors to your business’ location through Google maps app.
 
-* Link to an external channel/contact page - add a link to any web-page you want (for example, contact page) and drive more visitors to get in touch with you.
+* Link to an external channel/contact page - add a link to any web-page you want (for example, contact page) and drive more visitors to get in touch with you. A popular use case for the direct link channel (using the customization options of the Pro plan) would be to upload a Facebook Messenger icon, and link it to your Facebook Messenger chatbot Chatfuel, Manychat, or and other Messenger bot platform.
 
 * Launch a Poptin popup - add a ‘direct link’ of your popup from your Poptin.com account, and launch a popup with a contact form when the visitor clicks on the button.
+
+= Chaty is GDPR complaint =
+We don't store any local data about your visitors. Any time your visitors click on any your the channels buttons, Chaty will forward the visitor to the relevant platform without saving any local data about it.
 
 == Installation ==
 1. Install and activate Chaty plugin on your WordPress website
@@ -124,6 +131,9 @@ Just follow our <a href="https://premio.io/wordpress-premio-pro-version-installa
 4. You can also create a single channel widget for click to chat, call and more
 
 == Changelog ==
+
+= 2.0.1 =
+* Change channels order using drag and drop interface
 
 = 1.3.4 =
 * Changed Skype functionality from call to chat

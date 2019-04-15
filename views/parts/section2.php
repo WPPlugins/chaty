@@ -1,4 +1,4 @@
-<section class="section" xmlns="http://www.w3.org/1999/html">
+<section class="section section2" xmlns="http://www.w3.org/1999/html">
     <h1 class="section-title">
         <strong><?php _e('Step', CHT_OPT);?> 2:</strong> <?php _e('Customize your widget', CHT_OPT);?>
     </h1>
@@ -500,6 +500,66 @@
                 </span>
             </div>
         </div>
+
+    <div class="form-horizontal__item flex-center">
+        <label class="form-horizontal__item-label"><?php _e('Google Analytics', CHT_OPT);?>:</label>
+        <div>
+            <label class="switch">
+                <?php
+                $checked = get_option('cht_google_analytics');
+                ?>
+                <span class="switch__label"><?php _e('Off', CHT_OPT);?></span>
+                <input disabled data-gramm_editor="false" type="checkbox" name="cht_google_analytics" value="1" <?php echo (!empty($checked)) ? 'checked' : ''; ?>>
+                <span class="switch__styled"></span>
+                <span class="switch__label"><?php _e('On', CHT_OPT);?></span>&nbsp;&nbsp;
+                <a href="<?php echo $this->getUpgradeMenuItemUrl();?>">(<?php _e('upgrade to pro', CHT_OPT);?>)</a>
+            </label>
+        </div>
+    </div>
+
+    <div class="form-horizontal__item" id="custom-rules">
+        <label class="form-horizontal__item-label">Show on:</label>
+        <div class="chaty-option-box">
+            <div class="page-options">
+                <div class="chaty-page-option">
+                    <div class="url-content">
+                        <div class="url-select">
+                            <select class="cht-required" id="url_shown_on___count___option">
+                                <option value="show_on">Show on</option>
+                                <option value="not_show_on">Don't show on</option>
+                            </select>
+                        </div>
+                        <div class="url-option">
+                            <select class="url-options cht-required" id="url_rules___count___option">
+                                <option selected="selected" disabled value="">Select Rule</option>
+                            </select>
+                        </div>
+                        <div class="url-box">
+                            <span class='chaty-url'><?php echo site_url("/"); ?></span>
+                        </div>
+                        <div class="url-values">
+                            <input type="text" class="cht-required" value="" id="url_rules___count___value" />
+                        </div>
+                        <div class="url-buttons">
+                            <a class="remove-chaty" href="javascript:;">
+                                <svg width="14" height="13" viewBox="0 0 14 13" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <rect width="15.6301" height="2.24494" rx="1.12247" transform="translate(2.26764 0.0615997) rotate(45)" fill="white"></rect>
+                                    <rect width="15.6301" height="2.24494" rx="1.12247" transform="translate(13.3198 1.649) rotate(135)" fill="white"></rect>
+                                </svg>
+                            </a>
+                        </div>
+                        <div class="clear"></div>
+                    </div>
+                </div>
+                <div class="chaty-pro-feature">
+                    <a target="_blank" href="<?php echo $this->getUpgradeMenuItemUrl();?>">
+                        <?php _e('Upgrade to Pro', CHT_OPT);?>
+                    </a>
+                </div>
+            </div>
+            <a href="javascript:;" class="create-rule" id="create-rule">Add Rule</a>
+        </div>
+    </div>
 
         <?php // Credit ?>
         <div class="form-horizontal__item credit">

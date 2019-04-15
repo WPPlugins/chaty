@@ -5,10 +5,9 @@
   Description: Chat with your website visitors via their favorite channels. Show a chat icon on the bottom of your site and communicate with your customers.
   Author: Premio
   Author URI: https://premio.io/downloads/chaty/
-  Version: 1.3.4
+  Version: 2.0.1
   License: GPL2
 */
-
 
 if (!defined('ABSPATH')) {
     exit; // don't access directly

@@ -190,8 +190,7 @@
         </label>
     </div>
 </div>
-<section class="section one" <?php echo ($this->is_pro()) ? 'id="pro"' : ''; ?> style="padding-bottom: 0; margin-bottom: -94px;
-" xmlns="http://www.w3.org/1999/html">
+<section class="section one" <?php echo ($this->is_pro()) ? 'id="pro"' : ''; ?> xmlns="http://www.w3.org/1999/html">
 
     <h1 class="section-title">
         <strong><?php _e('Step', CHT_OPT); ?> 1:</strong> <?php _e('Choose your channels', CHT_OPT); ?>
@@ -220,13 +219,21 @@
             <?php endforeach; ?>
         <?php endif; ?>
     </div>
+    <div class="popover" >
+        <a  href="<?php echo $this->getUpgradeMenuItemUrl(); ?>">
+            <?php _e('Get unlimited channels in the Pro plan', CHT_OPT); ?>
+            <strong><?php _e('Upgrade Now', CHT_OPT); ?></strong>
+        </a>
+    </div>
     <input data-gramm_editor="false" type="text" class="add_slug"
            name="cht_numb_slug"
            placeholder="test"
            value="<?php echo esc_attr(get_option('cht_numb_slug')); ?>"
+           id="cht_numb_slug"
            hidden>
 
-    <div class="channels-selected">
+    <div class="channels-selected" id="channels-selected-list">
+        <ul id="channels-selected-list" class="channels-selected-list channels-selected">
         <?php if ($this->socials) :
             $social = get_option('cht_numb_slug'); ?>
             <?php $social = explode(",", $social); ?>
@@ -245,23 +252,121 @@
                         'is_desktop' => 'checked'
                     ];
                 }
+                $value['title'] = $social['title'];
+                $status = 0;
                 ?>
-                <div class="channels-selected__item <?php echo ($this->is_pro()) ? 'pro' : 'free'; ?> 1 available">
-                    <div class="icon icon-md active"
-                         data-title="<?php echo str_replace(' ', '_', strtolower(esc_attr($this->del_space($social['slug'])))); ?>">
-                        <svg width="39" height="39" viewBox="0 0 39 39" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <?php echo $social['svg']; ?>
-                        </svg>
-                    </div>
-                    <div class="channels__input-box">
-                        <input type="text"
-                               class="channels__input"
-                               name="cht_social_<?php echo esc_attr($social['slug']); ?>[value]"
-                               value="<?php echo esc_attr($value['value']); ?>"
-                               data-gramm_editor="false"
-                               placeholder="<?php echo isset($social['input_placeholder'])?$social['input_placeholder']:"" ?>"
-                               id="<?php echo esc_attr($social['slug']); ?>"
-                            >
+                <li data-id="<?php echo $social['slug'] ?>" id="chaty-social-<?php echo $social['slug'] ?>">
+                    <div class="channels-selected__item <?php echo ($status)?"img-active":"" ?> <?php echo ($this->is_pro()) ? 'pro' : 'free'; ?> 1 available">
+                        <div class="chaty-default-settings">
+                            <div class="move-icon">
+                                <img src="<?php echo plugin_dir_url("") ?>/chaty/assets/images/move-icon.png">
+                            </div>
+                            <div class="icon icon-md active" data-title="<?php echo $social['title']; ?>">
+                                <span class="default-chaty-icon custom-icon-<?php echo $social['slug'] ?> default_image_<?php echo $social['slug'] ?>" >
+                                    <svg width="39" height="39" viewBox="0 0 39 39" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <?php echo $social['svg']; ?>
+                                    </svg>
+                                </span>
+                            </div>
+                            <div class="channels__input-box">
+                                <input type="text"
+                                       class="channels__input"
+                                       name="cht_social_<?php echo esc_attr($social['slug']); ?>[value]"
+                                       value="<?php echo esc_attr($value['value']); ?>"
+                                       data-gramm_editor="false"
+                                       id="<?php echo esc_attr($social['slug']); ?>"
+                                    >
+                            </div>
+                            <div>
+                                <label class="channels__view"
+                                       for="<?php echo str_replace(' ', '_', esc_attr($this->del_space($social['slug']))); ?>Desktop">
+                                    <input type="checkbox"
+                                           id="<?php echo str_replace(' ', '_', esc_attr($this->del_space($social['slug']))); ?>Desktop"
+                                           class="channels__view-check js-chanel-icon js-chanel-desktop"
+                                           data-type="<?php echo str_replace(' ', '_', strtolower(esc_attr($this->del_space($social['slug'])))); ?>"
+                                           name="cht_social_<?php echo esc_attr($social['slug']); ?>[is_desktop]"
+                                           value="checked"
+                                           data-gramm_editor="false"
+                                        <?php echo isset($value['is_desktop']) ? $value['is_desktop'] : ''; ?>
+                                        >
+                                    <span class="channels__view-txt">Desktop</label>
+                                </label>
+                                <label class="channels__view"
+                                       for="<?php echo str_replace(' ', '_', esc_attr($this->del_space($social['slug']))); ?>Mobile">
+                                    <input type="checkbox"
+                                           id="<?php echo str_replace(' ', '_', esc_attr($this->del_space($social['slug']))); ?>Mobile"
+                                           class="channels__view-check js-chanel-icon js-chanel-mobile"
+                                           data-type="<?php echo str_replace(' ', '_', strtolower(esc_attr($this->del_space($social['slug'])))); ?>"
+                                           name="cht_social_<?php echo esc_attr($social['slug']); ?>[is_mobile]"
+                                           value="checked"
+                                           data-gramm_editor="false"
+                                        <?php echo isset($value['is_mobile']) ? $value['is_mobile'] : ''; ?>
+                                        >
+                                    <span class="channels__view-txt">Mobile</span>
+                                </label>
+                            </div>
+                            <div class="chaty-settings" onclick="toggle_chaty_setting('<?php echo esc_attr($social['slug']); ?>')">
+                                <a href="javascript:;"><span class="dashicons dashicons-admin-generic"></span></a>
+                            </div>
+                            <div class="input-example">
+                                <?php _e('For example', CHT_OPT); ?>: <?php echo $social['example']; ?>
+                            </div>
+                            <?php if($social['slug'] == "Viber") { ?>
+                                <div class="viber-help">
+                                    <span>Try to remove the "+" and your country code</span>
+                                    Doesn't work?
+                                </div>
+                            <?php } ?>
+                        </div>
+                        <div class="chaty-advance-settings">
+                            <div class="chaty-setting-col">
+                                <label>Icon Appearance</label>
+                                <div>
+                                    <input readonly type="text" name="" class="chaty-color-field" value="" style="background-color: <?php echo $social['color'] ?>" />
+                                    <a href="javascript:;" class="upload-chaty-icon"><span class="dashicons dashicons-upload"></span> Custom Image</a>
+                                </div>
+                            </div>
+                            <div class="clear clearfix"></div>
+                            <div class="chaty-setting-col">
+                                <label>On Hover Text</label>
+                                <div>
+                                    <input readonly type="text" name="" value="<?php echo $value['title'] ?>">
+                                </div>
+                            </div>
+                            <div class="clear clearfix"></div>
+                            <?php if($social['slug'] == "Whatsapp") { ?>
+                                <div class="clear clearfix"></div>
+                                <div class="chaty-setting-col">
+                                    <label>Pre Set Message</label>
+                                    <div>
+                                        <input id="cht_social_message_<?php echo esc_attr($social['slug']); ?>" type="text" name="cht_social_<?php echo esc_attr($social['slug']); ?>[pre_set_message]" value="<?php echo isset($value['pre_set_message'])?$value['pre_set_message']:"" ?>" >
+                                    </div>
+                                </div>
+                            <?php } else if($social['slug'] == "Email") { ?>
+                                <div class="clear clearfix"></div>
+                                <div class="chaty-setting-col">
+                                    <label>Mail Subject</label>
+                                    <div>
+                                        <input id="cht_social_message_<?php echo esc_attr($social['slug']); ?>" type="text" name="" value="" >
+                                    </div>
+                                </div>
+                            <?php } else if($social['slug'] == "WeChat") { ?>
+                                <div class="clear clearfix"></div>
+                                <div class="chaty-setting-col">
+                                    <label>Upload QR Code</label>
+                                    <div>
+                                        <a class="cht-upload-image " id="upload_qr_code" href="javascript:;" >
+                                            <span class="dashicons dashicons-upload"></span>
+                                        </a>
+                                    </div>
+                                </div>
+                            <?php } ?>
+                            <div class="chaty-pro-feature">
+                                <a target="_blank" href="<?php echo $this->getUpgradeMenuItemUrl();?>">
+                                    <?php _e('Upgrade to Pro', CHT_OPT);?>
+                                </a>
+                            </div>
+                        </div>
                         <button class="btn-cancel" data-social="<?php echo esc_attr($social['slug']); ?>">
                             <svg width="14" height="13" viewBox="0 0 14 13" fill="none"
                                  xmlns="http://www.w3.org/2000/svg">
@@ -272,81 +377,59 @@
                             </svg>
                         </button>
                     </div>
-                    <div>
-                        <label class="channels__view"
-                               for="<?php echo str_replace(' ', '_', esc_attr($this->del_space($social['slug']))); ?>Desktop">
-                            <input type="checkbox"
-                                   id="<?php echo str_replace(' ', '_', esc_attr($this->del_space($social['slug']))); ?>Desktop"
-                                   class="channels__view-check js-chanel-icon js-chanel-desktop"
-                                   data-type="<?php echo str_replace(' ', '_', strtolower(esc_attr($this->del_space($social['slug'])))); ?>"
-                                   name="cht_social_<?php echo esc_attr($social['slug']); ?>[is_desktop]"
-                                   value="checked"
-                                   data-gramm_editor="false"
-                                <?php echo isset($value['is_desktop']) ? $value['is_desktop'] : ''; ?>
-                                >
-                            <span class="channels__view-txt">Desktop</label>
-                        </label>
-                        <label class="channels__view"
-                               for="<?php echo str_replace(' ', '_', esc_attr($this->del_space($social['slug']))); ?>Mobile">
-                            <input type="checkbox"
-                                   id="<?php echo str_replace(' ', '_', esc_attr($this->del_space($social['slug']))); ?>Mobile"
-                                   class="channels__view-check js-chanel-icon js-chanel-mobile"
-                                   data-type="<?php echo str_replace(' ', '_', strtolower(esc_attr($this->del_space($social['slug'])))); ?>"
-                                   name="cht_social_<?php echo esc_attr($social['slug']); ?>[is_mobile]"
-                                   value="checked"
-                                   data-gramm_editor="false"
-                                <?php echo isset($value['is_mobile']) ? $value['is_mobile'] : ''; ?>
-                                >
-                            <span class="channels__view-txt">Mobile</span>
-                        </label>
-                    </div>
-                    <div class="input-example">
-                        <?php _e('For example', CHT_OPT); ?>: <?php echo $social['example']; ?>
-                    </div>
-                </div>
+                </li>
             <?php endforeach; ?>
         <?php endforeach?>
         <?php endif; ?>
-
-        <div class="channels-selected__item disabled" style="opacity: 0;">
-            <div class="icon icon-md active" style="opacity: 0;"
-                 data-toggle="tooltip"
-                 data-placement="top"
-                 data-title="vk">
-                <svg width="39" height="39" viewBox="0 0 39 39" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <circle class="color-element" cx="19.4395" cy="19.4395" r="19.4395" fill="#5076AA"/>
-                    <path
-                        d="M11.0953 12.4775H12.5097C12.5097 12.4775 12.934 12.4774 13.0755 12.1971C13.2169 12.0569 13.2169 11.6363 13.2169 11.6363C13.2169 11.6363 13.2169 9.81373 14.0656 9.53334C14.9142 9.25294 15.9043 11.2157 17.0359 12.0569C17.8845 12.6176 18.5917 12.4775 18.5917 12.4775H21.562C21.562 12.4775 23.1178 12.3373 22.4106 11.2157C22.4106 11.0755 21.9863 10.2343 20.1476 8.69216C18.3088 7.0098 18.4503 7.29019 20.8548 4.20588C22.2692 2.38333 22.835 1.26176 22.6935 0.700978C22.5521 0.28039 21.562 0.42059 21.562 0.42059H18.1674C18.1674 0.42059 17.8845 0.420588 17.7431 0.560784C17.6016 0.70098 17.4602 0.981371 17.4602 0.981371C17.4602 0.981371 16.8944 2.38333 16.1872 3.6451C14.6313 6.16863 14.0656 6.30882 13.7827 6.16863C13.2169 5.74804 13.3584 4.62647 13.3584 3.92549C13.3584 1.40196 13.7827 0.420589 12.6512 0.140197C12.2268 1.06543e-06 11.944 -2.13922e-06 11.0953 -2.13922e-06C9.82233 -2.13922e-06 8.83224 -1.06543e-06 8.26647 0.280391C7.84215 0.420587 7.55927 0.841177 7.70071 0.841177C7.9836 0.841177 8.40792 0.98137 8.6908 1.40196C8.97368 1.82255 8.97368 2.94412 8.97368 2.94412C8.97368 2.94412 9.11513 5.88824 8.54936 6.16863C8.12503 6.44902 7.41783 5.88824 6.14485 3.6451C5.43764 2.52353 4.87188 1.12157 4.87188 1.12157C4.87188 1.12157 4.73044 0.841174 4.589 0.700978C4.30611 0.560782 4.02323 0.560784 4.02323 0.560784H0.770071C0.770071 0.560784 0.345746 0.560785 0.0628629 0.841177C-0.0785787 0.981374 0.0628629 1.40196 0.0628629 1.40196C0.0628629 1.40196 2.60881 7.2902 5.43764 10.2343C8.12503 12.7578 11.0953 12.4775 11.0953 12.4775Z"
-                        transform="translate(6.78613 14.4898)" fill="white"/>
-                </svg>
-            </div>
-
-            <input data-gramm_editor="false" type="text" placeholder="<?php _e('Phone number', CHT_OPT); ?>">
-
-            <div class="input-example">
-                <?php _e('For example', CHT_OPT); ?>: +1507854875
-            </div>
-
-            <button class="btn-cancel">
-                <svg width="14" height="13" viewBox="0 0 14 13" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <rect width="15.6301" height="2.24494" rx="1.12247"
-                          transform="translate(2.26764 0.0615997) rotate(45)" fill="white"/>
-                    <rect width="15.6301" height="2.24494" rx="1.12247" transform="translate(13.3198 1.649) rotate(135)"
-                          fill="white"/>
-                </svg>
-            </button>
+            <li class="chaty-cls-setting" data-id="" id="chaty-social-close">
+                <div class="channels-selected__item <?php echo ($this->is_pro()) ? 'pro' : 'free'; ?> 1 available">
+                    <div class="chaty-default-settings">
+                        <div class="move-icon">
+                            <img src="<?php echo plugins_url() ?>/chaty/assets/images/move-icon.png" style="opacity:0"; />
+                        </div>
+                        <div class="icon icon-md active" data-title="close">
+                            <span id="image_data_close">
+                                <svg viewBox="0 0 54 54" fill="none" xmlns="http://www.w3.org/2000/svg"><ellipse cx="26" cy="26" rx="26" ry="26" fill="#A886CD"></ellipse><rect width="27.1433" height="3.89857" rx="1.94928" transform="translate(18.35 15.6599) scale(0.998038 1.00196) rotate(45)" fill="white"></rect><rect width="27.1433" height="3.89857" rx="1.94928" transform="translate(37.5056 18.422) scale(0.998038 1.00196) rotate(135)" fill="white"></rect></svg>
+                            </span>
+                            <span class="default_image_close" style="display: none;">
+                                 <svg viewBox="0 0 54 54" fill="none" xmlns="http://www.w3.org/2000/svg"><ellipse cx="26" cy="26" rx="26" ry="26" fill="#A886CD"></ellipse><rect width="27.1433" height="3.89857" rx="1.94928" transform="translate(18.35 15.6599) scale(0.998038 1.00196) rotate(45)" fill="white"></rect><rect width="27.1433" height="3.89857" rx="1.94928" transform="translate(37.5056 18.422) scale(0.998038 1.00196) rotate(135)" fill="white"></rect></svg>
+                            </span>
+                        </div>
+                        <div class="channels__input-box cls-btn-settings">
+                            <input type="text"
+                                   class="channels__input"
+                                   name=""
+                                   value="Hide"
+                                   data-gramm_editor="false"
+                                   readonly
+                                >
+                            <a target="_blank" href="<?php echo $this->getUpgradeMenuItemUrl();?>">
+                                <?php _e('Upgrade to Pro', CHT_OPT);?>
+                            </a>
+                        </div>
+                        <div class="chaty-settings cls-btn">
+                            <a href="javascript:;"><span class="dashicons dashicons-admin-generic"></span></a>
+                        </div>
+                        <div class="input-example cls-btn-settings">
+                            <?php _e('On hover Close button text', CHT_OPT); ?>
+                        </div>
+                    </div>
+                    <button class="btn-cancel close-btn-set" data-social="<?php echo esc_attr($social['slug']); ?>">
+                        <svg width="14" height="13" viewBox="0 0 14 13" fill="none"
+                             xmlns="http://www.w3.org/2000/svg">
+                            <rect width="15.6301" height="2.24494" rx="1.12247"
+                                  transform="translate(2.26764 0.0615997) rotate(45)" fill="white"/>
+                            <rect width="15.6301" height="2.24494" rx="1.12247"
+                                  transform="translate(13.3198 1.649) rotate(135)" fill="white"/>
+                        </svg>
+                    </button>
+                </div>
+            </li>
+        </ul>
+        <div class="clear clearfix"></div>
+        <div class="channels-selected__item disabled" >
 
         </div>
-        <?php if (!$this->is_pro()) : ?>
-            <div class="popover" style="position: relative;top: -100px;display: block;max-width: 448px;left: -12px;">
-                <a  href="<?php echo $this->getUpgradeMenuItemUrl(); ?>">
-                    <?php _e('Get unlimited channels in the Pro plan', CHT_OPT); ?>
-                    <strong><?php _e('Upgrade Now', CHT_OPT); ?></strong>
-                </a>
-            </div>
-        <?php endif; ?>
-
-
     </div>
 
 

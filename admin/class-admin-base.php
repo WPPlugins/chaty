@@ -45,6 +45,107 @@ class CHT_Admin_Base
 
         /* ADD Upgrade link to plugin */
         add_filter( 'plugin_action_links_' . CHT_PLUGIN_BASE, [ $this, 'plugin_action_links' ] );
+
+        add_action( 'admin_footer', array( $this, 'add_deactivate_modal' ) );
+        add_action( 'wp_ajax_chaty_plugin_deactivate', array( $this, 'chaty_plugin_deactivate' ) );
+    }
+
+    public function chaty_plugin_deactivate() {
+        global $current_user;
+        $postData = $_POST;
+        $reason = $postData['reason'];
+        $message = "";
+        $message2 = "";
+        switch($reason) {
+            case 1:
+                $message = "I don't need it anymore";
+                break;
+            case 2:
+                $message = "I found an alternative plugin";
+                $message2 = $postData['reason_detail'];
+                break;
+            case 3:
+                $message = "It doesn't work on my site";
+                break;
+            case 4:
+                $message = "I'll come back later";
+                break;
+            case 5:
+                $message = "Other";
+                $message2 = $postData['reason_detail'];
+        }
+        $email = get_option( 'admin_email' );
+        $domain = site_url();
+        $user_name = $current_user->first_name." ".$current_user->last_name;
+        $subject = "Chaty was removed from {$domain} because {$message}";
+        if($message2 != "") {
+            $subject .= ": ".$message2;
+        }
+        $headers = "MIME-Version: 1.0\r\n";
+        $headers .= "Content-Type: text/html; charset=UTF-8\r\n";
+        $headers .= 'From: '.$user_name.' <'.$email.'>'.PHP_EOL ;
+        $headers .= 'Reply-To: '.$user_name.' <'.$email.'>'.PHP_EOL ;
+        $headers .= 'X-Mailer: PHP/' . phpversion();
+        ob_start();
+        ?>
+        <table border="0" cellspacing="0" cellpadding="5">
+            <tr>
+                <th>Plugin</th>
+                <td>Chaty Pro</td>
+            </tr>
+            <tr>
+                <th>Plugin Version</th>
+                <td><?php echo CHT_CURRENT_VERSION ?></td>
+            </tr>
+            <tr>
+                <th>Domain</th>
+                <td><?php echo $domain ?></td>
+            </tr>
+            <tr>
+                <th>Email</th>
+                <td><?php echo $email ?></td>
+            </tr>
+            <tr>
+                <th>Reason</th>
+                <td><?php echo nl2br($message) ?></td>
+            </tr>
+            <?php if($message2 != "") { ?>
+                <tr>
+                    <th>Comment:</th>
+                    <td><?php echo nl2br($message2) ?></td>
+                </tr>
+            <?php } ?>
+            <tr>
+                <th>WordPress Version</th>
+                <td><?php echo get_bloginfo('version') ?></td>
+            </tr>
+            <tr>
+                <th>PHP Version</th>
+                <td><?php echo PHP_VERSION ?></td>
+            </tr>
+        </table>
+        <?php
+        $content = ob_get_clean();
+        $to = "contact+removed@premio.io";
+        $status = wp_mail($to, $subject, $content, $headers);
+        if($status) {
+            $response['status'] = 1;
+        } else {
+            $response['status'] = 0;
+            $response['message'] = "Not able to send mail";
+        }
+        echo json_encode($response);
+        die;
+    }
+
+    public function add_deactivate_modal() {
+        global $pagenow;
+
+        if ( 'plugins.php' !== $pagenow ) {
+            return;
+        }
+
+        include CHT_DIR . '/views/modals/chaty-deactivate-form.php';
     }
 
     public function plugin_action_links( $links ) {
@@ -170,7 +271,7 @@ class CHT_Admin_Base
         wp_enqueue_script( $this->plugin_slug . '-jq-ui', 'https://ajax.googleapis.com/ajax/libs/jqueryui/1.11.3/jquery-ui.min.js');
         wp_enqueue_script( $this->plugin_slug .'fileinput', plugins_url('../assets/js/fileinput.min.js', __FILE__), array( 'jquery' ));
         wp_enqueue_script( $this->plugin_slug .'pop', plugins_url('../assets/js/popper.min.js', __FILE__), array( 'jquery' ));
-        wp_enqueue_script( $this->plugin_slug, plugins_url('../assets/js/cht-scripts.min.js', __FILE__), array( 'jquery' ));
+        wp_enqueue_script( $this->plugin_slug, plugins_url('../assets/js/cht-scripts.min.js', __FILE__), array('jquery', 'wp-color-picker', 'jquery-ui-draggable', 'jquery-ui-droppable', 'jquery-ui-sortable'));
 //        wp_enqueue_script( $this->plugin_slug, plugins_url('../assets/js/cht-scripts.js', __FILE__), array( 'jquery' ));
         wp_enqueue_script( $this->plugin_slug.'stick', plugins_url('../assets/js/jquery.sticky.js', __FILE__), array( 'jquery' ));
         wp_localize_script($this->plugin_slug.'stick', 'cht_nonce_ajax',
