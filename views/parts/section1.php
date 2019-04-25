@@ -318,6 +318,11 @@
                                     <span>Try to remove the "+" and your country code</span>
                                     Doesn't work?
                                 </div>
+                            <?php } else if($social['slug'] == "Facebook_Messenger") { ?>
+                                <div class="viber-help">
+                                    <span>Your Facebook page has to be available to all ages and countries (check your page's settings)</span>
+                                    Doesn't work?
+                                </div>
                             <?php } ?>
                         </div>
                         <div class="chaty-advance-settings">

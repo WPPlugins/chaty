@@ -161,6 +161,11 @@ class CHT_Frontend extends CHT_Admin_Base
                                 <span>Try to remove the "+" and your country code</span>
                                 Doesn't work?
                             </div>
+                        <?php } else if($item['slug'] == "Facebook_Messenger") { ?>
+                            <div class="viber-help">
+                                <span>Your Facebook page has to be available to all ages and countries (check your page's settings)</span>
+                                Doesn't work?
+                            </div>
                         <?php } ?>
                     </div>
                     <div class="chaty-advance-settings">
