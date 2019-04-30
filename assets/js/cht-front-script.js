@@ -167,10 +167,16 @@
                             jQuery(".chaty-widget-i:first .chaty-widget-i-title:last").hide();
                             jQuery("body").addClass("hide-cht-widget");
                         });
+                        jQuery("body").append("<style>.chaty-widget-is{top:0!important;}</style>");
                     }
                 }(), t(document).ready(function () {
                     (1 !== Object.keys(e.object_settings.social).length || !e.object_settings.social.snapchat && !e.object_settings.social.wechat || e.object_settings.cta || (t(".chaty-widget-i-title").detach(), t(".chaty-widget-i").addClass("bofore_del")), t(".chaty-widget-i-title").hasClass("one_go")) && (t(".chaty-widget-i-title p").text(t(".chaty-widget-i-title.one_go").html()), "none" == i("display_cta") && (t(".chaty-widget-i-title").hasClass("face_title") ? (t(".facebook_two_mess").detach(), t(".chaty-widget-i").addClass("bofore_del")) : (t(".chaty-widget-i-title").detach(), t(".chaty-widget-i").addClass("bofore_del"))));
-                    window.matchMedia("only screen and (max-width: 760px)").matches && t(".i-trigger-open").addClass("active_clos")
+                    window.matchMedia("only screen and (max-width: 760px)").matches && t(".i-trigger-open").addClass("active_clos");
+                    jQuery(".chaty-widget-i-title").each(function(){
+                        if(jQuery(this).text() == "") {
+                            jQuery(this).remove();
+                        }
+                    });
                 })
             })
         }(jQuery)
