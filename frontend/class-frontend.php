@@ -294,7 +294,7 @@ class CHT_Frontend extends CHT_Admin_Base
                 };
             endforeach;
         endforeach;
-        return json_encode($arr);
+        return $arr;
     }
 
     public function insert_widget()
@@ -302,7 +302,6 @@ class CHT_Frontend extends CHT_Admin_Base
         if ($this->canInsertWidget()):
             include_once CHT_DIR . '/views/widget.php';
         endif;
-
     }
 
     private function canInsertWidget()

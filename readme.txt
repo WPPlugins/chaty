@@ -2,8 +2,8 @@
 Contributors: galdub, tomeraharon, premio
 Tags: whatsapp, facebook messenger, click to chat, chat, chat button, call now button
 Requires at least: 3.1
-Tested up to: 5.1
-Stable tag: 2.0.4
+Tested up to: 5.2
+Stable tag: 2.0.5
 Plugin URI: https://premio.io/downloads/chaty/
 
 FREE customizable live chat and call buttons. Let your visitors contact you via Facebook Messenger, Whatsapp, Telegram, Viber, Email, SMS and more.
@@ -131,6 +131,9 @@ Just follow our <a href="https://premio.io/wordpress-premio-pro-version-installa
 4. You can also create a single channel widget for click to chat, call and more
 
 == Changelog ==
+
+= 2.0.5 =
+* We're now fully compatible with WP-Rocket
 
 = 2.0.4 =
 * Fixed sticky issues for android and SMS display bug

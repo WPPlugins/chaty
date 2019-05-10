@@ -24,8 +24,7 @@
         i(11), t.exports = i(12)
     }, 11: function (t, e) {
         !function (t) {
-            var e = JSON.parse(document.currentScript.getAttribute("settings"));
-
+            var e = JSON.parse(chaty_settings);
             function i(t) {
                 for (var e = t + "=", i = document.cookie.split(";"), n = 0; n < i.length; n++) {
                     for (var a = i[n]; " " == a.charAt(0);)a = a.substring(1);
