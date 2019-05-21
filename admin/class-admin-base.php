@@ -40,7 +40,6 @@ class CHT_Admin_Base
         add_action('updated_option', array($this, 'cht_clear_all_caches'));
 
         /* Send message to owner */
-        add_action( 'wp_ajax_nopriv_wcp_admin_send_message_to_owner', array( $this, 'wcp_admin_send_message_to_owner' ) );
         add_action( 'wp_ajax_wcp_admin_send_message_to_owner', array( $this, 'wcp_admin_send_message_to_owner' ) );
 
         /* ADD Upgrade link to plugin */
@@ -53,86 +52,75 @@ class CHT_Admin_Base
     public function chaty_plugin_deactivate() {
         global $current_user;
         $postData = $_POST;
-        $reason = $postData['reason'];
-        $message = "";
-        $message2 = "";
-        switch($reason) {
-            case 1:
-                $message = "I don't need it anymore";
-                break;
-            case 2:
-                $message = "I found an alternative plugin";
-                $message2 = $postData['reason_detail'];
-                break;
-            case 3:
-                $message = "It doesn't work on my site";
-                break;
-            case 4:
-                $message = "I'll come back later";
-                break;
-            case 5:
-                $message = "Other";
-                $message2 = $postData['reason_detail'];
-        }
-        $email = get_option( 'admin_email' );
-        $domain = site_url();
-        $user_name = $current_user->first_name." ".$current_user->last_name;
-        $subject = "Chaty was removed from {$domain} because {$message}";
-        if($message2 != "") {
-            $subject .= ": ".$message2;
-        }
-        $headers = "MIME-Version: 1.0\r\n";
-        $headers .= "Content-Type: text/html; charset=UTF-8\r\n";
-        $headers .= 'From: '.$user_name.' <'.$email.'>'.PHP_EOL ;
-        $headers .= 'Reply-To: '.$user_name.' <'.$email.'>'.PHP_EOL ;
-        $headers .= 'X-Mailer: PHP/' . phpversion();
-        ob_start();
-        ?>
-        <table border="0" cellspacing="0" cellpadding="5">
-            <tr>
-                <th>Plugin</th>
-                <td>Chaty Pro</td>
-            </tr>
-            <tr>
-                <th>Plugin Version</th>
-                <td><?php echo CHT_CURRENT_VERSION ?></td>
-            </tr>
-            <tr>
-                <th>Domain</th>
-                <td><?php echo $domain ?></td>
-            </tr>
-            <tr>
-                <th>Email</th>
-                <td><?php echo $email ?></td>
-            </tr>
-            <tr>
-                <th>Reason</th>
-                <td><?php echo nl2br($message) ?></td>
-            </tr>
-            <?php if($message2 != "") { ?>
-                <tr>
-                    <th>Comment:</th>
-                    <td><?php echo nl2br($message2) ?></td>
-                </tr>
-            <?php } ?>
-            <tr>
-                <th>WordPress Version</th>
-                <td><?php echo get_bloginfo('version') ?></td>
-            </tr>
-            <tr>
-                <th>PHP Version</th>
-                <td><?php echo PHP_VERSION ?></td>
-            </tr>
-        </table>
-        <?php
-        $content = ob_get_clean();
-        $to = "contact+removed@premio.io";
-        $status = wp_mail($to, $subject, $content, $headers);
-        if($status) {
-            $response['status'] = 1;
+        $errorCounter = 0;
+        $response = array();
+        $response['status'] = 0;
+        $response['message'] = "";
+        $response['valid'] = 1;
+        if(!isset($postData['reason']) || empty($postData['reason'])) {
+            $errorCounter++;
+            $response['message'] = "Please provide reason";
+        } else if (!isset($postData['nonce']) || empty($postData['nonce'])) {
+            $response['message'] = __("Your request is not valid", CHT_OPT);
+            $errorCounter++;
+            $response['valid'] = 0;
         } else {
-            $response['status'] = 0;
-            $response['message'] = "Not able to send mail";
+            $nonce = self::chaty_sanitize_options($postData['nonce']);
+            if(!wp_verify_nonce($nonce, 'chaty_deactivate_nonce')) {
+                $response['message'] = __("Your request is not valid", CHT_OPT);
+                $errorCounter++;
+                $response['valid'] = 0;
+            }
+        }
+        if($errorCounter == 0) {
+            global $current_user;
+            $postData = $_POST;
+            $email = get_option('admin_email');
+            $domain = site_url();
+            $user_name = $current_user->first_name . " " . $current_user->last_name;
+            $subject = "Chaty was removed from {$domain}";
+            $headers = "MIME-Version: 1.0\r\n";
+            $headers .= "Content-Type: text/html; charset=UTF-8\r\n";
+            $headers .= 'From: ' . $user_name . ' <' . $email . '>' . PHP_EOL;
+            $headers .= 'Reply-To: ' . $user_name . ' <' . $email . '>' . PHP_EOL;
+            $headers .= 'X-Mailer: PHP/' . phpversion();
+            ob_start();
+            ?>
+            <table border="0" cellspacing="0" cellpadding="5">
+                <tr>
+                    <th>Plugin</th>
+                    <td>Chaty</td>
+                </tr>
+                <tr>
+                    <th>Plugin Version</th>
+                    <td><?php echo CHT_CURRENT_VERSION ?></td>
+                </tr>
+                <tr>
+                    <th>Domain</th>
+                    <td><?php echo $domain ?></td>
+                </tr>
+                <tr>
+                    <th>Email</th>
+                    <td><?php echo $email ?></td>
+                </tr>
+                <tr>
+                    <th>Reason</th>
+                    <td><?php echo nl2br($postData['reason']) ?></td>
+                </tr>
+                <tr>
+                    <th>WordPress Version</th>
+                    <td><?php echo get_bloginfo('version') ?></td>
+                </tr>
+                <tr>
+                    <th>PHP Version</th>
+                    <td><?php echo PHP_VERSION ?></td>
+                </tr>
+            </table>
+            <?php
+            $content = ob_get_clean();
+            $to = "contact+removed@premio.io";
+            wp_mail($to, $subject, $content, $headers);
+            $response['status'] = 1;
         }
         echo json_encode($response);
         die;
@@ -185,6 +173,21 @@ class CHT_Admin_Base
                 "message" => "Email is not valid"
             );
             $errorArray[] = $error;
+        }
+        if(empty($errorArray)) {
+            if(!isset($_REQUEST['nonce']) || empty($_REQUEST['nonce'])) {
+                $error = array(
+                    'key' => "nonce",
+                    "message" => "Your request is not valid"
+                );
+                $errorArray[] = $error;
+            } else if(!wp_verify_nonce($_REQUEST['nonce'], "chaty_send_message_to_owner")) {
+                $error = array(
+                    'key' => "nonce",
+                    "message" => "Your request is not valid"
+                );
+                $errorArray[] = $error;
+            }
         }
         if(empty($errorArray)) {
             global $current_user;
@@ -439,6 +442,12 @@ class CHT_Admin_Base
         }
     }
 
+    public static function chaty_sanitize_options($value) {
+        $value = stripslashes($value);
+        $value = filter_var($value, FILTER_SANITIZE_STRING);
+        return $value;
+    }
+
     public function cht_register_inputs()
     {
         /**
@@ -478,35 +487,40 @@ class CHT_Admin_Base
         /**
          * Registering settings fields
          */
-         // register field section one
-        foreach ($this->socials as $social) {
-            register_setting( $this->plugin_slug, 'cht_social_' . $social['slug']);
+
+        /*check for nonce*/
+        if(isset($_REQUEST['nonce']) && !empty($_REQUEST['nonce']) && wp_verify_nonce($_REQUEST['nonce'], "chaty_plugin_nonce")) {
+
+            // register field section one
+            foreach ($this->socials as $social) {
+                register_setting($this->plugin_slug, 'cht_social_' . $social['slug']);
+            }
+
+            // register field section two
+            register_setting($this->plugin_slug, 'cht_devices', 'chaty_sanitize_options');
+            register_setting($this->plugin_slug, 'cht_color', 'chaty_sanitize_options');
+            register_setting($this->plugin_slug, 'cht_custom_color', 'chaty_sanitize_options');
+            register_setting($this->plugin_slug, 'cht_position', 'chaty_sanitize_options');
+            register_setting($this->plugin_slug, 'positionSide', 'chaty_sanitize_options');
+            register_setting($this->plugin_slug, 'cht_bottom_spacing', 'chaty_sanitize_options');
+            register_setting($this->plugin_slug, 'cht_side_spacing', 'chaty_sanitize_options');
+            register_setting($this->plugin_slug, 'cht_cta', 'chaty_sanitize_options');
+            register_setting($this->plugin_slug, 'cht_credit', 'chaty_sanitize_options');
+            register_setting($this->plugin_slug, 'cht_cta_switcher', 'chaty_sanitize_options');
+            register_setting($this->plugin_slug, 'cht_widget_size', 'chaty_sanitize_options');
+            register_setting($this->plugin_slug, 'cht_widget_img', 'chaty_sanitize_options');
+            register_setting($this->plugin_slug, 'widget_icon', 'chaty_sanitize_options');
+            add_action('pre_update_option_cht_widget_img', array($this, 'uploadCustomWidget'), 10, 3);
+
+            // register field section three
+            register_setting($this->plugin_slug, 'cht_active', 'chaty_sanitize_options');
+
+            // register field section token
+            register_setting($this->plugin_slug, 'cht_license_key', 'chaty_sanitize_options');
+
+            // register field section slug
+            register_setting($this->plugin_slug, 'cht_numb_slug', 'chaty_sanitize_options');
         }
-
-        // register field section two
-        register_setting( $this->plugin_slug, 'cht_devices' );
-        register_setting( $this->plugin_slug, 'cht_color' );
-        register_setting( $this->plugin_slug, 'cht_custom_color' );
-        register_setting( $this->plugin_slug, 'cht_position' );
-        register_setting( $this->plugin_slug, 'positionSide' );
-        register_setting( $this->plugin_slug, 'cht_bottom_spacing' );
-        register_setting( $this->plugin_slug, 'cht_side_spacing' );
-        register_setting( $this->plugin_slug, 'cht_cta' );
-        register_setting( $this->plugin_slug, 'cht_credit' );
-        register_setting( $this->plugin_slug, 'cht_cta_switcher' );
-        register_setting( $this->plugin_slug, 'cht_widget_size' );
-        register_setting( $this->plugin_slug, 'cht_widget_img' );
-        register_setting( $this->plugin_slug, 'widget_icon' );
-        add_action('pre_update_option_cht_widget_img', array($this, 'uploadCustomWidget'), 10, 3);
-
-        // register field section three
-        register_setting( $this->plugin_slug, 'cht_active' );
-
-        // register field section token
-        register_setting( $this->plugin_slug, 'cht_license_key' );
-
-        // register field section slug
-        register_setting( $this->plugin_slug, 'cht_numb_slug' );
     }
 
     public function device(){

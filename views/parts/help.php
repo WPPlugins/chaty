@@ -14,6 +14,7 @@
             <div class="form-button">
                 <button type="submit" class="chaty-help-button" ><?php echo __("Chat") ?></button>
                 <input type="hidden" name="action" value="wcp_admin_send_message_to_owner"  >
+                <input type="hidden" id="nonce" name="nonce" value="<?php echo wp_create_nonce("chaty_send_message_to_owner") ?>">
             </div>
         </div>
     </form>

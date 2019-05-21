@@ -16,7 +16,7 @@
             </div>
         </div>
     </div>
-
+    <input type="hidden" name="nonce" value="<?php echo wp_create_nonce("chaty_plugin_nonce") ?>">
     <div class="text-center">
         <button class="btn-save">
             <?php _e('Save Changes', CHT_OPT); ?>

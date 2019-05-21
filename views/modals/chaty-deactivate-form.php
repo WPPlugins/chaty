@@ -112,88 +112,33 @@
         color: #dd0000;
         font-weight: 600;
     }
-
+    .chaty--popup-body h3 {
+        line-height: 24px;
+    }
 </style>
 
 <div class="chaty--popup-overlay">
     <div class="chaty--serveypanel">
         <form action="#" method="post" id="chaty--deactivate-form">
             <div class="chaty--popup-header">
-                <h2><?php _e('Quick feedback about Chaty', CHT_PRO_OPT); ?></h2>
+                <h2><?php _e('Quick feedback about Chaty', CHT_OPT); ?> 🙏</h2>
             </div>
             <div class="chaty--popup-body">
-                <h3><?php _e('Your feedback will help us improve the product, please tell us why did you decide to deactivate Chaty :)', CHT_PRO_OPT); ?></h3>
-                <ul id="chaty--reason-list">
-                    <li class="chaty--reason" data-input-type="" data-input-placeholder="">
-                        <label>
-                          <span>
-                            <input type="radio" name="chaty--selected-reason" value="1">
-                          </span>
-                            <span><?php _e('I don’t need it anymore', CHT_PRO_OPT); ?></span>
-                        </label>
-
-                        <div class="chaty--internal-message"></div>
-                    </li>
-                    <li class="chaty--reason" data-input-type="" data-input-placeholder="">
-                        <label>
-                          <span>
-                            <input type="radio" name="chaty--selected-reason" value="2">
-                          </span>
-                            <span><?php _e('I found an alternative plugin', CHT_PRO_OPT); ?></span>
-                        </label>
-                        <div class="chaty--hidden-input">
-                            <input class="" type="text" name="alt_plugin" id="alt_plugin" placeholder="<?php _e("What's the plugin's name?", CHT_PRO_OPT); ?>" />
-                        </div>
-                        <div class="chaty--internal-message"></div>
-                    </li>
-                    <li class="chaty--reason" data-input-type="" data-input-placeholder="">
-                        <label>
-                          <span>
-                            <input type="radio" name="chaty--selected-reason" value="3">
-                          </span>
-                            <span><?php _e('It doesn’t work on my site', CHT_PRO_OPT); ?></span>
-                        </label>
-
-                        <div class="chaty--internal-message"></div>
-                    </li>
-                    <li class="chaty--reason" data-input-type="" data-input-placeholder="">
-                        <label>
-                          <span>
-                            <input type="radio" name="chaty--selected-reason" value="4">
-                          </span>
-                            <span><?php _e('I’ll come back later', CHT_PRO_OPT); ?></span>
-                        </label>
-
-                        <div class="chaty--internal-message"></div>
-                    </li>
-                    <li class="chaty--reason" data-input-type="" data-input-placeholder="">
-                        <label>
-                          <span>
-                            <input type="radio" name="chaty--selected-reason" value="5">
-                          </span>
-                            <span><?php _e('Other', CHT_PRO_OPT); ?></span>
-                        </label>
-                        <div class="chaty--hidden-input">
-                            <input class="" type="text" name="other_reason" id="other_reason" placeholder="<?php _e("Would you like to share what's other reason?", CHT_PRO_OPT); ?>"  />
-                        </div>
-                        <div class="chaty--internal-message"></div>
-                    </li>
-                </ul>
+                <h3><?php _e('Your feedback will help us improve the product, please tell us why did you decide to deactivate Chaty :)', CHT_OPT); ?></h3>
+                <div class="form-control">
+                    <label></label>
+                    <textarea placeholder="<?php echo _e("Your comment", CHT_OPT) ?>" id="chaty-deactivation-comment"></textarea>
+                </div>
             </div>
             <div class="chaty--popup-footer">
-                <label class="chaty--anonymous"><input type="checkbox"/><?php _e('Anonymous feedback', CHT_PRO_OPT); ?>
+                <label class="chaty--anonymous">
+                    <input type="checkbox"/><?php _e('Anonymous feedback', CHT_OPT); ?>
                 </label>
-                <input type="button" class="button button-secondary button-skip chaty--popup-skip-feedback"
-                       value="Skip &amp; Deactivate">
-
+                <input type="button" class="button button-secondary button-skip chaty--popup-skip-feedback" value="Skip &amp; Deactivate">
                 <div class="action-btns">
-                    <span class="chaty--spinner"><img src="<?php echo admin_url('/images/spinner.gif'); ?>"
-                                                      alt=""></span>
-                    <input type="submit" class="button button-secondary button-deactivate chaty--popup-allow-deactivate"
-                           value="Submit &amp; Deactivate" disabled="disabled">
-                    <a href="#"
-                       class="button button-primary chaty--popup-button-close"><?php _e('Cancel', CHT_PRO_OPT); ?></a>
-
+                    <span class="chaty--spinner"><img src="<?php echo admin_url('/images/spinner.gif'); ?>" alt=""></span>
+                    <input type="submit" class="button button-secondary button-deactivate chaty--popup-allow-deactivate" value="Submit &amp; Deactivate" disabled="disabled">
+                    <a href="#" class="button button-primary chaty--popup-button-close"><?php _e('Cancel', CHT_OPT); ?></a>
                 </div>
             </div>
         </form>
@@ -232,26 +177,24 @@
                     $(this).closest("li").find('.chaty--hidden-input').show();
                 }
             });
+            $(document).on("keyup", "#chaty-deactivation-comment", function(){
+                if($.trim($(this).val()) == "") {
+                    $(".chaty--popup-allow-deactivate").attr("disabled", true);
+                } else {
+                    $(".chaty--popup-allow-deactivate").attr("disabled", false);
+                }
+            });
             $('input[type="radio"][name="chaty--selected-reason"]').on('click', function (event) {
                 $(".chaty--popup-allow-deactivate").removeAttr('disabled');
             });
             $(document).on('submit', '#chaty--deactivate-form', function (event) {
                 event.preventDefault();
-
-                var _reason = jQuery('[name="chaty--selected-reason"]:checked').val();
-                var _reason_details = '';
-                if (_reason == 2) {
-                    if(jQuery.trim(jQuery("#alt_plugin").val()) == "") {
-                        jQuery("#alt_plugin").after("<span class='chaty--error-message'>Please provide plugin name</span>");
-                        return false;
-                    }
-                    _reason_details = jQuery.trim(jQuery("#alt_plugin").val());
-                } else if (_reason == 5) {
-                    if(jQuery.trim(jQuery("#other_reason").val()) == "") {
-                        jQuery("#other_reason").after("<span class='chaty--error-message'>Please provide reason</span>");
-                        return false;
-                    }
-                    _reason_details = jQuery.trim(jQuery("#other_reason").val());
+                _reason = "";
+                if(jQuery.trim(jQuery("#chaty-deactivation-comment").val()) == "") {
+                    jQuery("#alt_plugin").after("<span class='chaty--error-message'>Please provide your feedback</span>");
+                    return false;
+                } else {
+                    _reason = jQuery.trim(jQuery("#chaty-deactivation-comment").val());
                 }
 
                 jQuery('[name="chaty--selected-reason"]:checked').val();
@@ -262,8 +205,7 @@
                     data: {
                         action: 'chaty_plugin_deactivate',
                         reason: _reason,
-                        reason_detail: _reason_details,
-                        reason_text: ''
+                        nonce: '<?php echo wp_create_nonce("chaty_deactivate_nonce") ?>'
                     },
                     beforeSend: function () {
                         $(".chaty--spinner").show();
