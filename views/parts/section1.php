@@ -256,6 +256,11 @@
                 }
                 $value['title'] = $social['title'];
                 $status = 0;
+                if($social['slug'] == "Whatsapp"){
+                    $val = $value['value'];
+                    $val = str_replace("+","", $val);
+                    $value['value'] = $val;
+                }
                 ?>
                 <li data-id="<?php echo $social['slug'] ?>" id="chaty-social-<?php echo $social['slug'] ?>">
                     <div class="channels-selected__item <?php echo ($status)?"img-active":"" ?> <?php echo ($this->is_pro()) ? 'pro' : 'free'; ?> 1 available">

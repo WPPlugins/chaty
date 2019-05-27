@@ -45,7 +45,7 @@ class CHT_Social_Icons
     {
         return array(
             array(
-                'example' => '+1507854875',
+                'example' => '1507854875',
                 'placeholder' => __('Phone number', CHT_OPT),
                 'slug' => 'Whatsapp',
                 'svg'  => '<circle class="color-element" cx="19.4395" cy="19.4395" r="19.4395" fill="#49E670"/>
