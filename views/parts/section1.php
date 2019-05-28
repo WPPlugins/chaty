@@ -260,6 +260,11 @@
                     $val = $value['value'];
                     $val = str_replace("+","", $val);
                     $value['value'] = $val;
+                } else if($social['slug'] == "Facebook_Messenger"){
+                    $val = $value['value'];
+                    $val = str_replace("facebook.com","m.me", $val);
+                    $val = str_replace("www.","", $val);
+                    $value['value'] = $val;
                 }
                 ?>
                 <li data-id="<?php echo $social['slug'] ?>" id="chaty-social-<?php echo $social['slug'] ?>">

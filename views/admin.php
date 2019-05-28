@@ -104,11 +104,11 @@ if (!$this->is_pro()) {
                 }
             }
             if (jQuery("#cht-form #Facebook_Messenger").length && jQuery("#cht-form #Facebook_Messenger").val() != "") {
-                faceBookReg = /(?:http:\/\/)?(?:www\.)?facebook\.com\/(?:(?:\w)*#!\/)?(?:pages\/)?(?:[\w\-]*\/)*([\w\-]*)/;
+                faceBookReg = /(?:http:\/\/)?(?:www\.)?m\.me\/(?:(?:\w)*#!\/)?(?:pages\/)?(?:[\w\-]*\/)*([\w\-]*)/;
                 InputVal = jQuery.trim(jQuery("#Facebook_Messenger").val());
                 jQuery("#cht-form #Facebook_Messenger").val(InputVal);
                 if (!faceBookReg.test(InputVal)) {
-                    alert("Please make sure your Facebook page's URL looks like, \nhttps://www.facebook.com/YOURPAGE");
+                    alert("Please make sure your Facebook page's URL looks like, \nhttps://m.me/YOURPAGE");
                     jQuery("#cht-form #Facebook_Messenger").focus();
                     return false;
                 }

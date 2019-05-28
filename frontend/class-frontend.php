@@ -291,6 +291,12 @@ class CHT_Frontend extends CHT_Admin_Base
                             $val = $value['value'];
                             $val = str_replace("+","", $val);
                             $arr[mb_strtolower($social['slug'])] = $val;
+                        } else if($social['slug'] == "Facebook_Messenger") {
+                            $val = $value['value'];
+                            $val = str_replace("facebook.com","m.me", $val);
+                            $val = str_replace("www.","", $val);
+                            $value['value'] = $val;
+                            $arr[mb_strtolower($social['slug'])] = $value['value'];
                         } else {
                             $arr[mb_strtolower($social['slug'])] = $value['value'];
                         }
