@@ -3,7 +3,7 @@ Contributors: galdub, tomeraharon, premio
 Tags: whatsapp, facebook messenger, click to chat, chat, chat button, call now button
 Requires at least: 3.1
 Tested up to: 5.2
-Stable tag: 2.0.8
+Stable tag: 2.0.9
 Plugin URI: https://premio.io/downloads/chaty/
 
 FREE customizable live chat and call buttons. Let your visitors contact you via Facebook Messenger, Whatsapp, Telegram, Viber, Email, SMS and more.
@@ -20,7 +20,10 @@ Show a chat button on the bottom of your site and communicate with your customer
 = The ultimate click to chat and call now button =
 Are you looking for a chat button or a click to call button? Want to make it easier for your potential customers to contact you via Facebook Messenger or Telegram?
 
-Chaty is the perfect chat plugin for you! With Chaty you can display call widget, Whatsapp button, email button, SMS button, Google Maps button, Vkontakte button, Line.me button, Viber button and other chat widgets.
+Chaty is the perfect chat plugin for you! With Chaty you can display call widget, Whatsapp button, email button, SMS button, Google Maps button, Vkontakte button, Line.me button, Viber button and other chat widgets. Want to use the robust pro version? Check out <a href="https://premio.io/downloads/chaty/?utm_source=wordpressorg" target="_blank" title="Chaty pro plans"><strong>Chaty Pro Plans</strong></a>.
+
+= Live Demo =
+A live demo for the Chaty plugin is available at <a href="https://demo.premio.io/chaty/?utm_source=wordpressorg" target="_blank" title="Premio.io demo site">Premio's demo site</a>.
 
 = Choose from 16 different channels =
 WhatsApp chat
@@ -64,6 +67,7 @@ You will get all the features of the free plan, plus:
 8. New feature: fully customize all chat icons including colors, text on hover, and even upload your own custom image per channel button. You can also translate the "Hide" text to your language now :)
 9. New feature: create a pre-set WhatsApp chat message and pre-set email subject line. When people click on your WhatsApp button or email icon, you pre-set message will be automatically loaded
 10. New feature: fire a Google Analytics event every time one of your channels buttons is clicked. That's great news for you, because now you can fully track any click to call, chat, navigate, and more
+<br><a href="https://premio.io/downloads/chaty/?utm_source=wordpressorg" target="_blank" title="Chaty pro plans"><strong>Upgrade to pro</strong></a> to get all pro features :)
 
 = How does each channel work? =
 * WhatsApp chat - add your phone number and once the visitors click on the WhatsApp chat button, WhatsApp chat interface will be launched. On desktop it will launch desktop WhatsApp web interface, and on mobile it will launch the WhatsApp app conversation window.
@@ -120,6 +124,9 @@ Yes! Just choose the Phone icon and add your phone number.
 = I don’t see the widget on my site, what should I do? =
 Please make sure you’ve chosen at least one channel and clicked on the “SAVE CHANGES” button.
 
+= Is there a live demo for Chaty=
+A live demo for the Chaty plugin is available at <a href="https://demo.premio.io/chaty/?utm_source=wordpressorg" target="_blank" title="Premio.io demo site">Premio's demo site</a>.
+
 = How do I activate my pro plan? =
 Just follow our <a href="https://premio.io/wordpress-premio-pro-version-installation-guide/" target="_blank" title="WordPress installation guide">pro installation guide</a>.
 
@@ -132,7 +139,10 @@ Just follow our <a href="https://premio.io/wordpress-premio-pro-version-installa
 
 == Changelog ==
 
-= 2.0.8
+= 2.0.9 =
+* Typo fix
+
+= 2.0.8 =
 * Facebook Messenger will now open the Messenger app nativly, the SnapChat channel will direct to a native SnapChat page, and from now on the WhatsApp messenger is opened in a new tab
 
 = 2.0.7 =
