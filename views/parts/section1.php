@@ -333,6 +333,11 @@
                                     <span>Your Facebook page has to be available to all ages and countries (check your page's settings)</span>
                                     Doesn't work?
                                 </div>
+                            <?php } else if($social['slug'] == "WeChat") { ?>
+                                <div class="viber-help">
+                                    <span>Unfortunately, WeChat doesn't have a click-to-chat API, therefore we can only show your username on-click so visitors can look-up for it. We have a QR upload option available in the pro plan.</span>
+                                    Doesn't work?
+                                </div>
                             <?php } ?>
                         </div>
                         <div class="chaty-advance-settings">
