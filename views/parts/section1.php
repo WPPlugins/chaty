@@ -217,12 +217,11 @@
                         <?php echo $social['svg']; ?>
                     </svg>
                 </div>
-                <?php echo ($key === 7) ? '<div class="col-12"></div>' : ''; ?>
             <?php endforeach; ?>
         <?php endif; ?>
     </div>
     <div class="popover" >
-        <a  href="<?php echo $this->getUpgradeMenuItemUrl(); ?>">
+        <a target="_blank" href="<?php echo $this->getUpgradeMenuItemUrl(); ?>">
             <?php _e('Get unlimited channels in the Pro plan', CHT_OPT); ?>
             <strong><?php _e('Upgrade Now', CHT_OPT); ?></strong>
         </a>
@@ -323,20 +322,10 @@
                             <div class="input-example">
                                 <?php _e('For example', CHT_OPT); ?>: <?php echo $social['example']; ?>
                             </div>
-                            <?php if($social['slug'] == "Viber") { ?>
+                            <?php if(isset($social['help']) && !empty($social['help'])) { ?>
                                 <div class="viber-help">
-                                    <span>Try to remove the "+" and your country code</span>
-                                    Doesn't work?
-                                </div>
-                            <?php } else if($social['slug'] == "Facebook_Messenger") { ?>
-                                <div class="viber-help">
-                                    <span>Your Facebook page has to be available to all ages and countries (check your page's settings)</span>
-                                    Doesn't work?
-                                </div>
-                            <?php } else if($social['slug'] == "WeChat") { ?>
-                                <div class="viber-help">
-                                    <span>Unfortunately, WeChat doesn't have a click-to-chat API, therefore we can only show your username on-click so visitors can look-up for it. We have a QR upload option available in the pro plan.</span>
-                                    Doesn't work?
+                                    <span><?php echo $social['help']; ?></span>
+                                    <?php echo isset($social['help_title'])?$social['help_title']:"Doesn't work?" ?>
                                 </div>
                             <?php } ?>
                         </div>
@@ -380,6 +369,20 @@
                                         <a class="cht-upload-image " id="upload_qr_code" href="javascript:;" >
                                             <span class="dashicons dashicons-upload"></span>
                                         </a>
+                                    </div>
+                                </div>
+                            <?php } else if($social['slug'] == "Link" || $social['slug'] == "Custom_Link") {
+                                $is_checked = 1;
+                                ?>
+                                <div class="clear clearfix"></div>
+                                <div class="chaty-setting-col">
+                                    <label >Open In a New Tab</label>
+                                    <div>
+                                        <input type="hidden" name="cht_social_<?php echo esc_attr($social['slug']); ?>[new_window]" value="0" >
+                                        <label class="channels__view" for="cht_social_window_<?php echo esc_attr($social['slug']); ?>">
+                                            <input id="cht_social_window_<?php echo esc_attr($social['slug']); ?>" type="checkbox" class="channels__view-check" name="cht_social_<?php echo esc_attr($social['slug']); ?>[new_window]" value="1" <?php echo $is_checked?"checked":""; ?> >
+                                            <span class="channels__view-txt">&nbsp;</span>
+                                        </label>
                                     </div>
                                 </div>
                             <?php } ?>

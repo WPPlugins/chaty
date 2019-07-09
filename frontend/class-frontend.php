@@ -156,20 +156,10 @@ class CHT_Frontend extends CHT_Admin_Base
                         <div class="input-example">
                             <?php _e('For example', CHT_OPT); ?>: <?php echo $item['example']; ?>
                         </div>
-                        <?php if($item['slug'] == "Viber") { ?>
+                        <?php if(isset($item['help']) && !empty($item['help'])) { ?>
                             <div class="viber-help">
-                                <span>Try to remove the "+" and your country code</span>
-                                Doesn't work?
-                            </div>
-                        <?php } else if($item['slug'] == "Facebook_Messenger") { ?>
-                            <div class="viber-help">
-                                <span>Your Facebook page has to be available to all ages and countries (check your page's settings)</span>
-                                Doesn't work?
-                            </div>
-                        <?php } else if($item['slug'] == "WeChat") { ?>
-                            <div class="viber-help">
-                                <span>Unfortunately, WeChat doesn't have a click-to-chat API, therefore we can only show your username on-click so visitors can look-up for it. We have a QR upload option available in the pro plan.</span>
-                                Doesn't work?
+                                <span><?php echo $item['help']; ?></span>
+                                <?php echo isset($item['help_title'])?$item['help_title']:"Doesn't work?" ?>
                             </div>
                         <?php } ?>
                     </div>
@@ -214,6 +204,20 @@ class CHT_Frontend extends CHT_Admin_Base
                                     <a class="cht-upload-image " id="upload_qr_code" href="javascript:;" >
                                         <span class="dashicons dashicons-upload"></span>
                                     </a>
+                                </div>
+                            </div>
+                        <?php } else if($item['slug'] == "Link" || $item['slug'] == "Custom_Link") {
+                            $is_checked = 1;
+                            ?>
+                            <div class="clear clearfix"></div>
+                            <div class="chaty-setting-col">
+                                <label >Open In a New Tab</label>
+                                <div>
+                                    <input type="hidden" name="cht_social_<?php echo esc_attr($item['slug']); ?>[new_window]" value="0" >
+                                    <label class="channels__view" for="cht_social_window_<?php echo esc_attr($item['slug']); ?>">
+                                        <input id="cht_social_window_<?php echo esc_attr($item['slug']); ?>" type="checkbox" class="channels__view-check" name="cht_social_<?php echo esc_attr($item['slug']); ?>[new_window]" value="1" <?php echo $is_checked?"checked":""; ?> >
+                                        <span class="channels__view-txt">&nbsp;</span>
+                                    </label>
                                 </div>
                             </div>
                         <?php } ?>
@@ -300,7 +304,12 @@ class CHT_Frontend extends CHT_Admin_Base
                             $val = $value['value'];
                             $val = str_replace("facebook.com","m.me", $val);
                             $val = str_replace("www.","", $val);
+                            $val = esc_url($val);
+                            $val = str_replace("http:", "https:", $val);
                             $value['value'] = $val;
+                            $arr[mb_strtolower($social['slug'])] = $value['value'];
+                        } else if($social['slug'] == "Link" || $social['slug'] == "Custom_Link") {
+                            $value['value'] = esc_url($value['value']);
                             $arr[mb_strtolower($social['slug'])] = $value['value'];
                         } else {
                             $arr[mb_strtolower($social['slug'])] = $value['value'];

@@ -578,7 +578,7 @@ a:focus {
 }
 
 .section.one {
-    max-width: 570px
+    max-width: 680px
 }
 
 .section-title {
@@ -634,7 +634,6 @@ a:focus {
     align-items: center;
     flex-wrap: wrap;
     position: relative;
-    max-width: 520px
 }
 
 .main .channels-selected__item .icon {
@@ -899,7 +898,7 @@ a:focus {
     .btn-help {
         transform: rotate(90deg);
         position: fixed;
-        left: calc(50vw - 480px + 960px / 12 * 7 + 373px);
+        left: calc(50vw - 480px + 1050px / 12 * 7 + 373px);
         top: 306px;
         right: auto
     }
@@ -931,7 +930,7 @@ a:focus {
 
 @media (min-width: 1280px) {
     .btn-save-sticky {
-        left: calc(50vw - 480px + 960px / 12 * 7 + 475px);
+        left: calc(50vw - 480px + 1050px / 12 * 7 + 475px);
         top: 161px;
         right: auto;
         border-radius: 0 7px 7px 0;
@@ -939,11 +938,11 @@ a:focus {
     }
 
     html[dir=rtl] .btn-save-sticky {
-        left: calc(50vw - 480px + 960px / 12 * 7 + 295px)
+        left: calc(50vw - 480px + 1050px / 12 * 7 + 295px)
     }
 
     html[dir=rtl] .btn-help {
-        left: calc(50vw - 480px + 960px / 12 * 7 + 193px)
+        left: calc(50vw - 480px + 1050px / 12 * 7 + 193px)
     }
 }
 
@@ -1264,6 +1263,10 @@ img.payment-img {
     color: #fff
 }
 
+.btn-red:hover, .btn-red:focus {
+    color: #fff
+}
+
 .form-horizontal__item .chaty-widget.chaty-widget-icons-right .icon:before {
     right: -8px;
     left: auto;
@@ -1509,7 +1512,7 @@ html[dir=rtl] input[type=radio]:checked:before {
 
 @media (min-width: 992px) {
     .container {
-        max-width: 960px
+        max-width: 1070px
     }
 }
 
@@ -1656,7 +1659,7 @@ html[dir=rtl] input[type=radio]:checked:before {
     padding-left: 17px;
     position: relative;
     font-size: 14px;
-    margin-left: 6px;
+    margin-left: 15px;
 }
 
 .channels__view-check {
@@ -1706,7 +1709,7 @@ html[dir=rtl] input[type=radio]:checked:before {
     background: #FFF;
     box-shadow: 0 4px 14px rgba(0, 0, 0, .15);
     border-radius: 9px;
-    width: 200px
+    width: 330px;
 }
 
 .channels__input-box {
@@ -3100,7 +3103,7 @@ p.udner-title strong {
 }
 .channels-selected-list li {
     display: block;
-    max-width: 510px;
+    max-width: 640px;
     padding: 15px;
     background: #EFF6F6;
     -webkit-border-radius: 10px;
@@ -3154,7 +3157,7 @@ p.udner-title strong {
 .chaty-advance-settings {
     width: 100%;
     border: solid 1px #a785cb;
-    margin: 10px 0 0 0;
+    margin: 20px 0 0 0;
     padding: 10px;
     -webkit-border-radius: 5px;
     -moz-border-radius: 5px;
@@ -3170,7 +3173,11 @@ p.udner-title strong {
     vertical-align: middle;
 }
 .chaty-setting-col > label {
-    width: 140px;
+    width: 150px;
+}
+.chaty-setting-col .channels__view {
+    margin: 0;
+    padding: 0;
 }
 .chaty-setting-col input[type='text'] {
     width: 310px;
@@ -3275,7 +3282,7 @@ a#upload_qr_code span {
     pointer-events: auto;
 }
 .chaty-settings.cls-btn {
-    margin-left: 22px;
+    margin-left: 42px;
 }
 .section2 {
     padding: 25px 15px 30px;

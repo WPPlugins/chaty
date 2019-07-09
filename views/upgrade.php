@@ -20,7 +20,7 @@
                                 </div>
                                 <div class="rpt_price rpt_price_0">$25</div>
                                 <div class="rpt_description rpt_description_0">
-                                    <?php _e('Per year. Renewals for 50% off', CHT_OPT); ?>
+                                    <?php _e('Per year. Renewals for 25% off', CHT_OPT); ?>
                                 </div>
                                 <div style="clear:both;"></div>
                             </div>
@@ -48,7 +48,7 @@
                                 </div>
                                 <div class="rpt_price rpt_price_1">$59</div>
                                 <div class="rpt_description rpt_description_0">
-                                    <?php _e('Per year. Renewals for 50% off', CHT_OPT); ?>
+                                    <?php _e('Per year. Renewals for 25% off', CHT_OPT); ?>
                                 </div>
                                 <div style="clear:both;"></div>
                             </div>
@@ -78,7 +78,7 @@
                                 </div>
                                 <div class="rpt_price rpt_price_2">$99</div>
                                 <div class="rpt_description rpt_description_0">
-                                    <?php _e('Per year. Renewals for 50% off', CHT_OPT); ?>
+                                    <?php _e('Per year. Renewals for 25% off', CHT_OPT); ?>
                                 </div>
                                 <div style="clear:both;"></div>
                             </div>
