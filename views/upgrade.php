@@ -19,7 +19,7 @@
                                     <?php _e('For small website owners', CHT_OPT); ?>
                                 </div>
                                 <div class="rpt_price rpt_price_0">$25</div>
-                                <div class="rpt_description rpt_description_0">
+                                <div class="rpt_description rpt_desc rpt_description_0">
                                     <?php _e('Per year. Renewals for 25% off', CHT_OPT); ?>
                                 </div>
                                 <div style="clear:both;"></div>
@@ -33,7 +33,20 @@
                                 <div class="rpt_feature rpt_feature_0-5"><a href="javascript:void(0)" class="rpt_tooltip"><span class="intool"><b></b>Automatically track clicks on each of your channels on your Google Analytics account</span>Google Analytics<span class="rpt_tooltip_plus" style="color:#5500ff !important;"> +</span></a></div>
                                 <div class="rpt_feature rpt_feature_0-6"><a href="javascript:void(0)" class="rpt_tooltip"><span class="intool"><b></b>Show/don't show the widget on specific pages</span>Page targeting<span class="rpt_tooltip_plus" style="color:#5500ff !important;"> +</span></a></div>
                                 <div class="rpt_feature rpt_feature_0-7"><a href="javascript:void(0)" class="rpt_tooltip"><span class="intool"><b></b>QR code for WeChat, customizable WhatsApp message, customizable email subject, and remove the credit link</span>And more<span class="rpt_tooltip_plus" style="color:#5500ff !important;"> +</span></a></div>
-                                <div class="rpt_feature rpt_feature_0-8">Updates and support for 1 year</div>
+                                <?php $pro_url = "https://go.premio.io/?edd_action=add_to_cart&download_id=185&edd_options[price_id]=" ?>
+                                <div class="rpt_feature rpt_feature_0-9">
+                                    <select data-key="0" class="multiple-options">
+                                        <option data-header="Renewals for 25% off" data-price="25" value="<?php echo esc_url($pro_url."1") ?>">
+                                            <?php esc_html_e("Updates & support for 1 year") ?>
+                                        </option>
+                                        <option data-header="For 3 years" data-price="49" value="<?php echo esc_url($pro_url."4") ?>">
+                                            <?php esc_html_e("Updates & support for 3 years") ?>
+                                        </option>
+                                        <option data-header="For lifetime" data-price="79" value="<?php echo esc_url($pro_url."5") ?>">
+                                            <?php esc_html_e("Updates & support for lifetime") ?>
+                                        </option>
+                                    </select>
+                                </div>
                             </div>
                             <div style="clear:both;"></div>
                             <a target="_blank" href="https://go.premio.io/?edd_action=add_to_cart&amp;download_id=185&amp;edd_options[price_id]=1" style="background:#9679d3" class="rpt_foot rpt_foot_0">
@@ -47,7 +60,7 @@
                                     <?php _e('For businesses with multiple websites', CHT_OPT); ?>
                                 </div>
                                 <div class="rpt_price rpt_price_1">$59</div>
-                                <div class="rpt_description rpt_description_0">
+                                <div class="rpt_description rpt_desc rpt_description_0">
                                     <?php _e('Per year. Renewals for 25% off', CHT_OPT); ?>
                                 </div>
                                 <div style="clear:both;"></div>
@@ -61,7 +74,19 @@
                                 <div class="rpt_feature rpt_feature_0-5"><a href="javascript:void(0)" class="rpt_tooltip"><span class="intool"><b></b>Automatically track clicks on each of your channels on your Google Analytics account</span>Google Analytics<span class="rpt_tooltip_plus" style="color:#5500ff !important;"> +</span></a></div>
                                 <div class="rpt_feature rpt_feature_0-6"><a href="javascript:void(0)" class="rpt_tooltip"><span class="intool"><b></b>Show/don't show the widget on specific pages</span>Page targeting<span class="rpt_tooltip_plus" style="color:#5500ff !important;"> +</span></a></div>
                                 <div class="rpt_feature rpt_feature_0-7"><a href="javascript:void(0)" class="rpt_tooltip"><span class="intool"><b></b>QR code for WeChat, customizable WhatsApp message, customizable email subject, and remove the credit link</span>And more<span class="rpt_tooltip_plus" style="color:#5500ff !important;"> +</span></a></div>
-                                <div class="rpt_feature rpt_feature_0-8">Updates and support for 1 year</div>
+                                <div class="rpt_feature rpt_feature_0-9">
+                                    <select data-key="0" class="multiple-options">
+                                        <option data-header="Renewals for 25% off" data-price="49" value="<?php echo esc_url($pro_url."2") ?>">
+                                            <?php esc_html_e("Updates & support for 1 year") ?>
+                                        </option>
+                                        <option data-header="For 3 years" data-price="99" value="<?php echo esc_url($pro_url."6") ?>">
+                                            <?php esc_html_e("Updates & support for 3 years") ?>
+                                        </option>
+                                        <option data-header="For lifetime" data-price="149" value="<?php echo esc_url($pro_url."7") ?>">
+                                            <?php esc_html_e("Updates & support for lifetime") ?>
+                                        </option>
+                                    </select>
+                                </div>
                             </div>
                             <div style="clear:both;"></div>
                             <a target="_blank" href="https://go.premio.io/?edd_action=add_to_cart&amp;download_id=185&amp;edd_options[price_id]=2" style="background:#9679d3" class="rpt_foot rpt_foot_1">
@@ -77,7 +102,7 @@
                                     <?php _e('For agencies who manage clients', CHT_OPT); ?>
                                 </div>
                                 <div class="rpt_price rpt_price_2">$99</div>
-                                <div class="rpt_description rpt_description_0">
+                                <div class="rpt_description rpt_desc rpt_description_0">
                                     <?php _e('Per year. Renewals for 25% off', CHT_OPT); ?>
                                 </div>
                                 <div style="clear:both;"></div>
@@ -91,7 +116,19 @@
                                 <div class="rpt_feature rpt_feature_0-5"><a href="javascript:void(0)" class="rpt_tooltip"><span class="intool"><b></b>Automatically track clicks on each of your channels on your Google Analytics account</span>Google Analytics<span class="rpt_tooltip_plus" style="color:#5500ff !important;"> +</span></a></div>
                                 <div class="rpt_feature rpt_feature_0-6"><a href="javascript:void(0)" class="rpt_tooltip"><span class="intool"><b></b>Show/don't show the widget on specific pages</span>Page targeting<span class="rpt_tooltip_plus" style="color:#5500ff !important;"> +</span></a></div>
                                 <div class="rpt_feature rpt_feature_0-7"><a href="javascript:void(0)" class="rpt_tooltip"><span class="intool"><b></b>QR code for WeChat, customizable WhatsApp message, customizable email subject, and remove the credit link</span>And more<span class="rpt_tooltip_plus" style="color:#5500ff !important;"> +</span></a></div>
-                                <div class="rpt_feature rpt_feature_0-8">Updates and support for 1 year</div>
+                                <div class="rpt_feature rpt_feature_0-9">
+                                    <select data-key="0" class="multiple-options">
+                                        <option data-header="Renewals for 25% off" data-price="99" value="<?php echo esc_url($pro_url."3") ?>">
+                                            <?php esc_html_e("Updates & support for 1 year") ?>
+                                        </option>
+                                        <option data-header="For 3 years" data-price="179" value="<?php echo esc_url($pro_url."8") ?>">
+                                            <?php esc_html_e("Updates & support for 3 years") ?>
+                                        </option>
+                                        <option data-header="For lifetime" data-price="249" value="<?php echo esc_url($pro_url."9") ?>">
+                                            <?php esc_html_e("Updates & support for lifetime") ?>
+                                        </option>
+                                    </select>
+                                </div>
                             </div>
                             <div style="clear:both;"></div>
                             <a target="_blank" href="https://go.premio.io/?edd_action=add_to_cart&amp;download_id=185&amp;edd_options[price_id]=3" style="background:#9679d3" class="rpt_foot rpt_foot_2">
@@ -168,3 +205,22 @@
         </div>
     </div>
 </div>
+
+<script>
+    jQuery(document).ready(function(){
+        jQuery(".multiple-options").change(function(){
+            thisValue = jQuery(this).val();
+            jQuery(this).closest(".rpt_plan").find("a.rpt_foot").attr("href", thisValue);
+            thisPrice = jQuery(this).find("option:selected").attr("data-price");
+            jQuery(this).closest(".rpt_plan").find(".rpt_price").text("$"+thisPrice);
+            /*firstPrice = jQuery(this).find("option:first").attr("data-price");
+            if(firstPrice == thisPrice) {
+                jQuery(this).closest(".rpt_plan").removeClass("pro-active");
+            } else {
+                jQuery(this).closest(".rpt_plan").addClass("pro-active");
+            }*/
+            priceText = jQuery(this).find("option:selected").attr("data-header");
+            jQuery(this).closest(".rpt_plan").find(".rpt_desc").text(priceText);
+        });
+    });
+</script>

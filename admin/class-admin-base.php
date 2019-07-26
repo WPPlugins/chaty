@@ -7,7 +7,7 @@ use CHT\includes\CHT_Widget;
  * @since 1.0
  */
 
-require 'class-social-icons.php';
+require_once 'class-social-icons.php';
 
 class CHT_Admin_Base
 {

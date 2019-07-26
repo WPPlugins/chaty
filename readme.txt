@@ -3,7 +3,7 @@ Contributors: galdub, tomeraharon, premio
 Tags: whatsapp, facebook messenger, click to chat, chat, chat button, call now button
 Requires at least: 3.1
 Tested up to: 5.2
-Stable tag: 2.1.1
+Stable tag: 2.1.2
 Plugin URI: https://premio.io/downloads/chaty/
 
 FREE customizable live chat and call buttons. Let your visitors contact you via Facebook Messenger, Whatsapp, Telegram, Viber, Email, SMS and more.
@@ -70,7 +70,7 @@ You will get all the features of the free plan, plus:
 8. New feature: fully customize all chat icons including colors, text on hover, and even upload your own custom image per channel button. You can also translate the "Hide" text to your language now :)
 9. New feature: create a pre-set WhatsApp chat message and pre-set email subject line. When people click on your WhatsApp button or email icon, you pre-set message will be automatically loaded
 10. New feature: fire a Google Analytics event every time one of your channels buttons is clicked. That's great news for you, because now you can fully track any click to call, chat, navigate, and more
-11. New feature: decide if you want the custon chat button open in a new tab or in the current tab.
+11. New feature: decide if you want the custom chat button open in a new tab or in the current tab.
 <br><a href="https://premio.io/downloads/chaty/?utm_source=wordpressorg" target="_blank" title="Chaty pro plans"><strong>Upgrade to pro</strong></a> to get all pro features :)
 
 = How does each channel work? =
@@ -171,6 +171,9 @@ Yes! You can even decide what chat buttons will show up on each device (desktop/
 6. Chaty works great on mobile!
 
 == Changelog ==
+
+= 2.1.2 =
+* Added multi year plans
 
 = 2.1.1 =
 * Instagram, Twitter, Linkedin, and second custom channel

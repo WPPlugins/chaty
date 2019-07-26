@@ -3344,6 +3344,7 @@ a.create-rule {
 }
 .rpt_description.title-text {
     padding: 25px 0 0 !important;
+    display: block !important;
 }
 .chaty-page-option {
     padding: 5px;
@@ -3432,4 +3433,14 @@ span.chaty-url {
     display: block;
     vertical-align: baseline;
     float: right;
+}
+select.multiple-options {
+    max-width: 100%;
+}
+
+.rpt_plan.pro-active .rpt_head {
+    padding-bottom: 50px;
+}
+.rpt_plan.pro-active .rpt_head .rpt_description {
+    display: none;
 }
