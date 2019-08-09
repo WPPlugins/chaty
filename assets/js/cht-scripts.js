@@ -658,12 +658,12 @@
         $('.add_slug').val(newlocaldata);
       }
       var del_item = $('.btn-cancel[data-social^="' + icon + '"]').parents('.channels-selected__item');
-      del_item.remove();
 
       var item = $(this).parent('.channels-selected__item');
 
-
       var social = $(this).data('social');
+
+      del_item.remove();
 
       $.ajax({
         type: 'POST',
@@ -681,7 +681,6 @@
           if (bool) {
             item.remove();
             del_item.remove();
-
 
             $('.icon-sm').each(function () {
               if ($(this).data('social') === social) {

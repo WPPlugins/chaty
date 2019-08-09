@@ -256,6 +256,7 @@ class CHT_Frontend extends CHT_Admin_Base
 
         //     echo $res;
         // }
+        echo "1";
         wp_die();
     }
 
@@ -295,11 +296,11 @@ class CHT_Frontend extends CHT_Admin_Base
                             if (!wp_is_mobile()) {
                                 $val = "+" . $val;
                             }
-                            $arr[mb_strtolower($social['slug'])] = $val;
+                            $arr[strtolower($social['slug'])] = $val;
                         } else if($social['slug'] == "Whatsapp") {
                             $val = $value['value'];
                             $val = str_replace("+","", $val);
-                            $arr[mb_strtolower($social['slug'])] = $val;
+                            $arr[strtolower($social['slug'])] = $val;
                         } else if($social['slug'] == "Facebook_Messenger") {
                             $val = $value['value'];
                             $val = str_replace("facebook.com","m.me", $val);
@@ -307,13 +308,15 @@ class CHT_Frontend extends CHT_Admin_Base
                             $val = esc_url($val);
                             $val = str_replace("http:", "https:", $val);
                             $value['value'] = $val;
-                            $arr[mb_strtolower($social['slug'])] = $value['value'];
+                            $arr[strtolower($social['slug'])] = $value['value'];
                         } else if($social['slug'] == "Link" || $social['slug'] == "Custom_Link") {
                             $value['value'] = esc_url($value['value']);
-                            $arr[mb_strtolower($social['slug'])] = $value['value'];
+                            $arr[strtolower($social['slug'])] = $value['value'];
                         } else {
-                            $arr[mb_strtolower($social['slug'])] = $value['value'];
+                            $arr[strtolower($social['slug'])] = $value['value'];
                         }
+                        $value['value'] = esc_attr__($value['value']);
+                        $arr[strtolower($social['slug'])] = $value['value'];
                     }
                 };
             endforeach;

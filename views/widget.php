@@ -52,6 +52,7 @@ if($len > 0 && $len < 3) {
     echo "<style>";
     echo ".chaty-widget-is a{display: block; margin:0; padding:0; }";
     echo ".chaty-widget-is svg{margin:0; padding:0;}";
+    echo ".chaty-widget.one_widget .chaty-get-btn {padding-top: 5px;}";
     echo "</style>";
     ?>
     <script>

@@ -96,7 +96,7 @@ class CHT_Admin_Base
                 </tr>
                 <tr>
                     <th>Plugin Version</th>
-                    <td><?php echo CHT_CURRENT_VERSION ?></td>
+                    <td><?php echo CHT_VERSION ?></td>
                 </tr>
                 <tr>
                     <th>Domain</th>
