@@ -39,7 +39,7 @@ class CHT_Admin_Base
             add_action('admin_head', array($this, 'cht_inline_css_admin'));
             add_action('init', array($this, 'check_page_available'));
         }
-        add_action('updated_option', array($this, 'cht_clear_all_caches'));
+//        add_action('updated_option', array($this, 'cht_clear_all_caches'));
 
         /* Send message to owner */
         add_action('wp_ajax_wcp_admin_send_message_to_owner', array($this, 'wcp_admin_send_message_to_owner'));
@@ -556,6 +556,10 @@ class CHT_Admin_Base
 
             // register field section slug
             register_setting($this->plugin_slug, 'cht_numb_slug', 'chaty_sanitize_options');
+
+            $this->cht_clear_all_caches();
+//            wp_redirect(admin_url("admin.php?page=chaty-app"));
+//            die;
         }
     }
 
