@@ -5,8 +5,11 @@ namespace CHT\frontend;
 use CHT\admin\CHT_Admin_Base;
 use CHT\admin\CHT_Social_Icons;
 
-require_once CHT_ADMIN_INC . '/class-admin-base.php';
-require_once CHT_ADMIN_INC . '/class-social-icons.php';
+$admin_base = CHT_ADMIN_INC . '/class-admin-base.php';
+require_once($admin_base);
+
+$social_icons = CHT_ADMIN_INC . '/class-social-icons.php';
+require_once($social_icons);
 
 class CHT_Frontend extends CHT_Admin_Base
 {
@@ -18,13 +21,9 @@ class CHT_Frontend extends CHT_Admin_Base
         $this->socials = CHT_Social_Icons::get_instance()->get_icons_list();
         if (wp_doing_ajax()) {
             add_action('wp_ajax_choose_social', array($this, 'choose_social_handler'));
-            add_action('wp_ajax_remove_social', array($this, 'remove_social_handler'));
             add_action('wp_ajax_add_token', array($this, 'add_token'));
             add_action('wp_ajax_del_token', array($this, 'del_token'));
         }
-
-        add_action('wp_enqueue_scripts', array($this, 'front_styles'));
-        add_action('wp_enqueue_scripts', array($this, 'front_scripts'));
         add_action('wp_footer', array($this, 'insert_widget'));
     }
 
@@ -34,18 +33,17 @@ class CHT_Frontend extends CHT_Admin_Base
     public function add_token()
     {
         check_ajax_referer('cht_nonce_ajax', 'nonce_code');
-        $token = (!empty($_POST['token'])) ? sanitize_text_field($_POST['token']) : null;
+        $token = filter_input(INPUT_POST, 'token', FILTER_SANITIZE_STRING);
 
         if ($token !== null) {
             if ($this->is_pro($token)) {
                 update_option('cht_license_key', $token, 'no');
-                echo 'true';
+                esc_html_e('true');
                 wp_die();
             }
         }
-        echo '';
+        esc_html_e('');
         wp_die();
-
     }
 
     /**
@@ -57,9 +55,8 @@ class CHT_Frontend extends CHT_Admin_Base
         if (!$this->is_pro()) {
             update_option('cht_license_key', '', '');
         }
-        echo '';
+        esc_html_e('');
         wp_die();
-
     }
 
     /**
@@ -68,22 +65,17 @@ class CHT_Frontend extends CHT_Admin_Base
     public function choose_social_handler()
     {
         check_ajax_referer('cht_nonce_ajax', 'nonce_code');
-        $social = (!empty($_POST['social'])) ? sanitize_text_field($_POST['social']) : null;
-        $version = (!empty($_POST['version'])) ? sanitize_text_field($_POST['version']) : '';
+        $social = filter_input(INPUT_POST, 'social', FILTER_SANITIZE_STRING);
 
-        if ($social !== null) {
+        if (!is_null($social) && !empty($social)) {
             foreach ($this->socials as $item) {
                 if ($item['slug'] == $social) {
                     break;
                 }
             }
-
             if (!$item) {
                 return;
             }
-
-            // $token =  ($this->is_pro()) ? 'pro' : 'free';
-
             $social_opt = get_option('cht_social_' . $social);
             if (empty($social_opt)) {
                 $social_opt = [
@@ -91,23 +83,26 @@ class CHT_Frontend extends CHT_Admin_Base
                     'is_mobile' => 'checked',
                     'is_desktop' => 'checked'
                 ];
-            } else {
-                $social_opt['is_desktop'] = isset($social_opt['is_desktop']) ? $social_opt['is_desktop'] : '';
-                $social_opt['is_mobile'] = isset($social_opt['is_mobile']) ? $social_opt['is_mobile'] : '';
             }
+
+            $social_opt['is_desktop'] = isset($social_opt['is_desktop']) ? $social_opt['is_desktop'] : '';
+            $social_opt['is_mobile'] = isset($social_opt['is_mobile']) ? $social_opt['is_mobile'] : '';
 
             $social_opt['title'] = $item['title'];
             ob_start();
             $status = 0;
+            $is_pro = $this->is_pro();
+            $class_name = $is_pro?"pro":"free";
             ?>
-            <li data-id="<?php echo $item['slug'] ?>" id="chaty-social-<?php echo $item['slug'] ?>">
-                <div class="channels-selected__item <?php echo ($status)?"img-active":"" ?> <?php echo ($this->is_pro()) ? 'pro' : 'free'; ?> 1 available">
+            <li data-id="<?php esc_attr_e($item['slug']) ?>" id="chaty-social-<?php esc_attr_e($item['slug']) ?>">
+                <div class="channels-selected__item <?php esc_attr_e(($status)?"img-active":"") ?> <?php esc_attr_e($class_name) ?> 1 available">
                     <div class="chaty-default-settings">
                         <div class="move-icon">
-                            <img src="<?php echo plugin_dir_url("") ?>/chaty/assets/images/move-icon.png">
+                            <?php $image_url = plugin_dir_url("")."/chaty/assets/images/move-icon.png"; ?>
+                            <img src="<?php echo esc_url($image_url) ?>" />
                         </div>
-                        <div class="icon icon-md active" data-title="<?php echo $item['title']; ?>">
-                                <span class="default-chaty-icon custom-icon-<?php echo $item['slug'] ?> default_image_<?php echo $item['slug'] ?>" >
+                        <div class="icon icon-md active" data-title="<?php esc_attr_e($item['title']); ?>">
+                                <span class="default-chaty-icon custom-icon-<?php esc_attr_e($item['slug']) ?> default_image_<?php esc_attr_e($item['slug']) ?>" >
                                     <svg width="39" height="39" viewBox="0 0 39 39" fill="none" xmlns="http://www.w3.org/2000/svg">
                                         <?php echo $item['svg']; ?>
                                     </svg>
@@ -116,50 +111,42 @@ class CHT_Frontend extends CHT_Admin_Base
                         <div class="channels__input-box">
                             <input type="text"
                                    class="channels__input"
-                                   name="cht_social_<?php echo esc_attr($item['slug']); ?>[value]"
-                                   value="<?php echo esc_attr($social_opt['value']); ?>"
+                                   name="cht_social_<?php esc_attr_e($item['slug']); ?>[value]"
+                                   value="<?php esc_attr_e($social_opt['value']); ?>"
                                    data-gramm_editor="false"
-                                   id="<?php echo esc_attr($item['slug']); ?>"
+                                   id="<?php esc_attr_e($item['slug']); ?>"
                                 >
                         </div>
                         <div>
-                            <label class="channels__view"
-                                   for="<?php echo str_replace(' ', '_', esc_attr($this->del_space($item['slug']))); ?>Desktop">
-                                <input type="checkbox"
-                                       id="<?php echo str_replace(' ', '_', esc_attr($this->del_space($item['slug']))); ?>Desktop"
-                                       class="channels__view-check js-chanel-icon js-chanel-desktop"
-                                       data-type="<?php echo str_replace(' ', '_', strtolower(esc_attr($this->del_space($item['slug'])))); ?>"
-                                       name="cht_social_<?php echo esc_attr($item['slug']); ?>[is_desktop]"
-                                       value="checked"
-                                       data-gramm_editor="false"
-                                    <?php echo isset($social_opt['is_desktop']) ? $social_opt['is_desktop'] : ''; ?>
-                                    >
+                            <?php
+                            $channel_id = $this->del_space($item['slug']);
+                            $channel_id = str_replace(' ', '_', $channel_id);
+                            $channel_slug = strtolower($channel_id);
+                            ?>
+                            <label class="channels__view" for="<?php esc_attr_e($channel_id); ?>Desktop">
+                                <input type="checkbox" id="<?php esc_attr_e($channel_id); ?>Desktop" class="channels__view-check js-chanel-icon js-chanel-desktop" data-type="<?php esc_attr_e($channel_slug); ?>"
+                                       name="cht_social_<?php esc_attr_e($item['slug']); ?>[is_desktop]" value="checked" data-gramm_editor="false" <?php esc_attr_e($social_opt['is_desktop']) ?> >
                                 <span class="channels__view-txt">Desktop</label>
                             </label>
                             <label class="channels__view"
-                                   for="<?php echo str_replace(' ', '_', esc_attr($this->del_space($item['slug']))); ?>Mobile">
-                                <input type="checkbox"
-                                       id="<?php echo str_replace(' ', '_', esc_attr($this->del_space($item['slug']))); ?>Mobile"
-                                       class="channels__view-check js-chanel-icon js-chanel-mobile"
-                                       data-type="<?php echo str_replace(' ', '_', strtolower(esc_attr($this->del_space($item['slug'])))); ?>"
-                                       name="cht_social_<?php echo esc_attr($item['slug']); ?>[is_mobile]"
-                                       value="checked"
-                                       data-gramm_editor="false"
-                                    <?php echo isset($social_opt['is_mobile']) ? $social_opt['is_mobile'] : ''; ?>
-                                    >
+                                   for="<?php esc_attr_e($channel_id); ?>Mobile">
+                                <input type="checkbox" id="<?php esc_attr_e($channel_id); ?>Mobile" class="channels__view-check js-chanel-icon js-chanel-mobile"
+                                       data-type="<?php esc_attr_e($channel_slug); ?>" name="cht_social_<?php esc_attr_e($item['slug']); ?>[is_mobile]" value="checked" data-gramm_editor="false" <?php esc_attr_e($social_opt['is_mobile']) ?> >
                                 <span class="channels__view-txt">Mobile</span>
                             </label>
                         </div>
-                        <div class="chaty-settings" onclick="toggle_chaty_setting('<?php echo esc_attr($item['slug']); ?>')">
+                        <div class="chaty-settings" onclick="toggle_chaty_setting('<?php esc_attr_e($item['slug']); ?>')">
                             <a href="javascript:;"><span class="dashicons dashicons-admin-generic"></span></a>
                         </div>
                         <div class="input-example">
-                            <?php _e('For example', CHT_OPT); ?>: <?php echo $item['example']; ?>
+                            <?php esc_attr_e('For example', CHT_OPT); ?>: <?php esc_attr_e($item['example']); ?>
                         </div>
-                        <?php if(isset($item['help']) && !empty($item['help'])) { ?>
+                        <?php if(isset($item['help']) && !empty($item['help'])) {
+                            $help_text = isset($item['help_title'])?$item['help_title']:"Doesn't work?";
+                            ?>
                             <div class="viber-help">
                                 <span><?php echo $item['help']; ?></span>
-                                <?php echo isset($item['help_title'])?$item['help_title']:"Doesn't work?" ?>
+                                <?php echo esc_attr_e($help_text); ?>
                             </div>
                         <?php } ?>
                     </div>
@@ -167,8 +154,7 @@ class CHT_Frontend extends CHT_Admin_Base
                         <div class="chaty-setting-col">
                             <label>Icon Appearance</label>
                             <div>
-                                <input readonly type="text" name="" class="chaty-color-field" value="" style="background-color: <?php echo $item['color'] ?>" />
-
+                                <input readonly type="text" name="" class="chaty-color-field" value="" style="background-color: <?php esc_attr_e($item['color']) ?>" />
                                 <a href="javascript:;" class="upload-chaty-icon"><span class="dashicons dashicons-upload"></span> Custom Image</a>
                             </div>
                         </div>
@@ -176,7 +162,7 @@ class CHT_Frontend extends CHT_Admin_Base
                         <div class="chaty-setting-col">
                             <label>On Hover Text</label>
                             <div>
-                                <input readonly type="text" name="" value="<?php echo $social_opt['title'] ?>">
+                                <input readonly type="text" name="" value="<?php esc_attr_e($social_opt['title']) ?>">
                             </div>
                         </div>
                         <div class="clear clearfix"></div>
@@ -185,7 +171,7 @@ class CHT_Frontend extends CHT_Admin_Base
                             <div class="chaty-setting-col">
                                 <label>Pre Set Message</label>
                                 <div>
-                                    <input id="cht_social_message_<?php echo esc_attr($item['slug']); ?>" type="text" name="" value="" >
+                                    <input id="cht_social_message_<?php esc_attr_e($item['slug']); ?>" type="text" name="" value="" >
                                 </div>
                             </div>
                         <?php } else if($item['slug'] == "Email") { ?>
@@ -193,7 +179,7 @@ class CHT_Frontend extends CHT_Admin_Base
                             <div class="chaty-setting-col">
                                 <label>Mail Subject</label>
                                 <div>
-                                    <input id="cht_social_message_<?php echo esc_attr($item['slug']); ?>" type="text" name="" value="" >
+                                    <input id="cht_social_message_<?php esc_attr_e($item['slug']); ?>" type="text" name="" value="" >
                                 </div>
                             </div>
                         <?php } else if($item['slug'] == "WeChat") { ?>
@@ -206,28 +192,26 @@ class CHT_Frontend extends CHT_Admin_Base
                                     </a>
                                 </div>
                             </div>
-                        <?php } else if($item['slug'] == "Link" || $item['slug'] == "Custom_Link") {
-                            $is_checked = 1;
-                            ?>
+                        <?php } else if($item['slug'] == "Link" || $item['slug'] == "Custom_Link") { ?>
                             <div class="clear clearfix"></div>
                             <div class="chaty-setting-col">
                                 <label >Open In a New Tab</label>
                                 <div>
-                                    <input type="hidden" name="cht_social_<?php echo esc_attr($item['slug']); ?>[new_window]" value="0" >
-                                    <label class="channels__view" for="cht_social_window_<?php echo esc_attr($item['slug']); ?>">
-                                        <input id="cht_social_window_<?php echo esc_attr($item['slug']); ?>" type="checkbox" class="channels__view-check" name="cht_social_<?php echo esc_attr($item['slug']); ?>[new_window]" value="1" <?php echo $is_checked?"checked":""; ?> >
+                                    <input type="hidden" name="cht_social_<?php esc_attr_e($item['slug']); ?>[new_window]" value="0" >
+                                    <label class="channels__view" for="cht_social_window_<?php esc_attr_e($item['slug']); ?>">
+                                        <input id="cht_social_window_<?php esc_attr_e($item['slug']); ?>" type="checkbox" class="channels__view-check" name="cht_social_<?php esc_attr_e($item['slug']); ?>[new_window]" value="1" checked >
                                         <span class="channels__view-txt">&nbsp;</span>
                                     </label>
                                 </div>
                             </div>
                         <?php } ?>
                         <div class="chaty-pro-feature">
-                            <a target="_blank" href="<?php echo $this->getUpgradeMenuItemUrl();?>">
-                                <?php _e('Upgrade to Pro', CHT_OPT);?>
+                            <a target="_blank" href="<?php echo esc_url($this->getUpgradeMenuItemUrl());?>">
+                                <?php esc_attr_e('Upgrade to Pro', CHT_OPT);?>
                             </a>
                         </div>
                     </div>
-                    <button class="btn-cancel" data-social="<?php echo esc_attr($item['slug']); ?>">
+                    <button class="btn-cancel" data-social="<?php esc_attr_e($item['slug']); ?>">
                         <svg width="14" height="13" viewBox="0 0 14 13" fill="none"
                              xmlns="http://www.w3.org/2000/svg">
                             <rect width="15.6301" height="2.24494" rx="1.12247"
@@ -240,52 +224,25 @@ class CHT_Frontend extends CHT_Admin_Base
             </li>
             <?php
             $html = ob_get_clean();
-
             echo json_encode($html);
         }
-
-
         wp_die();
-    }
-
-    public function remove_social_handler()
-    {
-        // $social = isset($_POST['social']) ? $_POST['social'] : '';
-        // if ($social) {
-        //     $res = delete_option('cht_social_' . $social);
-
-        //     echo $res;
-        // }
-        echo "1";
-        wp_die();
-    }
-
-    public function front_styles()
-    {
-        // wp_enqueue_style( 'cht_widget_style', plugins_url('../assets/css/cht-widget.css', __FILE__));
-    }
-
-    public function front_scripts()
-    {
-        wp_enqueue_script('cht_widget_scripts', plugins_url('../assets/js/cht-scripts-front.min.js', __FILE__), array('jquery'));
-//        wp_enqueue_script('cht_widget_server_scripts', plugins_url('../assets/js/server.js', __FILE__), array('jquery'));
-
     }
 
     public function int_arr()
     {
-
         $social = get_option('cht_numb_slug');
         $social = explode(",", $social);
 
         $arr = array();
         foreach ($social as $key_soc):
-            foreach ($this->socials as $key => $social) :
+            foreach ($this->socials as $social) :
                 if ($social['slug'] != $key_soc) {
                     continue;
                 }
                 if ($value = get_option('cht_social_' . $social['slug'])) {
                     if (!empty($value['value']) && (wp_is_mobile() ? isset($value['is_mobile']) : isset($value['is_desktop']))) {
+                        $arr[strtolower($social['slug'])] = $value['value'];
                         if($social['slug'] == "Viber") {
                             $val = $value['value'];
                             $fc = substr($val, 0, 1);
@@ -311,8 +268,6 @@ class CHT_Frontend extends CHT_Admin_Base
                             $arr[strtolower($social['slug'])] = $value['value'];
                         } else if($social['slug'] == "Link" || $social['slug'] == "Custom_Link") {
                             $value['value'] = esc_url($value['value']);
-                            $arr[strtolower($social['slug'])] = $value['value'];
-                        } else {
                             $arr[strtolower($social['slug'])] = $value['value'];
                         }
                         $value['value'] = esc_attr__($value['value']);

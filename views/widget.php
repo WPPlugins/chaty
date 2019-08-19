@@ -1,24 +1,7 @@
 <?php
 $social = $this->int_arr();
 $cht_active = get_option("cht_active");
-//if(!empty($social) && $cht_active) {
-////  $social = json_decode($social, true);
-//    if (array_key_exists("facebook_messenger", $social)) {
-//        ?>
-<!--        <div id="fb-root"></div>-->
-<!--        <script>(function (d, s, id) {-->
-<!--                var js, fjs = d.getElementsByTagName(s)[0];-->
-<!--                if (d.getElementById(id)) return;-->
-<!--                js = d.createElement(s);-->
-<!--                js.id = id;-->
-<!--                js.src = 'https://connect.facebook.net/locale/sdk.js#xfbml=1&version=v3.0';-->
-<!--                fjs.parentNode.insertBefore(js, fjs);-->
-<!--            }(document, 'script', 'facebook-jssdk'));-->
-<!--        </script>-->
-<!--    --><?php //}
-//}?>
-
-<?php $bg_color = $this->get_current_color();?>
+$bg_color = $this->get_current_color();?>
 <?php $len = count($this->int_arr());?>
 <?php $cta = $this->getCallToAction();
 ?>
@@ -43,23 +26,28 @@ $settings['color'] = ($bg_color) ? $bg_color : '#A886CD';;
 $settings['widget_size'] = ($cht_widget_size) ? $cht_widget_size: '54';
 $settings['widget_type'] = get_option('widget_icon');
 $settings['widget_img'] = $this->getCustomWidgetImg();
-$settings['cta'] = addslashes($cta);
+$settings['cta'] = wp_slash($cta);
 $settings['link_active'] = get_option('cht_credit');
 $settings['active'] = ($cht_active && $len > 0 && $len < 3) ? "true" : "false";
 $data = array();
 $data['object_settings'] = $settings;
 if($len > 0 && $len < 3) {
-    echo "<style>";
-    echo ".chaty-widget-is a{display: block; margin:0; padding:0; }";
-    echo ".chaty-widget-is svg{margin:0; padding:0;}";
-    echo ".chaty-widget.one_widget .chaty-get-btn {padding-top: 5px;}";
-    echo "</style>";
+    ob_start()
+    ?>
+    <style>
+    .chaty-widget-is a{display: block; margin:0; padding:0; }
+    .chaty-widget-is svg{margin:0; padding:0;}
+    .chaty-widget.one_widget .chaty-get-btn {padding-top: 5px;}
+    </style>
+    <?php
+    echo ob_get_clean();
     ?>
     <script>
         var chaty_settings = '<?php echo json_encode($data) ?>';
     </script>
-    <script src="<?php echo CHT_PLUGIN_URL ?>assets/js/cht-front-script.js?<?php echo rand(); ?>">
-    </script>
+    <?php
+    wp_enqueue_script("chaty-front-end", esc_url(CHT_PLUGIN_URL."assets/js/cht-front-script.js"), array('jquery'), CHT_VERSION);
+    ?>
 <?php
 }
 ?>

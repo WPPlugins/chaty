@@ -121,24 +121,24 @@
     <div class="chaty--serveypanel">
         <form action="#" method="post" id="chaty--deactivate-form">
             <div class="chaty--popup-header">
-                <h2><?php _e('Quick feedback about Chaty', CHT_OPT); ?> 🙏</h2>
+                <h2><?php esc_attr_e('Quick feedback about Chaty', CHT_OPT); ?> 🙏</h2>
             </div>
             <div class="chaty--popup-body">
-                <h3><?php _e('Your feedback will help us improve the product, please tell us why did you decide to deactivate Chaty :)', CHT_OPT); ?></h3>
+                <h3><?php esc_attr_e('Your feedback will help us improve the product, please tell us why did you decide to deactivate Chaty :)', CHT_OPT); ?></h3>
                 <div class="form-control">
                     <label></label>
-                    <textarea placeholder="<?php echo _e("Your comment", CHT_OPT) ?>" id="chaty-deactivation-comment"></textarea>
+                    <textarea placeholder="<?php esc_attresc_attr_e("Your comment", CHT_OPT) ?>" id="chaty-deactivation-comment"></textarea>
                 </div>
             </div>
             <div class="chaty--popup-footer">
                 <label class="chaty--anonymous">
-                    <input type="checkbox"/><?php _e('Anonymous feedback', CHT_OPT); ?>
+                    <input type="checkbox"/><?php esc_attr_e('Anonymous feedback', CHT_OPT); ?>
                 </label>
                 <input type="button" class="button button-secondary button-skip chaty--popup-skip-feedback" value="Skip &amp; Deactivate">
                 <div class="action-btns">
-                    <span class="chaty--spinner"><img src="<?php echo admin_url('/images/spinner.gif'); ?>" alt=""></span>
+                    <span class="chaty--spinner"><img src="<?php echo esc_url(admin_url('/images/spinner.gif')); ?>" alt=""></span>
                     <input type="submit" class="button button-secondary button-deactivate chaty--popup-allow-deactivate" value="Submit &amp; Deactivate" disabled="disabled">
-                    <a href="#" class="button button-primary chaty--popup-button-close"><?php _e('Cancel', CHT_OPT); ?></a>
+                    <a href="#" class="button button-primary chaty--popup-button-close"><?php esc_attr_e('Cancel', CHT_OPT); ?></a>
                 </div>
             </div>
         </form>
@@ -205,7 +205,7 @@
                     data: {
                         action: 'chaty_plugin_deactivate',
                         reason: _reason,
-                        nonce: '<?php echo wp_create_nonce("chaty_deactivate_nonce") ?>'
+                        nonce: '<?php esc_attr_e(wp_create_nonce("chaty_deactivate_nonce")) ?>'
                     },
                     beforeSend: function () {
                         $(".chaty--spinner").show();

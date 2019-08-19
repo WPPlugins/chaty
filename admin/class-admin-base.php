@@ -53,31 +53,30 @@ class CHT_Admin_Base
 
     public function chaty_plugin_deactivate()
     {
-        global $current_user;
         $postData = $_POST;
         $errorCounter = 0;
         $response = array();
         $response['status'] = 0;
         $response['message'] = "";
         $response['valid'] = 1;
-        if (!isset($postData['reason']) || empty($postData['reason'])) {
+        $reason = filter_input(INPUT_POST, 'reason', FILTER_SANITIZE_STRING);
+        $nonce = filter_input(INPUT_POST, 'nonce', FILTER_SANITIZE_STRING);
+        if (empty($reason)) {
             $errorCounter++;
             $response['message'] = "Please provide reason";
-        } else if (!isset($postData['nonce']) || empty($postData['nonce'])) {
-            $response['message'] = __("Your request is not valid", CHT_OPT);
+        } else if (empty($nonce)) {
+            $response['message'] = esc_attr__("Your request is not valid", CHT_OPT);
             $errorCounter++;
             $response['valid'] = 0;
         } else {
-            $nonce = self::chaty_sanitize_options($postData['nonce']);
             if (!wp_verify_nonce($nonce, 'chaty_deactivate_nonce')) {
-                $response['message'] = __("Your request is not valid", CHT_OPT);
+                $response['message'] = esc_attr__("Your request is not valid", CHT_OPT);
                 $errorCounter++;
                 $response['valid'] = 0;
             }
         }
         if ($errorCounter == 0) {
             global $current_user;
-            $postData = $_POST;
             $email = get_option('admin_email');
             $domain = site_url();
             $user_name = $current_user->first_name . " " . $current_user->last_name;
@@ -96,37 +95,37 @@ class CHT_Admin_Base
                 </tr>
                 <tr>
                     <th>Plugin Version</th>
-                    <td><?php echo CHT_VERSION ?></td>
+                    <td><?php esc_attr_e(CHT_VERSION, CHT_OPT) ?></td>
                 </tr>
                 <tr>
                     <th>Domain</th>
-                    <td><?php echo $domain ?></td>
+                    <td><?php echo esc_url($domain) ?></td>
                 </tr>
                 <tr>
                     <th>Email</th>
-                    <td><?php echo $email ?></td>
+                    <td><?php esc_attr_e($email, CHT_OPT) ?></td>
                 </tr>
                 <tr>
                     <th>Reason</th>
-                    <td><?php echo nl2br($postData['reason']) ?></td>
+                    <td><?php esc_attr_e(nl2br($reason), CHT_OPT) ?></td>
                 </tr>
                 <tr>
                     <th>WordPress Version</th>
-                    <td><?php echo get_bloginfo('version') ?></td>
+                    <td><?php esc_attr_e(get_bloginfo('version'), CHT_OPT) ?></td>
                 </tr>
                 <tr>
                     <th>PHP Version</th>
-                    <td><?php echo PHP_VERSION ?></td>
+                    <td><?php esc_attr_e(PHP_VERSION, CHT_OPT) ?></td>
                 </tr>
             </table>
             <?php
             $content = ob_get_clean();
-            $to = "contact+removed@premio.io";
-            wp_mail($to, $subject, $content, $headers);
+            $email_id = "contact+removed@premio.io";
+            wp_mail($email_id, $subject, $content, $headers);
             $response['status'] = 1;
         }
         echo json_encode($response);
-        die;
+        wp_die();
     }
 
     public function add_deactivate_modal()
@@ -142,7 +141,7 @@ class CHT_Admin_Base
 
     public function plugin_action_links($links)
     {
-        $links['go_pro'] = '<a href="' . CHT_PRO_URL . '" class="chaty-plugins-gopro">' . __('Upgrade', 'stars-testimonials') . '</a>';
+        $links['go_pro'] = '<a href="' . CHT_PRO_URL . '" class="chaty-plugins-gopro">' . esc_attr__('Upgrade', 'stars-testimonials') . '</a>';
 
         wp_register_style('chaty-admin-custom-style', CHT_PLUGIN_URL . '/assets/css/admin-cht-style.css');
         wp_enqueue_style('chaty-admin-custom-style');
@@ -158,22 +157,26 @@ class CHT_Admin_Base
         $response['errors'] = array();
         $response['message'] = "";
         $errorArray = [];
-        $errorMessage = __("%s is required", CHT_OPT);
-        $postData = $_POST;
-        if (!isset($postData['textarea_text']) || trim($postData['textarea_text']) == "") {
+        $errorMessage = esc_attr__("%s is required", CHT_OPT);
+
+        $textarea_text = filter_input(INPUT_POST, 'textarea_text', FILTER_SANITIZE_STRING);
+        $user_email = filter_input(INPUT_POST, 'user_email', FILTER_SANITIZE_EMAIL);
+        $nonce = filter_input(INPUT_POST, 'nonce', FILTER_SANITIZE_STRING);
+
+        if (empty($textarea_text)) {
             $error = array(
                 "key" => "textarea_text",
-                "message" => __("Please enter your message", "wcp")
+                "message" => esc_attr__("Please enter your message", "wcp")
             );
             $errorArray[] = $error;
         }
-        if (!isset($postData['user_email']) || trim($postData['user_email']) == "") {
+        if (empty($user_email)) {
             $error = array(
                 "key" => "user_email",
-                "message" => sprintf($errorMessage, __("Email", "wcp"))
+                "message" => sprintf($errorMessage, esc_attr__("Email", "wcp"))
             );
             $errorArray[] = $error;
-        } else if (!filter_var($postData['user_email'], FILTER_VALIDATE_EMAIL)) {
+        } else if (!filter_var($user_email, FILTER_VALIDATE_EMAIL)) {
             $error = array(
                 'key' => "user_email",
                 "message" => "Email is not valid"
@@ -181,13 +184,13 @@ class CHT_Admin_Base
             $errorArray[] = $error;
         }
         if (empty($errorArray)) {
-            if (!isset($_REQUEST['nonce']) || empty($_REQUEST['nonce'])) {
+            if (empty($nonce)) {
                 $error = array(
                     'key' => "nonce",
                     "message" => "Your request is not valid"
                 );
                 $errorArray[] = $error;
-            } else if (!wp_verify_nonce($_REQUEST['nonce'], "chaty_send_message_to_owner")) {
+            } else if (!wp_verify_nonce($nonce, "chaty_send_message_to_owner")) {
                 $error = array(
                     'key' => "nonce",
                     "message" => "Your request is not valid"
@@ -197,8 +200,8 @@ class CHT_Admin_Base
         }
         if (empty($errorArray)) {
             global $current_user;
-            $text_message = $postData['textarea_text'];
-            $email = $postData['user_email'];
+            $text_message = $textarea_text;
+            $email = $user_email;
             $domain = site_url();
             $user_name = $current_user->first_name . " " . $current_user->last_name;
             $subject = "Chaty request: " . $domain;
@@ -212,21 +215,21 @@ class CHT_Admin_Base
             <table border="0" cellspacing="0" cellpadding="5">
                 <tr>
                     <th>Domain</th>
-                    <td><?php echo $domain ?></td>
+                    <td><?php echo esc_url($domain) ?></td>
                 </tr>
                 <tr>
                     <th>Email</th>
-                    <td><?php echo $email ?></td>
+                    <td><?php esc_attr_e($email, CHT_OPT) ?></td>
                 </tr>
                 <tr>
                     <th>Message</th>
-                    <td><?php echo nl2br($text_message) ?></td>
+                    <td><?php esc_attr_e(nl2br($text_message), CHT_OPT) ?></td>
                 </tr>
             </table>
             <?php
             $message = ob_get_clean();
-            $to = "contact+fromwp@premio.io";
-            $status = wp_mail($to, $subject, $message, $headers);
+            $email_id = "contact+fromwp@premio.io";
+            $status = wp_mail($email_id, $subject, $message, $headers);
             if ($status) {
                 $response['status'] = 1;
             } else {
@@ -238,6 +241,7 @@ class CHT_Admin_Base
             $response['errors'] = $errorArray;
         }
         echo json_encode($response);
+        wp_die();
     }
 
     public function del_space($text)
@@ -247,7 +251,9 @@ class CHT_Admin_Base
 
     public function cht_inline_css_admin()
     {
-        echo '<style>
+        ob_start();
+        ?>
+        <style>
             #toplevel_page_chaty-app img:hover, #toplevel_page_chaty-app img {                
                 opacity: 0 !important;
               } 
@@ -256,14 +262,15 @@ class CHT_Admin_Base
                 } 
             #toplevel_page_chaty-app .dashicons-before{
                 background-color: #A0A3A8;              
-                -webkit-mask: url(' . plugins_url('../icon/chaty.svg', __FILE__) . ') no-repeat center;
-                mask: url(' . plugins_url('../icon/chaty.svg', __FILE__) . ') no-repeat center;
+                -webkit-mask: url('<?php echo esc_url(plugins_url('../icon/chaty.svg', __FILE__)) ?>') no-repeat center;
+                mask: url('<?php echo esc_url(plugins_url('../icon/chaty.svg', __FILE__)) ?>') no-repeat center;
             }
             .current#toplevel_page_chaty-app .dashicons-before{
                 background-color: #fff; 
             }
-          
-             </style> ';
+         </style>
+        <?php
+        echo ob_get_clean();
     }
 
     public function enqueue_styles()
@@ -283,7 +290,6 @@ class CHT_Admin_Base
         wp_enqueue_script($this->plugin_slug . 'fileinput', plugins_url('../assets/js/fileinput.min.js', __FILE__), array('jquery'), CHT_VERSION);
         wp_enqueue_script($this->plugin_slug . 'pop', plugins_url('../assets/js/popper.min.js', __FILE__), array('jquery'), CHT_VERSION);
         wp_enqueue_script($this->plugin_slug, plugins_url('../assets/js/cht-scripts.min.js', __FILE__), array('jquery', 'wp-color-picker', 'jquery-ui-draggable', 'jquery-ui-droppable', 'jquery-ui-sortable'), CHT_VERSION);
-//        wp_enqueue_script( $this->plugin_slug, plugins_url('../assets/js/cht-scripts.js', __FILE__), array( 'jquery' ), CHT_VERSION);
         wp_enqueue_script($this->plugin_slug . 'stick', plugins_url('../assets/js/jquery.sticky.js', __FILE__), array('jquery'), CHT_VERSION);
         wp_localize_script($this->plugin_slug . 'stick', 'cht_nonce_ajax',
             array(
@@ -296,8 +302,8 @@ class CHT_Admin_Base
     {
         if (current_user_can('manage_options')) {
             $this->page = add_menu_page(
-                __('Chaty', CHT_OPT),
-                __('Chaty', CHT_OPT),
+                esc_attr__('Chaty', CHT_OPT),
+                esc_attr__('Chaty', CHT_OPT),
                 'manage_options',
                 $this->plugin_slug,
                 array($this, 'display_cht_admin_page'),
@@ -306,8 +312,8 @@ class CHT_Admin_Base
 
             add_submenu_page(
                 $this->plugin_slug,
-                __('Settings', CHT_OPT),
-                __('Settings', CHT_OPT),
+                esc_attr__('Settings', CHT_OPT),
+                esc_attr__('Settings', CHT_OPT),
                 'manage_options',
                 $this->plugin_slug,
                 array($this, 'display_cht_admin_page')
@@ -315,8 +321,8 @@ class CHT_Admin_Base
 
             $widget_page = add_submenu_page(
                 $this->plugin_slug,
-                __('Settings Admin', CHT_OPT),
-                __('+ Create New Widget', CHT_OPT),
+                esc_attr__('Settings Admin', CHT_OPT),
+                esc_attr__('+ Create New Widget', CHT_OPT),
                 'manage_options',
                 "chaty-upgrade",
                 array($this, "chaty_widget_page")
@@ -324,8 +330,8 @@ class CHT_Admin_Base
 
             $upgrade_page = add_submenu_page(
                 $this->plugin_slug,
-                __('Upgrade to Pro', CHT_OPT),
-                __('Upgrade to Pro', CHT_OPT),
+                esc_attr__('Upgrade to Pro', CHT_OPT),
+                esc_attr__('Upgrade to Pro', CHT_OPT),
                 'manage_options',
                 $this->upgrade_slug,
                 array($this, 'display_cht_admin_upgrade_page')
@@ -528,8 +534,10 @@ class CHT_Admin_Base
          * Registering settings fields
          */
 
+        $nonce = filter_input(INPUT_POST, 'nonce', FILTER_SANITIZE_STRING);
+
         /*check for nonce*/
-        if (isset($_REQUEST['nonce']) && !empty($_REQUEST['nonce']) && wp_verify_nonce($_REQUEST['nonce'], "chaty_plugin_nonce")) {
+        if (!empty($nonce) && wp_verify_nonce($nonce, "chaty_plugin_nonce")) {
 
             // register field section one
             foreach ($this->socials as $social) {
@@ -570,15 +578,14 @@ class CHT_Admin_Base
     public function device()
     {
         return 'desktop_active mobile_active';
-        if (isset(get_option('cht_devices')['desktop']) && isset(get_option('cht_devices')['mobile'])) {
-            return 'desktop_active mobile_active';
-        } else if (isset(get_option('cht_devices')['mobile'])) {
-            return 'mobile_active';
-        } else if (isset(get_option('cht_devices')['desktop'])) {
-            return 'desktop_active';
-        } else {
-            return 'none';
-        }
+//        if (isset(get_option('cht_devices')['desktop']) && isset(get_option('cht_devices')['mobile'])) {
+//            return 'desktop_active mobile_active';
+//        } else if (isset(get_option('cht_devices')['mobile'])) {
+//            return 'mobile_active';
+//        } else if (isset(get_option('cht_devices')['desktop'])) {
+//            return 'desktop_active';
+//        }
+//        return 'none';
     }
 
     public function getCustomWidgetImg()

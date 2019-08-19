@@ -1345,7 +1345,7 @@ img.payment-img {
     position: absolute;
     z-index: 35;
     font-size: 12px;
-    line-height: 17px
+    line-height: 36px
 }
 
 .tooltip:hover .tooltiptext {

@@ -1,9 +1,9 @@
 ﻿=== Free WhatsApp, Messenger, Telegram, Email, SMS, Maps, Chat & Call button - Chaty ===
 Contributors: galdub, tomeraharon, premio
-Tags: whatsapp, facebook messenger, click to chat, chat, chat button, call now button
+Tags: whatsapp, facebook messenger, click to chat, chat, chat button, call now button, messenger, whatsapp button, chat icon, messenger chat icon, contact button, click to call
 Requires at least: 3.1
 Tested up to: 5.2
-Stable tag: 2.1.6
+Stable tag: 2.1.7
 Plugin URI: https://premio.io/downloads/chaty/
 
 FREE customizable live chat and call buttons. Let your visitors contact you via Facebook Messenger, Whatsapp, Telegram, Viber, Email, SMS and more.
@@ -172,6 +172,9 @@ Yes! You can even decide what chat buttons will show up on each device (desktop/
 6. Chaty works great on mobile!
 
 == Changelog ==
+
+= 2.1.7 =
+* Security Fixes and a WP fastest cache issue fix
 
 = 2.1.6 =
 * WP Engine is fully supported now
