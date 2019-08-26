@@ -127,7 +127,7 @@
                 <h3><?php esc_attr_e('Your feedback will help us improve the product, please tell us why did you decide to deactivate Chaty :)', CHT_OPT); ?></h3>
                 <div class="form-control">
                     <label></label>
-                    <textarea placeholder="<?php esc_attresc_attr_e("Your comment", CHT_OPT) ?>" id="chaty-deactivation-comment"></textarea>
+                    <textarea placeholder="<?php esc_attr_e("Your comment", CHT_OPT) ?>" id="chaty-deactivation-comment"></textarea>
                 </div>
             </div>
             <div class="chaty--popup-footer">
