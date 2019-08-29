@@ -28,6 +28,7 @@ $settings['widget_type'] = get_option('widget_icon');
 $settings['widget_img'] = $this->getCustomWidgetImg();
 $settings['cta'] = wp_slash($cta);
 $settings['link_active'] = get_option('cht_credit');
+$settings['isMobile'] = (wp_is_mobile())?"1":"0";
 $settings['active'] = ($cht_active && $len > 0 && $len < 3) ? "true" : "false";
 $data = array();
 $data['object_settings'] = $settings;
@@ -46,7 +47,7 @@ if($len > 0 && $len < 3) {
         var chaty_settings = '<?php echo json_encode($data) ?>';
     </script>
     <?php
-    wp_enqueue_script("chaty-front-end", esc_url(CHT_PLUGIN_URL."assets/js/cht-front-script.js"), array('jquery'), CHT_VERSION);
+    wp_enqueue_script("chaty-front-end", CHT_PLUGIN_URL."assets/js/cht-front-script.js", array('jquery'), CHT_VERSION);
     ?>
 <?php
 }

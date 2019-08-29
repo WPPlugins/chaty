@@ -3,7 +3,7 @@ Contributors: galdub, tomeraharon, premio
 Tags: whatsapp, facebook messenger, click to chat, chat, chat button, call now button, messenger, whatsapp button, chat icon, messenger chat icon, contact button, click to call
 Requires at least: 3.1
 Tested up to: 5.2
-Stable tag: 2.1.8
+Stable tag: 2.2
 Plugin URI: https://premio.io/downloads/chaty/
 
 FREE customizable live chat and call buttons. Let your visitors contact you via Facebook Messenger, Whatsapp, Telegram, Viber, Email, SMS and more.
@@ -173,20 +173,23 @@ Yes! You can even decide what chat buttons will show up on each device (desktop/
 
 == Changelog ==
 
+= 2.2 =
+We're now compatible with Autoptimize and LiteSpeed Cache, also fixed an Android mobile Facebook Messenger chat bug
+
 = 2.1.8 =
 Deactivation form fix for WordPress 5.2.X
 
 = 2.1.7 =
-* Security Fixes and a WP fastest cache issue fix
+Security Fixes and a WP fastest cache issue fix
 
 = 2.1.6 =
-* WP Engine is fully supported now
+WP Engine is fully supported now
 
 = 2.1.5 =
-* WP Fastest Cache pro version bug fix
+WP Fastest Cache pro version bug fix
 
 = 2.1.4 =
-* Fixed some rare bugs
+Fixed some rare bugs
 
 = 2.1.3 =
 * Multi widgets + Reduced CSS conflicts

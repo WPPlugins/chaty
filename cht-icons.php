@@ -5,7 +5,7 @@
   Description: Chat with your website visitors via their favorite channels. Show a chat icon on the bottom of your site and communicate with your customers.
   Author: Premio
   Author URI: https://premio.io/downloads/chaty/
-  Version: 2.1.8
+  Version: 2.2
   License: GPL2
 */
 
@@ -23,7 +23,7 @@ define('CHT_INC', CHT_DIR . '/includes');
 define('CHT_PRO_URL', admin_url("admin.php?page=chaty-app-upgrade"));
 define('CHT_PLUGIN_URL', plugins_url() . "/chaty/");
 define('CHT_PLUGIN_BASE', plugin_basename(CHT_FILE));
-define('CHT_VERSION', "2.1.7");
+define('CHT_VERSION', "2.2");
 
 if (!function_exists('wp_doing_ajax')) {
     function wp_doing_ajax()
@@ -36,6 +36,52 @@ if (!function_exists('wp_doing_ajax')) {
          * @param bool $wp_doing_ajax Whether the current request is a WordPress Ajax request.
          */
         return apply_filters('wp_doing_ajax', defined('DOING_AJAX') && DOING_AJAX);
+    }
+}
+
+if(!function_exists("cht_clear_all_caches")) {
+    function cht_clear_all_caches()
+    {
+        try {
+            global $wp_fastest_cache;
+            // if W3 Total Cache is being used, clear the cache
+            if (function_exists('w3tc_flush_all')) {
+                w3tc_flush_all();
+                /* if WP Super Cache is being used, clear the cache */
+            } else if (function_exists('wp_cache_clean_cache')) {
+                global $file_prefix, $supercachedir;
+                if (empty($supercachedir) && function_exists('get_supercache_dir')) {
+                    $supercachedir = get_supercache_dir();
+                }
+                wp_cache_clean_cache($file_prefix);
+            } else if (class_exists('WpeCommon')) {
+                //be extra careful, just in case 3rd party changes things on us
+                if (method_exists('WpeCommon', 'purge_memcached')) {
+                    //WpeCommon::purge_memcached();
+                }
+                if (method_exists('WpeCommon', 'clear_maxcdn_cache')) {
+                    //WpeCommon::clear_maxcdn_cache();
+                }
+                if (method_exists('WpeCommon', 'purge_varnish_cache')) {
+                    //WpeCommon::purge_varnish_cache();
+                }
+            } else if (method_exists('WpFastestCache', 'deleteCache') && !empty($wp_fastest_cache)) {
+                $wp_fastest_cache->deleteCache();
+            } else if (function_exists('rocket_clean_domain')) {
+                rocket_clean_domain();
+                // Preload cache.
+                if (function_exists('run_rocket_sitemap_preload')) {
+                    run_rocket_sitemap_preload();
+                }
+            } else if (class_exists("autoptimizeCache") && method_exists("autoptimizeCache", "clearall")) {
+                autoptimizeCache::clearall();
+            } else if (class_exists("LiteSpeed_Cache_API") && method_exists("autoptimizeCache", "purge_all")) {
+                LiteSpeed_Cache_API::purge_all();
+            }
+
+        } catch (Exception $e) {
+            return 1;
+        }
     }
 }
 

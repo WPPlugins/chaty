@@ -448,45 +448,6 @@ class CHT_Admin_Base
         return $pos_style;
     }
 
-    public function cht_clear_all_caches()
-    {
-        try {
-            global $wp_fastest_cache;
-            // if W3 Total Cache is being used, clear the cache
-            if (function_exists('w3tc_flush_all')) {
-                w3tc_flush_all();
-                /* if WP Super Cache is being used, clear the cache */
-            } else if (function_exists('wp_cache_clean_cache')) {
-                global $file_prefix, $supercachedir;
-                if (empty($supercachedir) && function_exists('get_supercache_dir')) {
-                    $supercachedir = get_supercache_dir();
-                }
-                wp_cache_clean_cache($file_prefix);
-            } else if (class_exists('WpeCommon')) {
-                //be extra careful, just in case 3rd party changes things on us
-                if (method_exists('WpeCommon', 'purge_memcached')) {
-                    //WpeCommon::purge_memcached();
-                }
-                if (method_exists('WpeCommon', 'clear_maxcdn_cache')) {
-                    //WpeCommon::clear_maxcdn_cache();
-                }
-                if (method_exists('WpeCommon', 'purge_varnish_cache')) {
-                    //WpeCommon::purge_varnish_cache();
-                }
-            } else if (method_exists('WpFastestCache', 'deleteCache') && !empty($wp_fastest_cache)) {
-                $wp_fastest_cache->deleteCache();
-            } else if (function_exists('rocket_clean_domain')) {
-                rocket_clean_domain();
-                // Preload cache.
-                if (function_exists('run_rocket_sitemap_preload')) {
-                    run_rocket_sitemap_preload();
-                }
-            }
-        } catch (Exception $e) {
-            return 1;
-        }
-    }
-
     public static function chaty_sanitize_options($value)
     {
         $value = stripslashes($value);
@@ -569,7 +530,7 @@ class CHT_Admin_Base
             // register field section slug
             register_setting($this->plugin_slug, 'cht_numb_slug', 'chaty_sanitize_options');
 
-            $this->cht_clear_all_caches();
+            cht_clear_all_caches();
 //            wp_redirect(admin_url("admin.php?page=chaty-app"));
 //            die;
         }

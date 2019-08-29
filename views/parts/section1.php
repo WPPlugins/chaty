@@ -178,7 +178,7 @@
                                 active
                         <?php } ?>
                         <?php endforeach; ?>"
-                     data-social="<?php esc_attr_e($social['slug']); ?>" data-title="<?php esc_attr_e($slug); ?>">
+                     data-social="<?php echo esc_attr($social['slug']); ?>" data-title="<?php esc_attr_e($slug); ?>">
                     <svg width="39" height="39" viewBox="0 0 39 39" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <?php echo $social['svg']; ?>
                     </svg>
@@ -230,21 +230,21 @@
                 $is_pro = ($this->is_pro()) ? 'pro' : 'free';
                 $img_active = ($status)?"img-active":"";
                 ?>
-                <li data-id="<?php esc_attr_e($social['slug']) ?>" id="chaty-social-<?php esc_attr_e($social['slug']) ?>">
+                <li data-id="<?php echo esc_attr($social['slug']) ?>" id="chaty-social-<?php echo esc_attr($social['slug']) ?>">
                     <div class="channels-selected__item <?php esc_attr_e($img_active) ?> <?php esc_attr_e($is_pro); ?> 1 available">
                         <div class="chaty-default-settings">
                             <div class="move-icon">
                                 <img src="<?php echo esc_url($image_url) ?>" >
                             </div>
                             <div class="icon icon-md active" data-title="<?php esc_attr_e($social['title']); ?>">
-                                <span class="default-chaty-icon custom-icon-<?php esc_attr_e($social['slug']) ?> default_image_<?php esc_attr_e($social['slug']) ?>" >
+                                <span class="default-chaty-icon custom-icon-<?php echo esc_attr($social['slug']) ?> default_image_<?php echo esc_attr($social['slug']) ?>" >
                                     <svg width="39" height="39" viewBox="0 0 39 39" fill="none" xmlns="http://www.w3.org/2000/svg">
                                         <?php echo $social['svg']; ?>
                                     </svg>
                                 </span>
                             </div>
                             <div class="channels__input-box">
-                                <input type="text" class="channels__input" name="cht_social_<?php esc_attr_e($social['slug']); ?>[value]" value="<?php esc_attr_e($value['value']); ?>" data-gramm_editor="false" id="<?php esc_attr_e($social['slug']); ?>" >
+                                <input type="text" class="channels__input" name="cht_social_<?php echo esc_attr($social['slug']); ?>[value]" value="<?php esc_attr_e($value['value']); ?>" data-gramm_editor="false" id="<?php echo esc_attr($social['slug']); ?>" >
                             </div>
                             <?php
                             $channel_id = $this->del_space($social['slug']);
@@ -254,12 +254,12 @@
                             $is_mobile = isset($value['is_mobile']) ? $value['is_mobile'] : '';
                             ?>
                             <div>
-                                <label class="channels__view" for="<?php esc_attr_e($channel_slug); ?>Desktop">
+                                <label class="channels__view" for="<?php echo esc_attr($channel_slug); ?>Desktop">
                                     <input type="checkbox"
-                                           id="<?php esc_attr_e($channel_slug); ?>Desktop"
+                                           id="<?php echo esc_attr($channel_slug); ?>Desktop"
                                            class="channels__view-check js-chanel-icon js-chanel-desktop"
-                                           data-type="<?php esc_attr_e($channel_slug); ?>"
-                                           name="cht_social_<?php esc_attr_e($social['slug']); ?>[is_desktop]"
+                                           data-type="<?php echo esc_attr($channel_slug); ?>"
+                                           name="cht_social_<?php echo esc_attr($social['slug']); ?>[is_desktop]"
                                            value="checked"
                                            data-gramm_editor="false"
                                         <?php esc_attr_e($is_desktop); ?>
@@ -267,12 +267,12 @@
                                     <span class="channels__view-txt">Desktop</label>
                                 </label>
                                 <label class="channels__view"
-                                       for="<?php esc_attr_e($channel_slug); ?>Mobile">
+                                       for="<?php echo esc_attr($channel_slug); ?>Mobile">
                                     <input type="checkbox"
-                                           id="<?php esc_attr_e($channel_slug); ?>Mobile"
+                                           id="<?php echo esc_attr($channel_slug); ?>Mobile"
                                            class="channels__view-check js-chanel-icon js-chanel-mobile"
-                                           data-type="<?php esc_attr_e($channel_slug); ?>"
-                                           name="cht_social_<?php esc_attr_e($social['slug']); ?>[is_mobile]"
+                                           data-type="<?php echo esc_attr($channel_slug); ?>"
+                                           name="cht_social_<?php echo esc_attr($social['slug']); ?>[is_mobile]"
                                            value="checked"
                                            data-gramm_editor="false"
                                         <?php esc_attr_e($is_mobile); ?>
@@ -280,7 +280,7 @@
                                     <span class="channels__view-txt">Mobile</span>
                                 </label>
                             </div>
-                            <div class="chaty-settings" onclick="toggle_chaty_setting('<?php esc_attr_e($social['slug']); ?>')">
+                            <div class="chaty-settings" onclick="toggle_chaty_setting('<?php echo esc_attr($social['slug']); ?>')">
                                 <a href="javascript:;"><span class="dashicons dashicons-admin-generic"></span></a>
                             </div>
                             <div class="input-example">
@@ -317,7 +317,7 @@
                                 <div class="chaty-setting-col">
                                     <label>Pre Set Message</label>
                                     <div>
-                                        <input id="cht_social_message_<?php esc_attr_e($social['slug']); ?>" type="text" name="cht_social_<?php esc_attr_e($social['slug']); ?>[pre_set_message]" value="<?php esc_attr_e($pre_set_message) ?>" >
+                                        <input id="cht_social_message_<?php echo esc_attr($social['slug']); ?>" type="text" name="cht_social_<?php echo esc_attr($social['slug']); ?>[pre_set_message]" value="<?php esc_attr_e($pre_set_message) ?>" >
                                     </div>
                                 </div>
                             <?php } else if($social['slug'] == "Email") { ?>
@@ -325,7 +325,7 @@
                                 <div class="chaty-setting-col">
                                     <label>Mail Subject</label>
                                     <div>
-                                        <input id="cht_social_message_<?php esc_attr_e($social['slug']); ?>" type="text" name="" value="" >
+                                        <input id="cht_social_message_<?php echo esc_attr($social['slug']); ?>" type="text" name="" value="" >
                                     </div>
                                 </div>
                             <?php } else if($social['slug'] == "WeChat") { ?>
@@ -345,9 +345,9 @@
                                 <div class="chaty-setting-col">
                                     <label >Open In a New Tab</label>
                                     <div>
-                                        <input type="hidden" name="cht_social_<?php esc_attr_e($social['slug']); ?>[new_window]" value="0" >
-                                        <label class="channels__view" for="cht_social_window_<?php esc_attr_e($social['slug']); ?>">
-                                            <input id="cht_social_window_<?php esc_attr_e($social['slug']); ?>" type="checkbox" class="channels__view-check" name="cht_social_<?php esc_attr_e($social['slug']); ?>[new_window]" value="1" checked >
+                                        <input type="hidden" name="cht_social_<?php echo esc_attr($social['slug']); ?>[new_window]" value="0" >
+                                        <label class="channels__view" for="cht_social_window_<?php echo esc_attr($social['slug']); ?>">
+                                            <input id="cht_social_window_<?php echo esc_attr($social['slug']); ?>" type="checkbox" class="channels__view-check" name="cht_social_<?php echo esc_attr($social['slug']); ?>[new_window]" value="1" checked >
                                             <span class="channels__view-txt">&nbsp;</span>
                                         </label>
                                     </div>
@@ -359,7 +359,7 @@
                                 </a>
                             </div>
                         </div>
-                        <button class="btn-cancel" data-social="<?php esc_attr_e($social['slug']); ?>">
+                        <button class="btn-cancel" data-social="<?php echo esc_attr($social['slug']); ?>">
                             <svg width="14" height="13" viewBox="0 0 14 13" fill="none" xmlns="http://www.w3.org/2000/svg">
                                 <rect width="15.6301" height="2.24494" rx="1.12247" transform="translate(2.26764 0.0615997) rotate(45)" fill="white"/>
                                 <rect width="15.6301" height="2.24494" rx="1.12247" transform="translate(13.3198 1.649) rotate(135)" fill="white"/>
@@ -402,7 +402,7 @@
                             <?php esc_attr_e('On hover Close button text', CHT_OPT); ?>
                         </div>
                     </div>
-                    <button class="btn-cancel close-btn-set" data-social="<?php esc_attr_e($social['slug']); ?>">
+                    <button class="btn-cancel close-btn-set" data-social="<?php echo esc_attr($social['slug']); ?>">
                         <svg width="14" height="13" viewBox="0 0 14 13" fill="none"
                              xmlns="http://www.w3.org/2000/svg">
                             <rect width="15.6301" height="2.24494" rx="1.12247" transform="translate(2.26764 0.0615997) rotate(45)" fill="white"/>
