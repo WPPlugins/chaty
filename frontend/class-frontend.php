@@ -267,10 +267,13 @@ class CHT_Frontend extends CHT_Admin_Base
                             $value['value'] = $val;
                             $arr[strtolower($social['slug'])] = $value['value'];
                         } else if($social['slug'] == "Link" || $social['slug'] == "Custom_Link") {
-                            $value['value'] = esc_url($value['value']);
+                            echo $is_exist = strpos($value['value'], "javascript");
+                            if(strpos($value['value'], "javascript") === false) {
+                                $value['value'] = esc_url($value['value']);
+                            }
                             $arr[strtolower($social['slug'])] = $value['value'];
                         }
-                        $value['value'] = esc_attr__($value['value']);
+                        $value['value'] = $value['value'];
                         $arr[strtolower($social['slug'])] = $value['value'];
                     }
                 };
