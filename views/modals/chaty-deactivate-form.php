@@ -103,9 +103,11 @@
         line-height: 26px;
     }
 
-    .chaty--hidden-input textarea {
+    .chaty--popup-overlay textarea {
         padding: 10px;
         width: 100%;
+        height: 100px;
+        margin: 0 0 15px 0;
     }
 
     span.chaty--error-message {
@@ -114,6 +116,10 @@
     }
     .chaty--popup-body h3 {
         line-height: 24px;
+    }
+    .chaty--popup-overlay .form-control input {
+        width: 100%;
+        margin: 0 0 15px 0;
     }
 </style>
 
@@ -125,6 +131,9 @@
             </div>
             <div class="chaty--popup-body">
                 <h3><?php esc_attr_e('Your feedback will help us improve the product, please tell us why did you decide to deactivate Chaty :)', CHT_OPT); ?></h3>
+                <div class="form-control">
+                    <input type="email" value="<?php echo get_option( 'admin_email' ) ?>" placeholder="<?php echo _e("Email address", CHT_OPT) ?>" id="chaty-deactivation-email_id">
+                </div>
                 <div class="form-control">
                     <label></label>
                     <textarea placeholder="<?php esc_attr_e("Your comment", CHT_OPT) ?>" id="chaty-deactivation-comment"></textarea>
@@ -198,6 +207,7 @@
                 }
 
                 jQuery('[name="chaty--selected-reason"]:checked').val();
+                var email_id = jQuery.trim(jQuery("#chaty-deactivation-email_id").val());
 
                 $.ajax({
                     url: ajaxurl,
@@ -205,6 +215,7 @@
                     data: {
                         action: 'chaty_plugin_deactivate',
                         reason: _reason,
+                        email_id: email_id,
                         nonce: '<?php esc_attr_e(wp_create_nonce("chaty_deactivate_nonce")) ?>'
                     },
                     beforeSend: function () {

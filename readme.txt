@@ -1,12 +1,12 @@
-﻿=== Free WhatsApp, Messenger, Telegram, Email, SMS, Maps, Chat & Call button - Chaty ===
+﻿=== Floating Chat Widget: Contact Icons, Messages, Telegram, Email, SMS, Call Button – Chaty ===
 Contributors: galdub, tomeraharon, premio
 Tags: whatsapp, facebook messenger, click to chat, chat, chat button, call now button, messenger, whatsapp button, chat icon, messenger chat icon, contact button, click to call
 Requires at least: 3.1
 Tested up to: 5.2
-Stable tag: 2.2.2
+Stable tag: 2.2.3
 Plugin URI: https://premio.io/downloads/chaty/
 
-FREE customizable live chat and call buttons. Let your visitors contact you via Facebook Messenger, Whatsapp, Telegram, Viber, Email, SMS and more.
+Let your visitors contact you via Facebook Messenger, Whatsapp, Telegram, Viber, Email, Phone call, SMS and more with customizable chat & call buttons
 
 == Description ==
 
@@ -24,6 +24,9 @@ Chaty is the perfect chat plugin for you! With Chaty you can display call widget
 
 = Live Demo =
 A live demo for the Chaty plugin is available at <a href="https://demo.premio.io/chaty/?utm_source=wordpressorg" target="_blank" title="Premio.io demo site">Premio's demo site</a>.
+
+= Join the Premio community =
+Have any questions or feature suggestions? We'd love to hear from you. <strong><a href="https://www.facebook.com/groups/premioplugins/" target="_blank" title="Premio Facebook group">Join our Facebook group</a></strong> to share ideas and get updates about new features.
 
 = Choose from 19 different channels =
 WhatsApp chat
@@ -172,6 +175,9 @@ Yes! You can even decide what chat buttons will show up on each device (desktop/
 6. Chaty works great on mobile!
 
 == Changelog ==
+
+= 2.2.3 =
+Improved validation for click to call, WhatsApp, Viber, and SMS
 
 = 2.2.2 =
 Fixed Viber mobile issue

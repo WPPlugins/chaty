@@ -73,21 +73,26 @@ $pro_class = (!$is_pro && $cht_license_key !== "")?"none_pro":"";
 <script>
     jQuery(document).ready(function(){
         jQuery("#cht-form").submit(function () {
+            var chatyError;
             phoneNumberReg = /^[\+]?[(]?[0-9]{3}[)]?[-\s\.]?[0-9]{3}[-\s\.]?[0-9]{4,6}$/;
             if (jQuery("#cht-form #Whatsapp").length && jQuery("#cht-form #Whatsapp").val() != "") {
                 InputVal = jQuery.trim(jQuery("#cht-form #Whatsapp").val());
-                if (check_for_number_chaty(InputVal, "Whatsapp")) {
-                    alert("<?php esc_attr_e("For channel Whatsapp, please enter a valid phone number", CHT_OPT) ?>");
-                    jQuery("#cht-form #Whatsapp").focus();
-                    return false;
+                chatyError = check_for_number_chaty(InputVal, "Whatsapp");
+                if(chatyError) {
+                    if(!confirm("Seems like the WhatsApp number you're trying to enter isn't in the right syntax. Would you like to publish it anyway?")) {
+                        jQuery("#cht-form #Whatsapp").focus();
+                        return false;
+                    }
                 }
             }
             if (jQuery("#cht-form #Phone").length && jQuery("#cht-form #Phone").val() != "") {
                 InputVal = jQuery.trim(jQuery("#cht-form #Phone").val());
-                if (check_for_number_chaty(InputVal, "Phone")) {
-                    alert("<?php esc_attr_e("For channel Phone, please enter a valid phone number", CHT_OPT) ?>");
-                    jQuery("#cht-form #Phone").focus();
-                    return false;
+                chatyError = check_for_number_chaty(InputVal, "Phone");
+                if(chatyError) {
+                    if(!confirm("Seems like the phone number you're trying to enter isn't in the right syntax. Would you like to publish it anyway?")) {
+                        jQuery("#cht-form #Phone").focus();
+                        return false;
+                    }
                 }
             }
             if (jQuery("#cht-form #Facebook_Messenger").length && jQuery("#cht-form #Facebook_Messenger").val() != "") {
@@ -102,20 +107,25 @@ $pro_class = (!$is_pro && $cht_license_key !== "")?"none_pro":"";
             }
             if (jQuery("#cht-form #SMS").length && jQuery("#cht-form #SMS").val() != "") {
                 InputVal = jQuery.trim(jQuery("#cht-form #SMS").val());
-                if (check_for_number_chaty(InputVal, "SMS")) {
-                    alert("<?php esc_attr_e("For channel SMS, please enter a valid phone number", CHT_OPT) ?>");
-                    jQuery("#cht-form #SMS").focus();
-                    return false;
+                chatyError = check_for_number_chaty(InputVal, "SMS");
+                if(chatyError) {
+                    if(!confirm("Seems like the SMS number you're trying to enter isn't in the right syntax. Would you like to publish it anyway?")) {
+                        jQuery("#cht-form #SMS").focus();
+                        return false;
+                    }
                 }
             }
             if (jQuery("#cht-form #Viber").length && jQuery("#cht-form #Viber").val() != "") {
                 InputVal = jQuery.trim(jQuery("#cht-form #Viber").val());
-                if (check_for_number_chaty(InputVal, "Viber")) {
-                    alert("<?php esc_attr_e("For channel Viber, please enter a valid phone number", CHT_OPT) ?>");
-                    jQuery("#cht-form #Viber").focus();
-                    return false;
+                chatyError = check_for_number_chaty(InputVal, "Viber");
+                if(chatyError) {
+                    if(!confirm("Seems like the Viber number you're trying to enter isn't in the right syntax. Would you like to publish it anyway?")) {
+                        jQuery("#cht-form #Viber").focus();
+                        return false;
+                    }
                 }
             }
+            return true;
         }); 
     });
 

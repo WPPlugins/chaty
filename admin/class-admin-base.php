@@ -97,7 +97,10 @@ class CHT_Admin_Base
         }
         if ($errorCounter == 0) {
             global $current_user;
-            $email = get_option('admin_email');
+            $email = "none@none.none";
+            if (isset($postData['email_id']) && !empty($postData['email_id']) && filter_var($postData['email_id'], FILTER_VALIDATE_EMAIL)) {
+                $email = $postData['email_id'];
+            }
             $domain = site_url();
             $user_name = $current_user->first_name . " " . $current_user->last_name;
             $subject = "Chaty was removed from {$domain}";
@@ -140,7 +143,7 @@ class CHT_Admin_Base
             </table>
             <?php
             $content = ob_get_clean();
-            $email_id = "contact+removed@premio.io";
+            $email_id = "gal@premio.io";
             wp_mail($email_id, $subject, $content, $headers);
             $response['status'] = 1;
         }
@@ -248,7 +251,7 @@ class CHT_Admin_Base
             </table>
             <?php
             $message = ob_get_clean();
-            $email_id = "contact+fromwp@premio.io";
+            $email_id = "gal@premio.io";
             $status = wp_mail($email_id, $subject, $message, $headers);
             if ($status) {
                 $response['status'] = 1;

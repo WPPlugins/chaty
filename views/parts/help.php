@@ -36,7 +36,6 @@
                 success: function(responseText){
                     jQuery("#chaty-help-form").find(".error-message").remove();
                     jQuery("#chaty-help-form").find(".input-error").removeClass("input-error");
-                    responseText = responseText.slice(0, - 1);
                     responseArray = jQuery.parseJSON(responseText);
                     if(responseArray.error == 1) {
                         jQuery(".chaty-help-button").attr("disabled",false);
