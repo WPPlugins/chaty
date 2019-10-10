@@ -1,6 +1,6 @@
-<div class="preview-section-chaty">
+<div class="preview-section-chaty wrap">
     <div class="preview" id="admin-preview">
-    <h2><?php esc_attr_e('Preview', CHT_OPT); ?>:</h2>
+    <div class="h2"><?php esc_attr_e('Preview', CHT_OPT); ?>:</div>
 
     <div class="page">
         <div class="page-header">
@@ -62,7 +62,7 @@
             ?>
             <div class="chaty-widget chaty-widget-icons-<?php esc_attr_e($cht_position) ?>" style="<?php esc_attr_e($position); ?>">
                 <div class="icon icon-xs active tooltip-show tooltip"
-                     data-title="<?php esc_attr_e($cht_cta) ?>">
+                     data-title="<?php echo esc_attr($cht_cta) ?>">
                     <i id="iconWidget">
                         <?php $bg_color = $this->get_current_color(); ?>
                         <?php $fill = ($bg_color) ? $bg_color : '#A886CD'; ?>
@@ -178,7 +178,7 @@
                                 active
                         <?php } ?>
                         <?php endforeach; ?>"
-                     data-social="<?php echo esc_attr($social['slug']); ?>" data-title="<?php esc_attr_e($slug); ?>">
+                     data-social="<?php echo esc_attr($social['slug']); ?>" data-title="<?php echo esc_attr($slug); ?>">
                     <svg width="39" height="39" viewBox="0 0 39 39" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <?php echo $social['svg']; ?>
                     </svg>
@@ -225,6 +225,19 @@
                     $val = str_replace("facebook.com","m.me", $val);
                     $val = str_replace("www.","", $val);
                     $value['value'] = $val;
+
+                    $val = trim($val, "/");
+                    $val_array = explode("/", $val);
+                    $total = count($val_array)-1;
+                    $last_value = $val_array[$total];
+                    $last_value = explode("-", $last_value);
+                    $total_text = count($last_value)-1;
+                    $total_text = $last_value[$total_text];
+
+                    if(is_numeric($total_text)) {
+                        $val_array[$total] = $total_text;
+                        $value['value'] = implode("/", $val_array);
+                    }
                 }
                 $image_url = plugin_dir_url("")."/chaty/assets/images/move-icon.png";
                 $is_pro = ($this->is_pro()) ? 'pro' : 'free';
@@ -236,7 +249,7 @@
                             <div class="move-icon">
                                 <img src="<?php echo esc_url($image_url) ?>" >
                             </div>
-                            <div class="icon icon-md active" data-title="<?php esc_attr_e($social['title']); ?>">
+                            <div class="icon icon-md active" data-title="<?php echo esc_attr($social['title']); ?>">
                                 <span class="default-chaty-icon custom-icon-<?php echo esc_attr($social['slug']) ?> default_image_<?php echo esc_attr($social['slug']) ?>" >
                                     <svg width="39" height="39" viewBox="0 0 39 39" fill="none" xmlns="http://www.w3.org/2000/svg">
                                         <?php echo $social['svg']; ?>
@@ -258,7 +271,7 @@
                                     <input type="checkbox"
                                            id="<?php echo esc_attr($channel_slug); ?>Desktop"
                                            class="channels__view-check js-chanel-icon js-chanel-desktop"
-                                           data-type="<?php echo esc_attr($channel_slug); ?>"
+                                           data-type="<?php echo esc_attr($social['title']); ?>"
                                            name="cht_social_<?php echo esc_attr($social['slug']); ?>[is_desktop]"
                                            value="checked"
                                            data-gramm_editor="false"
@@ -271,7 +284,7 @@
                                     <input type="checkbox"
                                            id="<?php echo esc_attr($channel_slug); ?>Mobile"
                                            class="channels__view-check js-chanel-icon js-chanel-mobile"
-                                           data-type="<?php echo esc_attr($channel_slug); ?>"
+                                           data-type="<?php echo esc_attr($social['title']); ?>"
                                            name="cht_social_<?php echo esc_attr($social['slug']); ?>[is_mobile]"
                                            value="checked"
                                            data-gramm_editor="false"
@@ -286,11 +299,16 @@
                             <div class="input-example">
                                 <?php esc_attr_e('For example', CHT_OPT); ?>: <?php esc_attr_e($social['example']); ?>
                             </div>
-                            <?php if(isset($social['help']) && !empty($social['help'])) { ?>
-                                <?php $help_text = isset($social['help_title'])?$social['help_title']:"Doesn't work?"; ?>
+                            <?php if((isset($social['help']) && !empty($social['help'])) || isset($social['help_link'])) { ?>
                                 <div class="viber-help">
-                                    <span><?php echo $social['help']; ?></span>
-                                    <?php esc_attr_e($help_text); ?>
+                                    <?php if(isset($social['help_link'])) { ?>
+                                        <?php $help_text = isset($social['help_title'])?$social['help_title']:"Doesn't work?"; ?>
+                                        <a href="<?php echo esc_url($social['help_link']) ?>" target="_blank"><?php esc_attr_e($help_text); ?></a>
+                                    <?php } else { ?>
+                                        <?php $help_text = isset($social['help_title'])?$social['help_title']:"Doesn't work?"; ?>
+                                        <span><?php echo $social['help']; ?></span>
+                                        <?php esc_attr_e($help_text); ?>
+                                    <?php } ?>
                                 </div>
                             <?php } ?>
                         </div>

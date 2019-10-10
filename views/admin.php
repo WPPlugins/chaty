@@ -17,7 +17,7 @@ if (!$is_pro) {
 $cht_license_key = get_option('cht_license_key');
 $pro_class = (!$is_pro && $cht_license_key !== "")?"none_pro":"";
 ?>
-
+<h2></h2>
 <div class="container <?php esc_attr_e($pro_class) ?>" dir="ltr">
     <?php require_once 'parts/custom-styles.php'; ?>
     <header class="header">
@@ -96,10 +96,11 @@ $pro_class = (!$is_pro && $cht_license_key !== "")?"none_pro":"";
                 }
             }
             if (jQuery("#cht-form #Facebook_Messenger").length && jQuery("#cht-form #Facebook_Messenger").val() != "") {
-                faceBookReg = /(?:http:\/\/)?(?:www\.)?m\.me\/(?:(?:\w)*#!\/)?(?:pages\/)?(?:[\w\-]*\/)*([\w\-]*)/;
+                faceBookMeReg = /(?:http:\/\/)?m\.me\/(?:(?:\w)*#!\/)?(?:pages\/)?(?:[\w\-]*\/)*([\w\-]*)/;
+                faceBookReg = /(?:http:\/\/)?facebook\.com\/(?:(?:\w)*#!\/)?(?:pages\/)?(?:[\w\-]*\/)*([\w\-]*)/;
                 InputVal = jQuery.trim(jQuery("#Facebook_Messenger").val());
                 jQuery("#cht-form #Facebook_Messenger").val(InputVal);
-                if (!faceBookReg.test(InputVal)) {
+                if (!faceBookReg.test(InputVal) && !faceBookMeReg.test(InputVal)) {
                     alert("Please make sure your Facebook page's URL looks like, \nhttps://m.me/YOURPAGE");
                     jQuery("#cht-form #Facebook_Messenger").focus();
                     return false;

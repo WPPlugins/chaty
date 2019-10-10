@@ -29,6 +29,8 @@ $settings['widget_img'] = $this->getCustomWidgetImg();
 $settings['cta'] = wp_slash($cta);
 $settings['link_active'] = get_option('cht_credit');
 $settings['isMobile'] = (wp_is_mobile())?"1":"0";
+$settings['is_mobile'] = (wp_is_mobile())?"1":"0";
+$settings['ajax_url'] = admin_url('admin-ajax.php');
 $settings['active'] = ($cht_active && $len > 0 && $len < 3) ? "true" : "false";
 $data = array();
 $data['object_settings'] = $settings;
@@ -39,15 +41,15 @@ if($len > 0 && $len < 3) {
     .chaty-widget-is a{display: block; margin:0; padding:0; }
     .chaty-widget-is svg{margin:0; padding:0;}
     .chaty-widget.one_widget .chaty-get-btn {padding-top: 5px;}
+    .chaty-main-widget { display: none; }
+    .chaty-in-desktop .chaty-main-widget.is-in-desktop { display: block; }
+    .chaty-in-mobile .chaty-main-widget.is-in-mobile { display: block; }
+    .chaty-widget.hide-widget { display: none !important; }
     </style>
     <?php
     echo ob_get_clean();
-    ?>
-    <script>
-        var chaty_settings = '<?php echo json_encode($data) ?>';
-    </script>
-    <?php
     wp_enqueue_script("chaty-front-end", CHT_PLUGIN_URL."assets/js/cht-front-script.js", array('jquery'), CHT_VERSION);
+    wp_localize_script('chaty-front-end', 'chaty_settings',  $data);
     ?>
 <?php
 }

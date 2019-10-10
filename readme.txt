@@ -3,7 +3,7 @@ Contributors: galdub, tomeraharon, premio
 Tags: whatsapp, facebook messenger, click to chat, chat, chat button, call now button, messenger, whatsapp button, chat icon, messenger chat icon, contact button, click to call
 Requires at least: 3.1
 Tested up to: 5.2
-Stable tag: 2.2.3
+Stable tag: 2.2.4
 Plugin URI: https://premio.io/downloads/chaty/
 
 Let your visitors contact you via Facebook Messenger, Whatsapp, Telegram, Viber, Email, Phone call, SMS and more with customizable chat & call buttons
@@ -116,6 +116,8 @@ You will get all the features of the free plan, plus:
 
 * Launch a Poptin popup - add a ‘direct link’ of your popup from your Poptin.com account, and launch a popup with a contact form when the visitor clicks on the button.
 
+Chaty works great with all themes and page builders including Elementor, Divi, Visual Composer, WPBakery, Beaver, SiteOrigin, Gutenberg, WooCommerce and more
+
 = Chaty is GDPR complaint =
 We don't store any local data about your visitors. Any time your visitors click on any your the channels buttons, Chaty will forward the visitor to the relevant platform without saving any local data about it.
 
@@ -133,7 +135,7 @@ You can choose up to two channels (unlimited in the pro plan), display the widge
 No. you can use the free plan as long as you want.
 
 = Will Chaty work with any theme and page builder? =
-Yes! Chaty works great with all themes and page builders including Elementor, Divi, Visual Composer, WPBakery Gutenberg, WooCommerce and more
+Yes! Chaty works great with all themes and page builders including Elementor, Divi, Visual Composer, WPBakery, Beaver, SiteOrigin, Gutenberg, WooCommerce and more
 
 = Can I show a Click To Call button on my site? =
 Yes! Just choose the Phone icon and add your phone number.
@@ -175,6 +177,9 @@ Yes! You can even decide what chat buttons will show up on each device (desktop/
 6. Chaty works great on mobile!
 
 == Changelog ==
+
+= 2.2.4 =
+Better support for cache plugins. It's much easier to add the Facebook Messenger icon now. We've also added explanation for the line.me icon
 
 = 2.2.3 =
 Improved validation for click to call, WhatsApp, Viber, and SMS

@@ -5,7 +5,7 @@
   Description: Chat with your website visitors via their favorite channels. Show a chat icon on the bottom of your site and communicate with your customers.
   Author: Premio
   Author URI: https://premio.io/downloads/chaty/
-  Version: 2.2.3
+  Version: 2.2.4
   License: GPL2
 */
 
@@ -23,7 +23,7 @@ define('CHT_INC', CHT_DIR . '/includes');
 define('CHT_PRO_URL', admin_url("admin.php?page=chaty-app-upgrade"));
 define('CHT_PLUGIN_URL', plugins_url() . "/chaty/");
 define('CHT_PLUGIN_BASE', plugin_basename(CHT_FILE));
-define('CHT_VERSION', "2.2.3");
+define('CHT_VERSION', "2.2.4");
 
 if (!function_exists('wp_doing_ajax')) {
     function wp_doing_ajax()
@@ -88,6 +88,9 @@ if(!function_exists("cht_clear_all_caches")) {
 require_once CHT_INC . '/class-cht-icons.php';
 require_once CHT_FRONT_INC . '/class-frontend.php';
 
+require_once CHT_INC . '/class-affiliate.php';
+
+
 
 add_action('activated_plugin', 'cht_activation_redirect');
 
@@ -115,6 +118,12 @@ function cht_install()
         update_option('widget_icon', 'chat-base');
         update_option('cht_widget_img', '');
         update_option('cht_color', '#A886CD');
+    }
+
+    $option = get_option("Chaty_show_affiliate_box_after");
+    if($option === false || empty($option)) {
+        $date = date("Y-m-d", strtotime("+5 days"));
+        add_option("Chaty_show_affiliate_box_after", $date);
     }
 }
 

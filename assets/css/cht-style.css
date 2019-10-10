@@ -3574,3 +3574,11 @@ select.multiple-options {
     background: #c1c1c1;
     padding: 0 20px;
 }
+.notice.chaty-notice {
+    display: block !important;
+}
+.preview .h2 {
+    padding: 40px 0 10px 0;
+    text-align: center;
+    font-weight: bold;
+}
