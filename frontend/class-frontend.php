@@ -28,8 +28,24 @@ class CHT_Frontend extends CHT_Admin_Base
 
         add_action('wp_ajax_chaty_check_for_mobile', array($this, 'chaty_check_for_mobile'));                             // initialize widget in footer
         add_action('wp_ajax_nopriv_chaty_check_for_mobile', array($this, 'chaty_check_for_mobile'));
+
+        add_action('wp_ajax_nopriv_chaty_update_counter', array($this, 'chaty_update_counter'));
+        add_action('wp_ajax_chaty_update_counter', array($this, 'chaty_update_counter'));
     }
 
+    public function chaty_update_counter() {
+        $current_count = get_option("chaty_total_channel_click");
+        if($current_count === false || empty($current_count)) {
+            $current_count = 1;
+            add_option("chaty_total_channel_click", $current_count);
+        } else {
+            $current_count = intval($current_count);
+            $current_count++;
+            update_option("chaty_total_channel_click", $current_count);
+        }
+        echo "true";
+        die;
+    }
 
     public function chaty_check_for_mobile() {
         if(wp_is_mobile()) {
@@ -219,6 +235,24 @@ class CHT_Frontend extends CHT_Admin_Base
                                     <label class="channels__view" for="cht_social_window_<?php echo esc_attr($item['slug']); ?>">
                                         <input id="cht_social_window_<?php echo esc_attr($item['slug']); ?>" type="checkbox" class="channels__view-check" name="cht_social_<?php echo esc_attr($item['slug']); ?>[new_window]" value="1" checked >
                                         <span class="channels__view-txt">&nbsp;</span>
+                                    </label>
+                                </div>
+                            </div>
+                        <?php } else if($item['slug'] == "Linkedin") {
+                            $is_checked = "personal";
+                            ?>
+                            <!-- Advance setting for Custom Link -->
+                            <div class="clear clearfix"></div>
+                            <div class="chaty-setting-col">
+                                <label >LinkedIn</label>
+                                <div>
+                                    <label>
+                                        <input type="radio" <?php checked($is_checked, "personal") ?> name="cht_social_<?php echo esc_attr($item['slug']); ?>[link_type]" value="personal">
+                                        Personal
+                                    </label>
+                                    <label>
+                                        <input type="radio" <?php checked($is_checked, "company") ?> name="cht_social_<?php echo esc_attr($item['slug']); ?>[link_type]" value="company">
+                                        Company
                                     </label>
                                 </div>
                             </div>

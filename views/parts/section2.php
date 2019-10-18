@@ -410,6 +410,28 @@
         </div>
 
         <div class="form-horizontal__item">
+            <label class="form-horizontal__item-label">Font Family:</label>
+            <div>
+                <?php
+                $font = get_option('cht_widget_font');
+                $font = empty($font)?"":$font;
+                ?>
+                <select name="cht_widget_font" class="form-fonts">
+                    <option value="">Select font family</option>
+                    <?php $group = '';
+                    foreach ($fonts as $key => $value):
+                        if ($value != $group) {
+                            echo '<optgroup label="' . $value . '">';
+                            $group = $value;
+                        }
+                        ?>
+                        <option value="<?php echo $key; ?>" <?php selected($font, $key); ?>><?php echo $key; ?></option>
+                    <?php endforeach; ?>
+                </select>
+            </div>
+        </div>
+
+        <div class="form-horizontal__item">
             <label class="form-horizontal__item-label">Widget size:</label>
             <div>
                 <?php

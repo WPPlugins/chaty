@@ -172,7 +172,7 @@
                 $value = get_option('cht_social_' . $social['slug']);
                 $slug = strtolower($this->del_space($social['slug']));
                 ?>
-                <div class="icon icon-sm
+                <div class="icon icon-sm <?php echo esc_attr($channel_class) ?>
                        <?php foreach ($social_app as $key_soc): ?>
                            <?php if ($key_soc == $social['slug']) { ?>
                                 active
@@ -367,6 +367,24 @@
                                         <label class="channels__view" for="cht_social_window_<?php echo esc_attr($social['slug']); ?>">
                                             <input id="cht_social_window_<?php echo esc_attr($social['slug']); ?>" type="checkbox" class="channels__view-check" name="cht_social_<?php echo esc_attr($social['slug']); ?>[new_window]" value="1" checked >
                                             <span class="channels__view-txt">&nbsp;</span>
+                                        </label>
+                                    </div>
+                                </div>
+                            <?php } else if($social['slug'] == "Linkedin") {
+                                $is_checked = "personal";
+                                ?>
+                                <!-- Advance setting for Custom Link -->
+                                <div class="clear clearfix"></div>
+                                <div class="chaty-setting-col">
+                                    <label >LinkedIn</label>
+                                    <div>
+                                        <label>
+                                            <input type="radio" <?php checked($is_checked, "personal") ?> name="cht_social_<?php echo esc_attr($social['slug']); ?>[link_type]" value="personal">
+                                            Personal
+                                        </label>
+                                        <label>
+                                            <input type="radio" <?php checked($is_checked, "company") ?> name="cht_social_<?php echo esc_attr($social['slug']); ?>[link_type]" value="company">
+                                            Company
                                         </label>
                                     </div>
                                 </div>
