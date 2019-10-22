@@ -138,7 +138,7 @@
                     $cta = nl2br(get_option('cht_cta'));
                     $cta = str_replace(array("\r", "\n"), "", $cta);
                     ?>
-                    <span class="tooltiptext" style='display:<?php esc_attr_e($display_status) ?>'><?php esc_attr_e($cta); ?></span>
+                    <span class="tooltiptext" style='display:<?php esc_attr_e($display_status) ?>'><span><?php esc_attr_e($cta); ?></span></span>
                 </div>
 
             </div>

@@ -1338,21 +1338,35 @@ img.payment-img {
     position: relative
 }
 
+
 .chaty-widget-icons-left .tooltip .tooltiptext, .chaty-widget-icons-right .tooltip .tooltiptext {
     white-space: pre-wrap;
     display: flex;
-    width: 120px;
+    width: 250px;
     min-height: 36px;
-    background-color: #fff;
     color: #000;
     text-align: center;
-    border-radius: 6px;
-    padding: 0 11px;
+    padding: 0px;
     top: 0;
     position: absolute;
     z-index: 35;
     font-size: 12px;
     line-height: 36px
+}
+
+.tooltip .tooltiptext span {
+    background-color: #fff;
+    padding: 0px 15px;
+    display: inline-block;
+    vertical-align: middle;
+    line-height: 36px;
+    height: 36px;
+    float: right;
+    margin: 0;
+    border-radius: 6px;
+}
+.chaty-widget-icons-left .tooltip .tooltiptext span {
+    float: left;
 }
 
 .tooltip:hover .tooltiptext {
