@@ -113,7 +113,7 @@
                                 <div style="clear:both;"></div>
                             </div>
                             <div class="rpt_features rpt_features_0">
-                                <div class="rpt_feature rpt_feature_0-0"><a href="javascript:void(0)" class="rpt_tooltip"><span class="intool"><b></b>Use Chaty on 20 domains</span>20 websites<span class="rpt_tooltip_plus" style="color:#5500ff !important;"> +</span></a></div>
+                                <div class="rpt_feature rpt_feature_0-0"><a href="javascript:void(0)" class="rpt_tooltip"><span class="intool"><b></b>Use Chaty on 50 domains</span>50 websites<span class="rpt_tooltip_plus" style="color:#5500ff !important;"> +</span></a></div>
                                 <div class="rpt_feature rpt_feature_0-1"><a href="javascript:void(0)" class="rpt_tooltip"><span class="intool"><b></b>Show up to 16 channels of your choice</span>Unlimited channels<span class="rpt_tooltip_plus" style="color:#5500ff !important;"> +</span></a></div>
                                 <div class="rpt_feature rpt_feature_0-2"><a href="javascript:void(0)" class="rpt_tooltip"><span class="intool"><b></b>Choose a background color, change the size of the widget, choose from 3 different widget desigins or upload your own</span>Widget customization<span class="rpt_tooltip_plus" style="color:#5500ff !important;"> +</span></a></div>
                                 <div class="rpt_feature rpt_feature_0-3"><a href="javascript:void(0)" class="rpt_tooltip"><span class="intool"><b></b>Change each channel's background color, upload your own icon, and change the text on hover</span>Channels customization<span class="rpt_tooltip_plus" style="color:#5500ff !important;"> +</span></a></div>
@@ -125,20 +125,20 @@
                                 <div class="rpt_feature rpt_feature_0-7"><a href="javascript:void(0)" class="rpt_tooltip"><span class="intool"><b></b>QR code for WeChat, customizable WhatsApp message, customizable email subject, and remove the credit link</span>And more<span class="rpt_tooltip_plus" style="color:#5500ff !important;"> +</span></a></div>
                                 <div class="rpt_feature rpt_feature_0-9">
                                     <select data-key="0" class="multiple-options">
-                                        <option data-header="Renewals for 25% off" data-price="99" value="<?php echo esc_url($pro_url."3") ?>">
+                                        <option data-header="Renewals for 25% off" data-price="99" value="<?php echo esc_url($pro_url."10") ?>">
                                             <?php esc_html_e("Updates & support for 1 year") ?>
                                         </option>
-                                        <option data-header="For 3 years" data-price="179" value="<?php echo esc_url($pro_url."8") ?>">
+                                        <option data-header="For 3 years" data-price="179" value="<?php echo esc_url($pro_url."11") ?>">
                                             <?php esc_html_e("Updates & support for 3 years") ?>
                                         </option>
-                                        <option data-header="For lifetime" data-price="249" value="<?php echo esc_url($pro_url."9") ?>">
+                                        <option data-header="For lifetime" data-price="249" value="<?php echo esc_url($pro_url."12") ?>">
                                             <?php esc_html_e("Updates & support for lifetime") ?>
                                         </option>
                                     </select>
                                 </div>
                             </div>
                             <div style="clear:both;"></div>
-                            <a target="_blank" href="https://go.premio.io/?edd_action=add_to_cart&amp;download_id=185&amp;edd_options[price_id]=3" style="background:#9679d3" class="rpt_foot rpt_foot_2">
+                            <a target="_blank" href="https://go.premio.io/?edd_action=add_to_cart&amp;download_id=185&amp;edd_options[price_id]=10" style="background:#9679d3" class="rpt_foot rpt_foot_2">
                                 <?php _e('Buy now', CHT_OPT); ?>
                             </a>
                         </div>

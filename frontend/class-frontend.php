@@ -28,23 +28,6 @@ class CHT_Frontend extends CHT_Admin_Base
 
         add_action('wp_ajax_chaty_check_for_mobile', array($this, 'chaty_check_for_mobile'));                             // initialize widget in footer
         add_action('wp_ajax_nopriv_chaty_check_for_mobile', array($this, 'chaty_check_for_mobile'));
-
-        add_action('wp_ajax_nopriv_chaty_update_counter', array($this, 'chaty_update_counter'));
-        add_action('wp_ajax_chaty_update_counter', array($this, 'chaty_update_counter'));
-    }
-
-    public function chaty_update_counter() {
-        $current_count = get_option("chaty_total_channel_click");
-        if($current_count === false || empty($current_count)) {
-            $current_count = 1;
-            add_option("chaty_total_channel_click", $current_count);
-        } else {
-            $current_count = intval($current_count);
-            $current_count++;
-            update_option("chaty_total_channel_click", $current_count);
-        }
-        echo "true";
-        die;
     }
 
     public function chaty_check_for_mobile() {

@@ -124,9 +124,9 @@ class Chaty_affiliate_program {
             }
         </style>
         <div class="notice notice-info chaty-notice premio-affiliate <?php echo $this->plugin ?>-premio-affiliate">
-            <p>Hi there, you've been using Chaty for a while now. Do you know that <b><?php echo $this->plugin ?></b> has an affiliate program? Join now and get 25% lifetime commission <a href="javascript:;" class="dismiss-btn"><span class="dashicons dashicons-no-alt"></span> Dismiss</a></p>
+            <p>Hi there, you've been using Chaty for a while now. Do you know that <b><?php echo $this->plugin ?></b> has an affiliate program? Join now and get <b>25% lifetime commission</b> <a href="javascript:;" class="dismiss-btn"><span class="dashicons dashicons-no-alt"></span> Dismiss</a></p>
             <div class="clear clearfix"></div>
-            <a class="button button-primary affiliate-btn" target="_blank" href="https://premio.io/affiliates/?utm_source=inapp&domain=<?php echo $_SERVER['HTTP_HOST'] ?>">Tell me more <span class="dashicons dashicons-arrow-right-alt"></span></a>
+            <a class="button button-primary affiliate-btn" target="_blank" href=" https://premio.io/affiliates/?utm_source=inapp&plugin=chaty&domain=<?php echo $_SERVER['HTTP_HOST'] ?>">Tell me more <span class="dashicons dashicons-arrow-right-alt"></span></a>
         </div>
         <div class="affiliate-popup">
             <div class="affiliate-popup-content">

@@ -303,24 +303,6 @@
                         }
                     }
                 });
-
-                if(chaty_settings.object_settings.save_user_clicks == "1") {
-                    jQuery(document).on("click", ".chaty-main-widget", function () {
-                        jQuery.ajax({
-                            type: 'POST',
-                            url: chaty_settings.object_settings.ajax_url,
-                            data: {
-                                action: 'chaty_update_counter'
-                            },
-                            success: function (bool) {
-
-                            },
-                            error: function (xhr, status, error) {
-
-                            }
-                        });
-                    });
-                }
             })
         }(jQuery)
     }, 12: function (t, e) {

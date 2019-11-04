@@ -70,20 +70,6 @@ class CHT_Admin_Base
 
     }
 
-    public function chaty_update_counter() {
-        $current_count = get_option("chaty_total_channel_click");
-        if($current_count === false || empty($current_count)) {
-            $current_count = 1;
-            add_option("chaty_total_channel_click", $current_count);
-        } else {
-            $current_count = intval($current_count);
-            $current_count++;
-            update_option("chaty_total_channel_click", $current_count);
-        }
-        echo "true";
-        die;
-    }
-
     public static function get_current_count() {
         $current_count = get_option("chaty_total_channel_click");
         if($current_count === false || empty($current_count)) {

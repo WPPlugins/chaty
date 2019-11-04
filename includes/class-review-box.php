@@ -31,8 +31,10 @@ class Chaty_free_review_box {
         if($is_hidden !== false) {
             return;
         }
-        $current_count = get_option("chaty_total_channel_click");
-        if($current_count === false || $current_count < 35) {
+        $current_count = get_option($this->plugin_slug."_show_review_box_after");
+        if($current_count === false) {
+            $date = date("Y-m-d", strtotime("+7 days"));
+            add_option($this->plugin_slug."_show_review_box_after", $date);
             return;
         }
         $date_to_show = get_option($this->plugin_slug."_show_review_box_after");

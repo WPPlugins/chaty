@@ -2,8 +2,8 @@
 Contributors: galdub, tomeraharon, premio
 Tags: whatsapp, facebook messenger, click to chat, chat, chat button, call now button, messenger, whatsapp button, chat icon, messenger chat icon, contact button, click to call
 Requires at least: 3.1
-Tested up to: 5.2
-Stable tag: 2.2.7
+Tested up to: 5.3
+Stable tag: 2.2.8
 Plugin URI: https://premio.io/downloads/chaty/
 
 Let your visitors contact you via Facebook Messenger, Whatsapp, Telegram, Viber, Email, Phone call, SMS and more with customizable chat & call buttons
@@ -69,7 +69,7 @@ You will get all the features of the free plan, plus:
 3. Change the location of the widget on the screen by the pixel
 4. Change the size of the widget
 5. Choose between new chat button designs or upload your own custom chat button design
-6. Remove the "Get widget" link on the chat button
+6. Remove the "Get Chaty" link on the chat button
 7. New feature: you can show (or don't show) the chat widget using targeting rules such as specific pages, pages that contain a string, and pages that start or end with a string
 8. New feature: fully customize all chat icons including colors, text on hover, and even upload your own custom image per channel button. You can also translate the "Hide" text to your language now :)
 9. New feature: create a pre-set WhatsApp chat message and pre-set email subject line. When people click on your WhatsApp button or email icon, you pre-set message will be automatically loaded
@@ -178,6 +178,9 @@ Yes! You can even decide what chat buttons will show up on each device (desktop/
 6. Chaty works great on mobile!
 
 == Changelog ==
+
+= 2.2.8 =
+Static path bug fixed
 
 = 2.2.7 =
 Call to action message minor bug fix
