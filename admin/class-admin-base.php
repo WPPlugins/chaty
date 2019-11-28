@@ -528,6 +528,14 @@ class CHT_Admin_Base
         add_settings_field('cht_cta', 'CTA', '', $this->plugin_slug);
         add_settings_field('cht_credit', 'Credit', '', $this->plugin_slug);
         add_settings_field('cht_cta_switcher', 'CTA switcher', '', $this->plugin_slug);
+        add_settings_field('chaty_attention_effect', 'CTA effect', '', $this->plugin_slug);
+        add_settings_field('chaty_default_state', 'CTA state', '', $this->plugin_slug);
+        add_settings_field('chaty_trigger_on_time', 'CTA trigger on time', '', $this->plugin_slug);
+        add_settings_field('chaty_trigger_time', 'CTA time to trigger', '', $this->plugin_slug);
+        add_settings_field('chaty_trigger_on_exit', 'CTA exit intent', '', $this->plugin_slug);
+        add_settings_field('chaty_trigger_on_scroll', 'CTA trigger on scroll', '', $this->plugin_slug);
+        add_settings_field('chaty_trigger_on_page_scroll', 'CTA page scroll', '', $this->plugin_slug);
+        add_settings_field('cht_close_button', 'CTA close button', '', $this->plugin_slug);
 
         // section three
         add_settings_field('cht_active', 'Active', '', $this->plugin_slug);
@@ -567,6 +575,15 @@ class CHT_Admin_Base
             register_setting($this->plugin_slug, 'cht_widget_size', 'chaty_sanitize_options');
             register_setting($this->plugin_slug, 'cht_widget_img', 'chaty_sanitize_options');
             register_setting($this->plugin_slug, 'widget_icon', 'chaty_sanitize_options');
+            register_setting($this->plugin_slug, 'chaty_attention_effect', 'chaty_sanitize_options');
+            register_setting($this->plugin_slug, 'chaty_default_state', 'chaty_sanitize_options');
+            register_setting($this->plugin_slug, 'chaty_trigger_on_time', 'chaty_sanitize_options');
+            register_setting($this->plugin_slug, 'chaty_trigger_time', 'chaty_sanitize_options');
+            register_setting($this->plugin_slug, 'chaty_trigger_on_exit', 'chaty_sanitize_options');
+            register_setting($this->plugin_slug, 'chaty_trigger_on_scroll', 'chaty_sanitize_options');
+            register_setting($this->plugin_slug, 'chaty_trigger_on_page_scroll', 'chaty_sanitize_options');
+            register_setting($this->plugin_slug, 'cht_close_button', 'chaty_sanitize_options');
+
             add_action('pre_update_option_cht_widget_img', array($this, 'uploadCustomWidget'), 10, 3);
 
             // register field section three

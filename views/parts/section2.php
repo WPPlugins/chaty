@@ -245,23 +245,49 @@
             <textarea type="text" data-gramm_editor="false"  class="test_textarea" cols="40" rows="2" name="cht_cta" value="<?php echo $cta ?>" placeholder="<?php esc_attr_e('Message us!', CHT_OPT);?>" onkeydown="return limitLines(this, event)"><?php esc_attr_e($cta); ?></textarea>
             </div>
         </div>
+
+        <div class="form-horizontal__item flex-center">
+            <label class="form-horizontal__item-label"><span class="icon label-tooltip" data-label="The attention effect will appear on your site until your website visitors engage with the widget for the first time. After the first engagement, the attention effect will not appear again."><span class="dashicons dashicons-editor-help"></span></span> <?php esc_attr_e('Attention effect', CHT_OPT);?>:</label>
+            <div>
+                <?php
+                $group = '';
+                $effects = array(
+                    "" => "None",
+                    "jump" => "Bounce",
+                    "waggle" => "Waggle",
+                    "sheen" => "Sheen",
+                    "spin" => "Spin",
+                    "fade" => "Fade"
+                );
+                $effect = get_option('chaty_attention_effect');
+                $effect = empty($effect)?"":$effect;
+                ?>
+                <select name="chaty_attention_effect" class="chaty-select" id="chaty_attention_effect" data-effect="<?php echo esc_attr($effect) ?>">
+                    <?php foreach ($effects as $key => $value): ?>
+                        <option value="<?php echo esc_attr($key); ?>" <?php selected($effect, $key); ?>><?php echo esc_attr($value); ?></option>
+                    <?php endforeach; ?>
+                </select>
+            </div>
+        </div>
+
         <?php $disabled = (!$this->is_pro())?'disabled':""; ?>
+
         <div class="form-horizontal__item widget-icon__block">
             <label class="form-horizontal__item-label">Widget icon:</label>
-            <label class="widget-icon__wrap">
+            <?php $pro_class = $this->is_pro() ? "has-pro" : "has-free"; ?>
+            <label class="widget-icon__wrap <?php esc_attr_e($pro_class)  ?>">
                 <label class="custom-control custom-radio">
-                    <input type="radio"
-                           name="widget_icon"
-                           class="custom-control-input js-widget-i "
-                           value="chat-base"
-                           data-type="chat-base"
-                           data-gramm_editor="false"
-                           <?php checked(get_option('widget_icon'),'chat-base') ?>
-                    >
+                    <input type="radio" name="widget_icon" class="custom-control-input js-widget-i " value="chat-base" data-type="chat-base" data-gramm_editor="false" <?php checked($widget_icon, "chat-base") ?> />
                     <i class="icon-chat" data-type="chat-base">
-                        <svg version="1.1" id="ch" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="-496 507.7 54 54" style="enable-background:new -496 507.7 54 54;" xml:space="preserve">
-                            <style type="text/css">.st1 {fill: #FFFFFF;}.st0{fill: #808080;}</style>
-                            <g><circle cx="-469" cy="534.7" r="27" fill="#a886cd"/></g>
+                        <svg version="1.1" id="ch" xmlns="http://www.w3.org/2000/svg"
+                             xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="-496 507.7 54 54"
+                             style="enable-background:new -496 507.7 54 54;" xml:space="preserve">
+                            <style type="text/css">.st1 { fill: #FFFFFF; }
+                                .st0 { fill: #808080; }
+                            </style>
+                            <g>
+                                <circle cx="-469" cy="534.7" r="27" fill="#a886cd"/>
+                            </g>
                             <path class="st1" d="M-459.9,523.7h-20.3c-1.9,0-3.4,1.5-3.4,3.4v15.3c0,1.9,1.5,3.4,3.4,3.4h11.4l5.9,4.9c0.2,0.2,0.3,0.2,0.5,0.2 h0.3c0.3-0.2,0.5-0.5,0.5-0.8v-4.2h1.7c1.9,0,3.4-1.5,3.4-3.4v-15.3C-456.5,525.2-458,523.7-459.9,523.7z"/>
                             <path class="st0" d="M-477.7,530.5h11.9c0.5,0,0.8,0.4,0.8,0.8l0,0c0,0.5-0.4,0.8-0.8,0.8h-11.9c-0.5,0-0.8-0.4-0.8-0.8l0,0C-478.6,530.8-478.2,530.5-477.7,530.5z"/>
                             <path class="st0" d="M-477.7,533.5h7.9c0.5,0,0.8,0.4,0.8,0.8l0,0c0,0.5-0.4,0.8-0.8,0.8h-7.9c-0.5,0-0.8-0.4-0.8-0.8l0,0C-478.6,533.9-478.2,533.5-477.7,533.5z"/>
@@ -269,144 +295,114 @@
                     </i>
                     <span class="custom-control-label"></span>
                 </label>
+                <?php $widget_icon = get_option('widget_icon'.$this->widget_index); ?>
+                <?php $disabled = (!$this->is_pro())?"disabled":""; ?>
 
-                <?php if(!$this->is_pro()): ?>
-                    <a target="_blank" class="custom-control custom-radio " href="<?php echo esc_url($this->getUpgradeMenuItemUrl()); ?>" >
-                <?php else:?>
-                    <label class="custom-control custom-radio <?php if(!$this->is_pro()) echo 'easy-modal-open'; ?>" href="#upgrade-modal">
-                <?php endif;?>
-
-                    <input type="radio"
-                           name="widget_icon"
-                           class="custom-control-input js-widget-i"
-                           value="chat-smile"
-                           data-type="chat-smile"
-                           data-gramm_editor="false"
-                        <?php checked(get_option('widget_icon'),'chat-smile') ?>
-                        <?php esc_attr_e($disabled) ?>
-                    >
+                <label class="custom-control custom-radio">
+                    <input type="radio" name="widget_icon" class="custom-control-input js-widget-i" value="chat-smile" data-type="chat-smile" data-gramm_editor="false" <?php checked($widget_icon, "chat-smile") ?>  >
                     <i class="icon-chat" data-type="chat-smile">
-                        <svg version="1.1" id="smile" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px"
-                             viewBox="-496.8 507.1 54 54" style="enable-background:new -496.8 507.1 54 54;" xml:space="preserve">
-                            <style type="text/css">.st1{fill:#FFFFFF;}  .st2{fill:none;stroke:#808080;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;}</style>
+                        <svg version="1.1" id="smile" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="-496.8 507.1 54 54" style="enable-background:new -496.8 507.1 54 54;" xml:space="preserve">
+                            <style type="text/css">.st1 { fill: #FFFFFF; }
+                                .st2 { fill: none; stroke: #808080; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+                            </style>
                             <g>
                                 <circle cx="-469.8" cy="534.1" r="27" fill="#a886cd"/>
                             </g>
-                            <path class="st1" d="M-459.5,523.5H-482c-2.1,0-3.7,1.7-3.7,3.7v13.1c0,2.1,1.7,3.7,3.7,3.7h19.3l5.4,5.4c0.2,0.2,0.4,0.2,0.7,0.2
-	c0.2,0,0.2,0,0.4,0c0.4-0.2,0.6-0.6,0.6-0.9v-21.5C-455.8,525.2-457.5,523.5-459.5,523.5z"/>
+                            <path class="st1" d="M-459.5,523.5H-482c-2.1,0-3.7,1.7-3.7,3.7v13.1c0,2.1,1.7,3.7,3.7,3.7h19.3l5.4,5.4c0.2,0.2,0.4,0.2,0.7,0.2c0.2,0,0.2,0,0.4,0c0.4-0.2,0.6-0.6,0.6-0.9v-21.5C-455.8,525.2-457.5,523.5-459.5,523.5z"/>
                             <path class="st2" d="M-476.5,537.3c2.5,1.1,8.5,2.1,13-2.7"/>
-                            <path class="st2" d="M-460.8,534.5c-0.1-1.2-0.8-3.4-3.3-2.8"/></svg>
-
+                            <path class="st2" d="M-460.8,534.5c-0.1-1.2-0.8-3.4-3.3-2.8"/>
+                        </svg>
                     </i>
                     <span class="custom-control-label"></span>
-                <?php if(!$this->is_pro()): ?>
-                    </a>
-                <?php else:?>
-                    </label>
-                <?php endif;?>
+                </label>
 
-                <?php if(!$this->is_pro()): ?>
-                    <a  target="_blank" class="custom-control custom-radio " href="<?php echo esc_url($this->getUpgradeMenuItemUrl());?>" >
-                <?php else:?>
-                    <label class="custom-control custom-radio">
-                <?php endif;?>
-                        <input type="radio" name="widget_icon" class="custom-control-input js-widget-i" value="chat-bubble" data-type="chat-bubble" data-gramm_editor="false"
-                            <?php checked(get_option('widget_icon'),'chat-bubble') ?>
-                            <?php esc_attr_e($disabled) ?>
-                        >
+
+                <label class="custom-control custom-radio">
+                    <input type="radio" name="widget_icon" class="custom-control-input js-widget-i" value="chat-bubble" data-type="chat-bubble" data-gramm_editor="false" <?php checked($widget_icon, "chat-bubble") ?> />
                     <i class="icon-chat" data-type="chat-bubble">
-                        <svg version="1.1"  xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="-496.9 507.1 54 54" style="enable-background:new -496.9 507.1 54 54;" xml:space="preserve">
-                        <style type="text/css">.st1{fill:#FFFFFF;}</style>
-                            <g><circle  cx="-469.9" cy="534.1" r="27" fill="#a886cd"/></g>
+                        <svg version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="-496.9 507.1 54 54" style="enable-background:new -496.9 507.1 54 54;" xml:space="preserve">
+                            <style type="text/css">.st1 { fill: #FFFFFF; }</style>
+                            <g>
+                                <circle cx="-469.9" cy="534.1" r="27" fill="#a886cd"/>
+                            </g>
                             <path class="st1" d="M-472.6,522.1h5.3c3,0,6,1.2,8.1,3.4c2.1,2.1,3.4,5.1,3.4,8.1c0,6-4.6,11-10.6,11.5v4.4c0,0.4-0.2,0.7-0.5,0.9 c-0.2,0-0.2,0-0.4,0c-0.2,0-0.5-0.2-0.7-0.4l-4.6-5c-3,0-6-1.2-8.1-3.4s-3.4-5.1-3.4-8.1C-484.1,527.2-478.9,522.1-472.6,522.1z M-462.9,535.3c1.1,0,1.8-0.7,1.8-1.8c0-1.1-0.7-1.8-1.8-1.8c-1.1,0-1.8,0.7-1.8,1.8C-464.6,534.6-463.9,535.3-462.9,535.3z M-469.9,535.3c1.1,0,1.8-0.7,1.8-1.8c0-1.1-0.7-1.8-1.8-1.8c-1.1,0-1.8,0.7-1.8,1.8C-471.7,534.6-471,535.3-469.9,535.3z M-477,535.3c1.1,0,1.8-0.7,1.8-1.8c0-1.1-0.7-1.8-1.8-1.8c-1.1,0-1.8,0.7-1.8,1.8C-478.8,534.6-478.1,535.3-477,535.3z"/>
-                        </svg>                    </i>
+                        </svg>
+                    </i>
                     <span class="custom-control-label"></span>
-                    <?php if(!$this->is_pro()): ?>
-                        </a>
-                    <?php else:?>
-                        </label>
-                    <?php endif;?>
-                    <?php if(!$this->is_pro()): ?>
-                        <a target="_blank" class="custom-control custom-radio " href="<?php echo esc_url($this->getUpgradeMenuItemUrl());?>" >
-                    <?php else:?>
-                        <label class="custom-control custom-radio">
-                    <?php endif;?>
-                    <input type="radio" name="widget_icon" class="custom-control-input js-widget-i" value="chat-db" data-type="chat-db" data-gramm_editor="false" <?php checked(get_option('widget_icon'),'chat-db') ?> <?php esc_attr_e($disabled) ?> />
+                </label>
+
+
+                <label class="custom-control custom-radio <?php echo esc_attr(!$this->is_pro()?"add-border":"") ?>">
+                    <input type="radio" name="widget_icon" class="custom-control-input js-widget-i" value="chat-db" data-type="chat-db" data-gramm_editor="false" <?php checked($widget_icon, "chat-db") ?> />
                     <i class="icon-chat" data-type="chat-db">
                         <svg version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="-496 507.1 54 54" style="enable-background:new -496 507.1 54 54;" xml:space="preserve">
-                        <style type="text/css">.st1{fill:#FFFFFF;}</style>
+                            <style type="text/css">.st1 {fill: #FFFFFF;}</style>
                             <g>
-                                <circle  cx="-469" cy="534.1" r="27" fill="#a886cd"/>
+                                <circle cx="-469" cy="534.1" r="27" fill="#a886cd"/>
                             </g>
                             <path class="st1" d="M-464.6,527.7h-15.6c-1.9,0-3.5,1.6-3.5,3.5v10.4c0,1.9,1.6,3.5,3.5,3.5h12.6l5,5c0.2,0.2,0.3,0.2,0.7,0.2 c0.2,0,0.2,0,0.3,0c0.3-0.2,0.5-0.5,0.5-0.9v-18.2C-461.1,529.3-462.7,527.7-464.6,527.7z"/>
                             <path class="st1" d="M-459.4,522.5H-475c-1.9,0-3.5,1.6-3.5,3.5h13.9c2.9,0,5.2,2.3,5.2,5.2v11.6l1.9,1.9c0.2,0.2,0.3,0.2,0.7,0.2 c0.2,0,0.2,0,0.3,0c0.3-0.2,0.5-0.5,0.5-0.9v-18C-455.9,524.1-457.5,522.5-459.4,522.5z"/>
                         </svg>
                     </i>
                     <span class="custom-control-label"></span>
-                    <?php if(!$this->is_pro()): ?>
-                        </a>
-                    <?php else:?>
-                        </label>
-                    <?php endif;?>
+                </label>
 
-                <?php if(!$this->is_pro()): ?>
-                    <a target="_blank" class="custom-control custom-radio " href="<?php echo esc_url($this->getUpgradeMenuItemUrl());?>" >
-                <?php else:?>
-                    <label class="custom-control custom-radio">
-                <?php endif;?>
-                    <div class="form-group">
-                        <div id="elPreviewImage"></div>
-                        <div class="file-loading">
-                            <input type="file" id="testUpload" name="cht_widget_img" <?php esc_attr_e($disabled) ?> />
+                <?php if (!$this->is_pro()): ?>
+                <div class="custom-control custom-radio upgrade-upload-btn">
+                    <?php else: ?>
+                    <label class="custom-control custom-radio" id="image-upload-content">
+                        <?php endif; ?>
+                        <div class="form-group" id="image-upload">
+                            <div id="elPreviewImage"></div>
+                            <div class="file-loading">
+                                <input type="file" id="testUpload" name="cht_widget_img" <?php if (!$this->is_pro()) echo 'disabled'; ?> >
+                            </div>
+                            <div id="errorBlock" class="help-block"></div>
                         </div>
-                        <div id="errorBlock" class="help-block"></div>
-                    </div>
-                    <?php if($this->is_pro()): ?>
-                        <input type="radio" name="widget_icon" class="custom-control-input js-widget-i js-upload" value="chat-image" data-gramm_editor="false" <?php esc_attr_e($disabled) ?> data-type="chat-image" id="uploadInput" <?php checked(get_option('widget_icon'),'chat-image') ?> />
+                        <?php if ($this->is_pro()): ?>
+                            <input type="radio" name="widget_icon" class="custom-control-input js-widget-i js-upload" value="chat-image" data-gramm_editor="false" <?php checked($widget_icon, "chat-image") ?> <?php esc_attr_e($disabled) ?>  data-type="chat-image" id="uploadInput" >
+                            <span class="custom-control-label"></span>
+                        <?php endif; ?>
+                        <?php if (!$this->is_pro()): ?>
                         <span class="custom-control-label"></span>
-                    <?php endif; ?>
-                    <span class="custom-control-label"></span>
-                <?php if(!$this->is_pro()): ?>
-                    </a>
-                <?php else:?>
-                    </label>
-                <?php endif;?>
-            <?php if(!$this->is_pro()): ?>
-                <a target="_blank" class="upgrade-link" href="<?php echo esc_url($this->getUpgradeMenuItemUrl());?>">(<?php esc_attr_e('upgrade to pro', CHT_OPT);?>)</a>
-            <?php endif;?>
+                        <a class="upgrade-link" target="_blank" href="<?php echo esc_url($this->getUpgradeMenuItemUrl()); ?>"><?php esc_attr_e('upgrade to pro', CHT_OPT); ?></a>
+                </div>
+                <?php else: ?>
+            </label>
+            <?php endif; ?>
 
-                <script type="text/javascript">
-                    (function ($) {
-                        $(document).ready(function () {
-                            $('#testUpload').fileinput({
-                                showCaption: false,
-                                showCancel: false,
-                                showClose: false,
-                                showRemove: false,
-                                showUpload: false,
-                                browseIcon: "<i class='icon-upload'></i>",
-                                browseLabel: 'Upload',
-                                browseClass: 'file-browse',
-                                overwriteInitial: false,
-                                initialPreviewCount: false,
-                                allowedFileTypes: ['image'],
-                                maxFileCount:1,
-                                initialPreviewAsData: true,
-                                elPreviewImage: '#elPreviewImage',
-                                initialPreview: [
-                                    "<?php echo $this->getCustomWidgetImg();?>",
-                                ],
-                                layoutTemplates:{
-                                    progress: '',
-                                    actionDelete: '',
-                                    actionZoom:'',
-                                    preview: ''
-                                }
-                            });
+
+            <script type="text/javascript">
+                (function ($) {
+                    $(document).ready(function () {
+                        $('#testUpload').fileinput({
+                            showCaption: false,
+                            showCancel: false,
+                            showClose: false,
+                            showRemove: false,
+                            showUpload: false,
+                            browseIcon: "<i class='icon-upload'></i>",
+                            browseLabel: 'Upload',
+                            browseClass: 'file-browse',
+                            overwriteInitial: false,
+                            initialPreviewCount: false,
+                            allowedFileTypes: ['image'],
+                            maxFileCount: 1,
+                            initialPreviewAsData: true,
+                            elPreviewImage: '#elPreviewImage',
+                            initialPreview: [
+                                "<?php echo $this->getCustomWidgetImg();?>",
+                            ],
+                            layoutTemplates: {
+                                progress: '',
+                                actionDelete: '',
+                                actionZoom: '',
+                                preview: ''
+                            }
                         });
-                    }(jQuery));
-                </script>
-            </div>
+                    });
+                }(jQuery));
+            </script>
         </div>
 
         <div class="form-horizontal__item">
@@ -438,12 +434,9 @@
                 $cht_widget_size = get_option("cht_widget_size");
                 $cht_widget_size = ($cht_widget_size)?$cht_widget_size: 54 ;
                 ?>
-                <input type="number" min="24" max="100" name="cht_widget_size" class="widget-size__input" data-gramm_editor="false" value="<?php esc_attr_e($cht_widget_size) ?>" <?php esc_attr_e($disabled) ?> />
+                <input type="number" min="24" max="100" name="cht_widget_size" class="widget-size__input" data-gramm_editor="false" value="<?php esc_attr_e($cht_widget_size) ?>" />
                 <span class="custom-control-label">
                     px
-                    <?php if(!$this->is_pro()): ?>
-                        <a target="_blank" href="<?php echo esc_url($this->getUpgradeMenuItemUrl());?>"> (<?php esc_attr_e('upgrade to pro', CHT_OPT);?>)</a>
-                    <?php endif ?>
                 </span>
             </div>
         </div>
@@ -464,63 +457,19 @@
         </div>
     </div>
 
-    <div class="form-horizontal__item" id="custom-rules">
-        <label class="form-horizontal__item-label">Show on:</label>
-        <div class="chaty-option-box">
-            <div class="page-options">
-                <div class="chaty-page-option">
-                    <div class="url-content">
-                        <div class="url-select">
-                            <select class="cht-required" id="url_shown_on___count___option">
-                                <option value="show_on">Show on</option>
-                                <option value="not_show_on">Don't show on</option>
-                            </select>
-                        </div>
-                        <div class="url-option">
-                            <select class="url-options cht-required" id="url_rules___count___option">
-                                <option selected="selected" disabled value="">Select Rule</option>
-                            </select>
-                        </div>
-                        <div class="url-box">
-                            <span class='chaty-url'><?php echo esc_url(site_url("/")); ?></span>
-                        </div>
-                        <div class="url-values">
-                            <input type="text" class="cht-required" value="" id="url_rules___count___value" />
-                        </div>
-                        <div class="url-buttons">
-                            <a class="remove-chaty" href="javascript:;">
-                                <svg width="14" height="13" viewBox="0 0 14 13" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                    <rect width="15.6301" height="2.24494" rx="1.12247" transform="translate(2.26764 0.0615997) rotate(45)" fill="white"></rect>
-                                    <rect width="15.6301" height="2.24494" rx="1.12247" transform="translate(13.3198 1.649) rotate(135)" fill="white"></rect>
-                                </svg>
-                            </a>
-                        </div>
-                        <div class="clear"></div>
-                    </div>
-                </div>
-                <div class="chaty-pro-feature">
-                    <a target="_blank" href="<?php echo esc_url($this->getUpgradeMenuItemUrl());?>">
-                        <?php esc_attr_e('Upgrade to Pro', CHT_OPT);?>
-                    </a>
-                </div>
+    <?php // Credit ?>
+    <div class="form-horizontal__item credit">
+        <?php if ($this->is_pro()) : ?>
+            <label></label>
+        <?php else: ?>
+            <label class="form-horizontal__item-label">Credit:</label>
+            <div>
+                <label class="custom-control custom-checkbox free-custom-checkbox">
+                    <input type="checkbox" class="custom-control-input" disabled data-gramm_editor="false" >
+                    <span class="custom-control-label"><?php esc_attr_e('Remove "Get widget" link', CHT_OPT);?></span>
+                </label>
+                <a target="_blank" href="<?php echo esc_url($this->getUpgradeMenuItemUrl());?>">(<?php esc_attr_e('upgrade to pro', CHT_OPT);?>)</a>
             </div>
-            <a href="javascript:;" class="create-rule" id="create-rule">Add Rule</a>
-        </div>
+        <?php endif; ?>
     </div>
-
-        <?php // Credit ?>
-        <div class="form-horizontal__item credit">
-            <?php if ($this->is_pro()) : ?>
-                <label></label>
-            <?php else: ?>
-                <label class="form-horizontal__item-label">Credit:</label>
-                <div>
-                    <label class="custom-control custom-checkbox free-custom-checkbox">
-                        <input type="checkbox" class="custom-control-input" disabled data-gramm_editor="false" >
-                        <span class="custom-control-label"><?php esc_attr_e('Remove "Get widget" link', CHT_OPT);?></span>
-                    </label>
-                    <a target="_blank" href="<?php echo esc_url($this->getUpgradeMenuItemUrl());?>">(<?php esc_attr_e('upgrade to pro', CHT_OPT);?>)</a>
-                </div>
-            <?php endif; ?>
-        </div>
 </section>

@@ -1,6 +1,6 @@
-<div class="preview-section-chaty wrap">
+<div class="preview-section-chaty  wrap">
     <div class="preview" id="admin-preview">
-    <div class="h2"><?php esc_attr_e('Preview', CHT_OPT); ?>:</div>
+    <div class="h2"><span class="header-tooltip"><span class="header-tooltip-text">Please make all your live tests in <a href="https://www.computerworld.com/article/3356840/how-to-go-incognito-in-chrome-firefox-safari-and-edge.html" target="_blank">incognito mode</a>. Some of the features like call to action, attention effect, and trigger will appear for your website visitors just once until they engage with the chat widget, so to emulate it you'll need to use incognito mode</span> <span class="dashicons dashicons-editor-help"></span></span><?php esc_attr_e('Preview', CHT_OPT); ?>:</div>
 
     <div class="page">
         <div class="page-header">
@@ -61,8 +61,8 @@
             $widget_icon = get_option('widget_icon');
             ?>
             <div class="chaty-widget chaty-widget-icons-<?php esc_attr_e($cht_position) ?>" style="<?php esc_attr_e($position); ?>">
-                <div class="icon icon-xs active tooltip-show tooltip"
-                     data-title="<?php echo esc_attr($cht_cta) ?>">
+                <div class="icon icon-xs active tooltip-show tooltip" data-title="<?php echo esc_attr($cht_cta) ?>">
+                    <div class="chaty-channels"></div>
                     <i id="iconWidget">
                         <?php $bg_color = $this->get_current_color(); ?>
                         <?php $fill = ($bg_color) ? $bg_color : '#A886CD'; ?>
@@ -130,7 +130,9 @@
                             <path class="st0" d="M-477.7,533.5h7.9c0.5,0,0.8,0.4,0.8,0.8l0,0c0,0.5-0.4,0.8-0.8,0.8h-7.9c-0.5,0-0.8-0.4-0.8-0.8l0,0C-478.6,533.9-478.2,533.5-477.7,533.5z"/>
                             </svg>
                         <?php endif; ?>
-
+                    </i>
+                    <i class="chaty-close-icon">
+                        <svg viewBox="0 0 54 54" fill="none" xmlns="http://www.w3.org/2000/svg"><ellipse cx="26" cy="26" rx="26" ry="26" fill="#A886CD"></ellipse><rect width="27.1433" height="3.89857" rx="1.94928" transform="translate(18.35 15.6599) scale(0.998038 1.00196) rotate(45)" fill="white"></rect><rect width="27.1433" height="3.89857" rx="1.94928" transform="translate(37.5056 18.422) scale(0.998038 1.00196) rotate(135)" fill="white"></rect></svg>
                     </i>
                     <?php
                     $display_status = get_option("cht_cta");
@@ -157,7 +159,7 @@
 </div>
 </div>
 <?php $pro_id = $this->is_pro()?"pro":""; ?>
-<section class="section one" id="<?php esc_attr_e($pro_id) ?>" xmlns="http://www.w3.org/1999/html">
+<section class="section one chaty-setting-form" id="<?php esc_attr_e($pro_id) ?>" xmlns="http://www.w3.org/1999/html">
     <h1 class="section-title">
         <strong><?php esc_attr_e('Step', CHT_OPT); ?> 1:</strong> <?php esc_attr_e('Choose your channels', CHT_OPT); ?>
     </h1>
@@ -178,7 +180,7 @@
                                 active
                         <?php } ?>
                         <?php endforeach; ?>"
-                     data-social="<?php echo esc_attr($social['slug']); ?>" data-title="<?php echo esc_attr($slug); ?>">
+                     data-social="<?php echo esc_attr($social['slug']); ?>" data-label="<?php echo esc_attr($social['title']); ?>" data-title="<?php echo esc_attr($social['slug']); ?>">
                     <svg width="39" height="39" viewBox="0 0 39 39" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <?php echo $social['svg']; ?>
                     </svg>
@@ -324,7 +326,7 @@
                             <div class="chaty-setting-col">
                                 <label>On Hover Text</label>
                                 <div>
-                                    <input readonly type="text" name="" value="<?php esc_attr_e($value['title']) ?>">
+                                    <input readonly type="text" name="" class="chaty-title" value="<?php esc_attr_e($value['title']) ?>">
                                 </div>
                             </div>
                             <div class="clear clearfix"></div>

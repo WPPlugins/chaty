@@ -113,7 +113,7 @@ class CHT_Frontend extends CHT_Admin_Base
                             <?php $image_url = plugin_dir_url("")."/chaty/assets/images/move-icon.png"; ?>
                             <img src="<?php echo esc_url($image_url) ?>" />
                         </div>
-                        <div class="icon icon-md active" data-title="<?php esc_attr_e($item['title']); ?>">
+                        <div class="icon icon-md active" data-label="<?php esc_attr_e($item['title']); ?>" data-title="<?php esc_attr_e($item['slug']); ?>">
                                 <span class="default-chaty-icon custom-icon-<?php echo esc_attr($item['slug']) ?> default_image_<?php echo esc_attr($item['slug']) ?>" >
                                     <svg width="39" height="39" viewBox="0 0 39 39" fill="none" xmlns="http://www.w3.org/2000/svg">
                                         <?php echo $item['svg']; ?>
@@ -179,7 +179,7 @@ class CHT_Frontend extends CHT_Admin_Base
                         <div class="chaty-setting-col">
                             <label>On Hover Text</label>
                             <div>
-                                <input readonly type="text" name="" value="<?php esc_attr_e($social_opt['title']) ?>">
+                                <input readonly type="text" name="" class="chaty-title" value="<?php esc_attr_e($social_opt['title']) ?>">
                             </div>
                         </div>
                         <div class="clear clearfix"></div>
@@ -280,6 +280,7 @@ class CHT_Frontend extends CHT_Admin_Base
                     if ($value) {
                         $desktop_target = "";
                         $mobile_target = "";
+                        $mobile_url = "";
                         $arr[strtolower($social['slug'])] = $value['value'];
                         if($social['slug'] == "Viber") {
                             $val = $value['value'];
@@ -294,13 +295,16 @@ class CHT_Frontend extends CHT_Admin_Base
                             $arr[strtolower($social['slug'])] = $val;
                         } else if($social['slug'] == "Whatsapp") {
                             $val = $value['value'];
-                            $val = str_replace("+","", $val);
+                            $number = str_replace("+","", $val);
+                            $val = "https://web.whatsapp.com/send?phone=".$number;
                             $arr[strtolower($social['slug'])] = $val;
+                            $mobile_url = "https://wa.me/".$number;
                             if(wp_is_mobile()) {
                                 $mobile_target = "";
                             } else {
                                 $desktop_target = "_blank";
                             }
+                            $value['value'] = $val;
                         } else if($social['slug'] == "Facebook_Messenger") {
                             $val = $value['value'];
                             $val = str_replace("facebook.com","m.me", $val);
@@ -330,7 +334,6 @@ class CHT_Frontend extends CHT_Admin_Base
                             }
                             $arr[strtolower($social['slug'])] = $value['value'];
                         }
-                        $value['value'] = $value['value'];
 
                         $slug = strtolower($social['slug']);
                         if(in_array($slug, array("telegram", "line", "link", "custom_link", "google_maps", "waze", "poptin", "snapchat", "vkontakte", "twitter", "instagram", "linkedin", "facebook_messenger", "whatsapp"))) {
@@ -338,7 +341,7 @@ class CHT_Frontend extends CHT_Admin_Base
                             $mobile_target = "_blank";
                         }
 
-                        if(in_array($social['slug'], array("facebook_messenger", "whatsapp")) && wp_is_mobile()) {
+                        if(in_array(strtolower($social['slug']), array("facebook_messenger", "whatsapp"))) {
                             $mobile_target = "";
                         }
 
@@ -352,6 +355,7 @@ class CHT_Frontend extends CHT_Admin_Base
                                 "is_desktop" => $is_desktop,
                                 "desktop_target" => $desktop_target,
                                 "mobile_target" => $mobile_target,
+                                "mobile_url" => $mobile_url
                             );
                             $output[strtolower($social['slug'])] = $data;
                         }

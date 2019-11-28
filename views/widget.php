@@ -23,6 +23,35 @@ $cta = str_replace("'","&#39;",$cta);
 $cta = str_replace('"',"&#34;",$cta);
 $font_family = get_option('cht_widget_font');
 
+
+$animation_class = get_option("chaty_attention_effect".$this->widget_number);
+$animation_class = empty($animation_class)?"":$animation_class;
+
+$time_trigger = get_option("chaty_trigger_on_time".$this->widget_number);
+$time_trigger = empty($time_trigger)?"no":$time_trigger;
+
+$trigger_time = get_option("chaty_trigger_time".$this->widget_number);
+$trigger_time = (empty($trigger_time) || !is_numeric($trigger_time) || $trigger_time < 0)?"0":$trigger_time;
+
+$exit_intent = get_option("chaty_trigger_on_exit".$this->widget_number);
+$exit_intent = empty($exit_intent)?"no":$exit_intent;
+
+$on_page_scroll = get_option("chaty_trigger_on_scroll".$this->widget_number);
+$on_page_scroll = empty($on_page_scroll)?"no":$on_page_scroll;
+
+$page_scroll = get_option("chaty_trigger_on_page_scroll".$this->widget_number);
+$page_scroll = (empty($page_scroll) || !is_numeric($page_scroll) || $page_scroll < 0)?"0":$page_scroll;
+
+$state = get_option("chaty_default_state".$this->widget_number);
+$state = empty($state)?"click":$state;
+
+$has_close_button = get_option("cht_close_button".$this->widget_number);
+$has_close_button = empty($has_close_button)?"yes":$has_close_button;
+
+if($state == "open") {
+    $cta = "";
+}
+
 $settings = array();
 $settings['isPRO'] = 0;
 $settings['position'] = get_option('cht_position');
@@ -42,8 +71,17 @@ $settings['isMobile'] = (wp_is_mobile())?"1":"0";
 $settings['is_mobile'] = (wp_is_mobile())?"1":"0";
 $settings['ajax_url'] = admin_url('admin-ajax.php');
 $settings['active'] = ($cht_active && $len > 0 && $len < 3) ? "true" : "false";
+$settings['animation_class'] = $animation_class;
+$settings['time_trigger'] = $time_trigger;
+$settings['trigger_time'] = $trigger_time;
+$settings['exit_intent'] = $exit_intent;
+$settings['on_page_scroll'] = $on_page_scroll;
+$settings['page_scroll'] = $page_scroll;
+$settings['display_state'] = $state;
+$settings['has_close_button'] = $has_close_button;
 $data = array();
 $data['object_settings'] = $settings;
+
 if($len > 0 && $len < 3) {
     ob_start()
     ?>
@@ -58,12 +96,14 @@ if($len > 0 && $len < 3) {
     <?php if(!empty($font_family)) { ?>
     .chaty-widget { font-family: <?php echo esc_attr($font_family) ?>; }
     <?php } ?>
+    body div.chaty-widget.hide-widget { display: none !important; }
     </style>
     <?php
     echo ob_get_clean();
     if(!empty($font_family)) {
         wp_enqueue_style( 'custom-google-fonts', 'https://fonts.googleapis.com/css?family='.urlencode($font_family), false );
     }
+    wp_enqueue_style( 'chaty-front-css', CHT_PLUGIN_URL."assets/css/animation.css", array(), CHT_VERSION);
     wp_enqueue_script("chaty-front-end", CHT_PLUGIN_URL."assets/js/cht-front-script.js", array('jquery'), CHT_VERSION);
     wp_localize_script('chaty-front-end', 'chaty_settings',  $data);
     ?>

@@ -61,6 +61,7 @@ $pro_class = (!$is_pro && $cht_license_key !== "")?"none_pro":"";
             <?php settings_fields($this->plugin_slug); ?>
             <?php require_once 'parts/section1.php'; ?>
             <?php require_once 'parts/section2.php'; ?>
+            <?php require_once 'parts/trigger-and-target.php'; ?>
             <?php require_once 'parts/section3.php'; ?>
             <input type="text" name="cht_license_key" value="<?php esc_attr_e($this->token) ?>" hidden />
             <?php submit_button(null, null, null, false); ?>

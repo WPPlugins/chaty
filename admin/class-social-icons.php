@@ -254,7 +254,7 @@ class CHT_Social_Icons
                 'example' => 'https://www.example.com/contact',
                 'placeholder' => __('Link', CHT_OPT),
                 'slug' => 'Link',
-                'title' => 'Link',
+                'title' => 'Custom Link',
                 'color' => '#FF7539',
                 'help' => "You can use this channel to add any custom channel you want. You can link to a specific form on your site or any social network. You can customize the color, upload a custom image, and change the on-hover text in the Pro plans",
                 'help_title' => 'How do I use this?',

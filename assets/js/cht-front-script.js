@@ -51,6 +51,10 @@
                 }, 500)
             }
 
+            var animationTimer;
+            var isWidgetEnabled = 0;
+            var e = chaty_settings;
+
             function o(e) {
                 var i = "", n = 0;
                 return t.each(e.object_settings.social, function (t, a) {
@@ -72,8 +76,12 @@
                         }
                     }
                     var currentTarget = (jQuery("body").hasClass("chaty-in-mobile"))?mobileTarget:desktopTarget;
-                    console.log(currentTarget);
+
                     if (!e.object_settings.isPRO && "3" == ++n)return !1;
+
+                    if(t == "whatsapp" && jQuery("body").hasClass("chaty-in-mobile")) {
+                        a.value = a.mobile_url;
+                    }
                     "linkedin" == t && (i += '<div class="chaty-widget-i chaty-main-widget '+a.is_mobile+' '+a.is_desktop+' " data-title="' + a.value + '">', i += '<a rel="noopener" href="https://www.linkedin.com/in/' + a.value + '" target="'+currentTarget+ '" data-mobile-target="'+mobileTarget+'" data-desktop-target="'+desktopTarget+'" >', i += '<svg class="ico_d" width="39" height="39" viewBox="0 0 39 39" fill="none" xmlns="http://www.w3.org/2000/svg">', i += '<circle class="color-element" cx="19.5" cy="19.5" r="19.5" fill="#0077b5"/>', i += '<path id="LinkedIn_color" d="M18,20.1v6.655H14.142V20.549c0-1.56-.558-2.624-1.954-2.624a2.111,2.111,0,0,0-1.98,1.411,2.64,2.64,0,0,0-.128.941v6.481H6.221s.052-10.516,0-11.606H10.08V16.8c-.008.012-.018.026-.025.037h.025V16.8a3.832,3.832,0,0,1,3.478-1.918C16.1,14.88,18,16.539,18,20.1ZM2.184,9.558a2.011,2.011,0,1,0-.051,4.011h.026a2.012,2.012,0,1,0,.025-4.011ZM.229,26.758H4.087V15.152H.229Z" transform="translate(11 1.442)" fill="#fff"/>', i += "</svg>", i += "</a>", i += '<div class="chaty-widget-i-title">', i += "<p>Linkedin</p>", i += "</div>", i += "</div>"),
                     "twitter" == t && (i += '<div class="chaty-widget-i chaty-main-widget '+a.is_mobile+' '+a.is_desktop+' " data-title="' + a.value + '">', i += '<a rel="noopener" href="https://twitter.com/' + a.value + '" target="'+currentTarget+ '" data-mobile-target="'+mobileTarget+'" data-desktop-target="'+desktopTarget+'" >', i += '<svg class="ico_d" width="39" height="39" viewBox="0 0 39 39" fill="none" xmlns="http://www.w3.org/2000/svg">', i += '<circle class="color-element" cx="19.5" cy="19.5" r="19.5" fill="#1ab2e8"/>', i += '<path id="path_color_twitter" d="M18.532,59.222a7.592,7.592,0,0,1-2.183.6,3.817,3.817,0,0,0,1.671-2.1,7.664,7.664,0,0,1-2.416.923,3.8,3.8,0,0,0-6.478,3.466,10.792,10.792,0,0,1-7.835-3.972A3.806,3.806,0,0,0,2.469,63.21a3.8,3.8,0,0,1-1.722-.477v.047A3.805,3.805,0,0,0,3.8,66.508a3.85,3.85,0,0,1-1,.133,3.649,3.649,0,0,1-.716-.071,3.8,3.8,0,0,0,3.55,2.64A7.627,7.627,0,0,1,.908,70.835,8.079,8.079,0,0,1,0,70.783a10.745,10.745,0,0,0,5.827,1.71A10.741,10.741,0,0,0,16.643,61.678l-.013-.492A7.591,7.591,0,0,0,18.532,59.222Z" transform="translate(9.999 -45.441)" fill="#fff"/>', i += "</svg>", i += "</a>", i += '<div class="chaty-widget-i-title">', i += "<p>Twitter</p>", i += "</div>", i += "</div>"),
                     "instagram" == t && (i += '<div class="chaty-widget-i chaty-main-widget '+a.is_mobile+' '+a.is_desktop+' " data-title="' + a.value + '">', i += '<a rel="noopener" href="https://www.instagram.com/' + a.value + '" target="'+currentTarget+ '" data-mobile-target="'+mobileTarget+'" data-desktop-target="'+desktopTarget+'" >', i += '<svg class="ico_d" width="39" height="39" viewBox="0 0 39 39" fill="none" xmlns="http://www.w3.org/2000/svg">', i += '<defs><linearGradient id="linear-gradient" x1="0.892" y1="0.192" x2="0.128" y2="0.85" gradientUnits="objectBoundingBox"><stop offset="0" stop-color="#4a64d5"/><stop offset="0.322" stop-color="#9737bd"/><stop offset="0.636" stop-color="#f15540"/><stop offset="1" stop-color="#fecc69"/></linearGradient></defs><circle class="color-element" cx="19.5" cy="19.5" r="19.5" fill="url(#linear-gradient)"/>', i += '<path id="Path_1923" data-name="Path 1923" d="M13.177,0H5.022A5.028,5.028,0,0,0,0,5.022v8.155A5.028,5.028,0,0,0,5.022,18.2h8.155A5.028,5.028,0,0,0,18.2,13.177V5.022A5.028,5.028,0,0,0,13.177,0Zm3.408,13.177a3.412,3.412,0,0,1-3.408,3.408H5.022a3.411,3.411,0,0,1-3.408-3.408V5.022A3.412,3.412,0,0,1,5.022,1.615h8.155a3.412,3.412,0,0,1,3.408,3.408v8.155Z" transform="translate(10 10.4)" fill="#fff"/><path id="Path_1924" data-name="Path 1924" d="M45.658,40.97a4.689,4.689,0,1,0,4.69,4.69A4.695,4.695,0,0,0,45.658,40.97Zm0,7.764a3.075,3.075,0,1,1,3.075-3.075A3.078,3.078,0,0,1,45.658,48.734Z" transform="translate(-26.558 -26.159)" fill="#fff"/><path id="Path_1925" data-name="Path 1925" d="M120.105,28.251a1.183,1.183,0,1,0,.838.347A1.189,1.189,0,0,0,120.105,28.251Z" transform="translate(-96.119 -14.809)" fill="#fff"/>', i += "</svg>", i += "</a>", i += '<div class="chaty-widget-i-title">', i += "<p>Instagram</p>", i += "</div>", i += "</div>"),
@@ -91,7 +99,7 @@
                     "viber" == t && (i += '<div class="chaty-widget-i chaty-main-widget '+a.is_mobile+' '+a.is_desktop+' " data-title="' + a.value + '">', i += '<a rel="noopener" href="viber://chat?number=' + a.value+ '">', i += '<svg  class="ico_d" width="39" height="39" viewBox="0 0 39 39" fill="none" xmlns="http://www.w3.org/2000/svg">', i += '<circle class="color-element" cx="19.5" cy="19.5" r="19.5" fill="#665CAC"/>', i += '<path d="M17.6837 2.14833C17.16 1.64578 15.0497 0.0389578 10.3496 0.0158143C10.3496 0.0158143 4.80418 -0.334645 2.10085 2.26405C0.596193 3.84111 0.0662511 6.14886 0.0126261 9.01205C-0.0441534 11.8752 -0.116705 17.2346 4.8168 18.6894H4.81995L4.8168 20.9078C4.8168 20.9078 4.78525 21.8071 5.3499 21.989C6.03125 22.2105 6.43186 21.5294 7.08482 20.7921C7.44127 20.3888 7.93651 19.7936 8.30874 19.3407C11.6808 19.6382 14.2769 18.9572 14.5702 18.858C15.2516 18.6265 19.1063 18.1075 19.7309 12.7481C20.3775 7.22338 19.4154 3.7254 17.6837 2.14833ZM18.2546 12.3513C17.7247 16.828 14.5986 17.1123 14.0245 17.3041C13.7785 17.3867 11.501 17.9818 8.63679 17.7835C8.63679 17.7835 6.50126 20.4813 5.83567 21.1856C5.73158 21.2947 5.60856 21.341 5.52654 21.3178C5.41298 21.2881 5.38144 21.1459 5.38144 20.9376C5.38459 20.64 5.40037 17.2512 5.40037 17.2512C5.39721 17.2512 5.39721 17.2512 5.40037 17.2512C1.23023 16.0378 1.47312 11.4719 1.52044 9.08148C1.56775 6.69108 1.99675 4.73379 3.26798 3.41792C5.55493 1.24904 10.2645 1.57305 10.2645 1.57305C14.2422 1.59288 16.1475 2.84594 16.5891 3.26583C18.0527 4.58501 18.8003 7.73585 18.2546 12.3513Z" transform="translate(9.47299 8.4238)" fill="white"/>                           <path d="M1.58982 1.72254C1.53935 0.628182 1.00941 0.0562059 0 1.00898e-07" transform="translate(20.166 15.5914)" stroke="white" stroke-width="0.518873" stroke-linecap="round" stroke-linejoin="round"/>                           <path d="M3.35945 3.69636C3.38153 2.67804 3.09448 1.82834 2.49514 1.14395C1.8958 0.459565 1.06619 0.0793496 1.9253e-07 2.01796e-07" transform="translate(19.7592 14.0966)" stroke="white" stroke-width="0.518873" stroke-linecap="round" stroke-linejoin="round"/>                           <path d="M5.22371 5.71646C5.21109 3.94763 4.70639 2.55902 3.71275 1.5407C2.71911 0.525689 1.47942 0.00991877 -3.8506e-07 1.00898e-07" transform="translate(19.2931 12.6479)" stroke="white" stroke-width="0.518873" stroke-linecap="round" stroke-linejoin="round"/>                           <path d="M6.35738 8.04532C6.35738 8.04532 6.73276 8.07838 6.93149 7.81719L7.32263 7.30142C7.5119 7.04353 7.96929 6.88153 8.41722 7.14272C8.66641 7.2915 9.11434 7.57914 9.39193 7.79405C9.68844 8.02218 10.2972 8.55448 10.2972 8.55448C10.5875 8.80906 10.6537 9.18597 10.4581 9.58271C10.4581 9.58602 10.455 9.58933 10.455 9.58933C10.2531 9.96293 9.9818 10.3167 9.63797 10.644C9.63482 10.6473 9.63482 10.6473 9.63167 10.6506C9.35092 10.8953 9.07333 11.0375 8.80205 11.0705C8.77051 11.0771 8.7295 11.0804 8.68219 11.0771C8.56232 11.0771 8.44561 11.0606 8.32889 11.0209L8.31943 11.0077C7.89989 10.8854 7.20277 10.5746 6.03879 9.90342C5.28173 9.467 4.654 9.02066 4.12406 8.57762C3.84331 8.34619 3.55626 8.08169 3.2629 7.77752C3.25344 7.7676 3.24398 7.75768 3.23451 7.74776C3.22505 7.73784 3.21559 7.72792 3.20612 7.718C3.19666 7.70808 3.1872 7.69817 3.17773 7.68825C3.16827 7.67833 3.15881 7.66841 3.14934 7.65849C2.85914 7.35101 2.60678 7.05015 2.38597 6.75589C1.96328 6.20045 1.53744 5.5392 1.12105 4.74902C0.480708 3.52902 0.184194 2.79834 0.0674803 2.35862L0.0548623 2.3487C0.0170094 2.22637 -0.00191702 2.10404 0.0012374 1.9784C-0.00191702 1.92881 0.0012373 1.88583 0.00754613 1.85276C0.0390903 1.56843 0.17473 1.27748 0.408157 0.983227C0.411312 0.979921 0.411311 0.979921 0.414466 0.976615C0.726753 0.616237 1.06112 0.331902 1.42072 0.120304C1.42388 0.120304 1.42703 0.116997 1.42703 0.116997C1.80556 -0.0879887 2.16517 -0.0185578 2.40806 0.285615C2.41121 0.288921 2.91592 0.923716 3.13357 1.2345C3.33861 1.52875 3.6162 1.99493 3.75499 2.25612C4.00419 2.72561 3.84962 3.20501 3.60358 3.40338L3.11149 3.81335C2.86229 4.02495 2.89384 4.41509 2.89384 4.41509C2.89384 4.41509 3.62566 7.31464 6.35738 8.04532Z" transform="translate(13.863 13.0014)" fill="white"/>', i += "</svg>", i += "</a>", i += '<div class="chaty-widget-i-title">', i += "<p>Viber</p>", i += "</div>", i += "</div>"),
                     "vkontakte" == t && (i += '<div class="chaty-widget-i chaty-main-widget '+a.is_mobile+' '+a.is_desktop+' " data-title="' + a.value + '">', i += '<a rel="noopener" href="https://vk.me/' + a.value + ' "target="'+currentTarget+ '" data-mobile-target="'+mobileTarget+'" data-desktop-target="'+desktopTarget+'" >', i += '<svg class="ico_d" width="39" height="39" viewBox="0 0 39 39" fill="none" xmlns="http://www.w3.org/2000/svg">', i += '<circle class="color-element" cx="19.5" cy="19.5" r="19.5" fill="#5076AA"/>', i += '<path d="M11.0953 12.4775H12.5097C12.5097 12.4775 12.934 12.4774 13.0755 12.1971C13.2169 12.0569 13.2169 11.6363 13.2169 11.6363C13.2169 11.6363 13.2169 9.81373 14.0656 9.53334C14.9142 9.25294 15.9043 11.2157 17.0359 12.0569C17.8845 12.6176 18.5917 12.4775 18.5917 12.4775H21.562C21.562 12.4775 23.1178 12.3373 22.4106 11.2157C22.4106 11.0755 21.9863 10.2343 20.1476 8.69216C18.3088 7.0098 18.4503 7.29019 20.8548 4.20588C22.2692 2.38333 22.835 1.26176 22.6935 0.700978C22.5521 0.28039 21.562 0.42059 21.562 0.42059H18.1674C18.1674 0.42059 17.8845 0.420588 17.7431 0.560784C17.6016 0.70098 17.4602 0.981371 17.4602 0.981371C17.4602 0.981371 16.8944 2.38333 16.1872 3.6451C14.6313 6.16863 14.0656 6.30882 13.7827 6.16863C13.2169 5.74804 13.3584 4.62647 13.3584 3.92549C13.3584 1.40196 13.7827 0.420589 12.6512 0.140197C12.2268 1.06543e-06 11.944 -2.13922e-06 11.0953 -2.13922e-06C9.82233 -2.13922e-06 8.83224 -1.06543e-06 8.26647 0.280391C7.84215 0.420587 7.55927 0.841177 7.70071 0.841177C7.9836 0.841177 8.40792 0.98137 8.6908 1.40196C8.97368 1.82255 8.97368 2.94412 8.97368 2.94412C8.97368 2.94412 9.11513 5.88824 8.54936 6.16863C8.12503 6.44902 7.41783 5.88824 6.14485 3.6451C5.43764 2.52353 4.87188 1.12157 4.87188 1.12157C4.87188 1.12157 4.73044 0.841174 4.589 0.700978C4.30611 0.560782 4.02323 0.560784 4.02323 0.560784H0.770071C0.770071 0.560784 0.345746 0.560785 0.0628629 0.841177C-0.0785787 0.981374 0.0628629 1.40196 0.0628629 1.40196C0.0628629 1.40196 2.60881 7.2902 5.43764 10.2343C8.12503 12.7578 11.0953 12.4775 11.0953 12.4775Z" transform="translate(6.78613 14.4898)" fill="white"/>', i += "</svg>", i += "</a>", i += '<div class="chaty-widget-i-title">', i += "<p>Vkontakte</p>", i += "</div>", i += "</div>"),
                     "waze" == t && (i += '<div class="chaty-widget-i chaty-main-widget '+a.is_mobile+' '+a.is_desktop+' " data-title="' + a.value + ' "target="'+currentTarget+ '" data-mobile-target="'+mobileTarget+'" data-desktop-target="'+desktopTarget+'" >', i += '<a rel="noopener" href="' + a.value + ' "target="'+currentTarget+ '" data-mobile-target="'+mobileTarget+'" data-desktop-target="'+desktopTarget+'" >', i += '<svg class="ico_d" width="39" height="39" viewBox="0 0 39 39" fill="none" xmlns="http://www.w3.org/2000/svg">', i += '<circle class="color-element" cx="19.5" cy="19.5" r="19.5" fill="#6ECCEF"/>', i += '<path d="M11.6549 16.6733C16.5911 16.6733 20.5675 12.9218 20.5675 8.33667C20.5675 3.7515 16.5911 0 11.6549 0C6.7187 0 2.74233 3.7515 2.74233 8.33667C2.74233 8.33667 3.42791 12.505 0 12.505C0 15.9786 6.17024 16.6733 11.6549 16.6733Z" transform="translate(9.15631 9.71375)" fill="#6ECCEF" class="color-element"/>                            <path d="M12.3405 18.0628C3.97637 18.0628 0 16.5344 0 13.1997C0 12.7829 0.274233 12.505 0.685582 12.505C1.37116 12.505 1.91963 12.3661 2.19386 11.9492C3.01656 10.9766 2.74233 9.17034 2.74233 9.17034C2.74233 4.02939 6.99293 0 12.3405 0C17.688 0 21.9386 4.02939 21.9386 9.0314C21.9386 14.0334 17.688 18.0628 12.3405 18.0628ZM1.50828 13.7555C2.19386 15.5618 5.896 16.6733 12.3405 16.6733C16.8653 16.6733 20.5675 13.1997 20.5675 9.0314C20.5675 4.86306 16.8653 1.38945 12.3405 1.38945C7.81563 1.38945 4.11349 4.86306 4.11349 9.0314C4.11349 9.0314 4.52484 11.3935 3.29079 12.7829C2.74233 13.3387 2.19386 13.6166 1.50828 13.7555Z" transform="translate(8.46936 9.01862)" fill="white"/>                            <path d="M2.74233 5.55778C4.25687 5.55778 5.48465 4.31363 5.48465 2.77889C5.48465 1.24415 4.25687 0 2.74233 0C1.22778 0 0 1.24415 0 2.77889C0 4.31363 1.22778 5.55778 2.74233 5.55778Z" transform="translate(20.8105 24.3027)" fill="white"/>                            <path d="M2.74233 5.55778C4.25687 5.55778 5.48465 4.31363 5.48465 2.77889C5.48465 1.24415 4.25687 0 2.74233 0C1.22778 0 0 1.24415 0 2.77889C0 4.31363 1.22778 5.55778 2.74233 5.55778Z" transform="translate(12.5836 24.3025)" fill="white"/>                            <path d="M0.685582 1.38945C0.274233 1.38945 0 1.11156 0 0.694723C0 0.277889 0.274233 0 0.685582 0C1.09693 0 1.37116 0.277889 1.37116 0.694723C1.37116 1.11156 1.09693 1.38945 0.685582 1.38945Z" transform="translate(17.3835 15.2717)" fill="white"/>                            <path d="M0.685582 1.38945C0.274233 1.38945 0 1.11156 0 0.694723C0 0.277889 0.274233 0 0.685582 0C1.09693 0 1.37116 0.277889 1.37116 0.694723C1.37116 1.11156 1.09693 1.38945 0.685582 1.38945Z" transform="translate(22.8668 15.2717)" fill="white"/>                            <path d="M4.14916 4.20448C2.22953 4.20448 0.447017 2.81503 0.035668 0.869809C-0.101448 0.452975 0.172786 0.175088 0.584135 0.0361436C0.995484 -0.102801 1.26972 0.17509 1.40683 0.591924C1.68106 1.84242 2.77799 2.81503 4.14916 2.81503C5.52032 2.81503 6.61725 1.84242 6.89148 0.591924C7.0286 0.17509 7.30283 0.0361436 7.71418 0.0361436C8.12553 0.175088 8.26265 0.452975 8.26265 0.869809C7.8513 2.81503 6.06879 4.20448 4.14916 4.20448Z" transform="translate(16.662 18.7092)" fill="white"/>', i += "</svg>", i += "</a>", i += '<div class="chaty-widget-i-title">', i += "<p>Waze</p>", i += "</div>", i += "</div>"),
-                    "whatsapp" == t && (i += '<div class="chaty-widget-i chaty-main-widget '+a.is_mobile+' '+a.is_desktop+' " data-title="' + a.value + '">', i += '<a target="'+currentTarget+ '" data-mobile-target="'+mobileTarget+'" data-desktop-target="'+desktopTarget+'"  rel="noopener" href="https://api.whatsapp.com/send?phone=' + a.value + '" >', i += '<svg class="ico_d" width="39" height="39" viewBox="0 0 39 39" fill="none" xmlns="http://www.w3.org/2000/svg">', i += '<circle class="color-element" cx="19.5" cy="19.5" r="19.5" fill="#49E670"/>', i += '<path d="M12.9821 10.1115C12.7029 10.7767 11.5862 11.442 10.7486 11.575C10.1902 11.7081 9.35269 11.8411 6.84003 10.7767C3.48981 9.44628 1.39593 6.25317 1.25634 6.12012C1.11674 5.85403 2.13001e-06 4.39053 2.13001e-06 2.92702C2.13001e-06 1.46351 0.83755 0.665231 1.11673 0.399139C1.39592 0.133046 1.8147 1.01506e-06 2.23348 1.01506e-06C2.37307 1.01506e-06 2.51267 1.01506e-06 2.65226 1.01506e-06C2.93144 1.01506e-06 3.21063 -2.02219e-06 3.35022 0.532183C3.62941 1.19741 4.32736 2.66092 4.32736 2.79397C4.46696 2.92702 4.46696 3.19311 4.32736 3.32616C4.18777 3.59225 4.18777 3.59224 3.90858 3.85834C3.76899 3.99138 3.6294 4.12443 3.48981 4.39052C3.35022 4.52357 3.21063 4.78966 3.35022 5.05576C3.48981 5.32185 4.18777 6.38622 5.16491 7.18449C6.42125 8.24886 7.39839 8.51496 7.81717 8.78105C8.09636 8.91409 8.37554 8.9141 8.65472 8.648C8.93391 8.38191 9.21309 7.98277 9.49228 7.58363C9.77146 7.31754 10.0507 7.1845 10.3298 7.31754C10.609 7.45059 12.2841 8.11582 12.5633 8.38191C12.8425 8.51496 13.1217 8.648 13.1217 8.78105C13.1217 8.78105 13.1217 9.44628 12.9821 10.1115Z" transform="translate(12.9597 12.9597)" fill="#FAFAFA"/>                           <path d="M0.196998 23.295L0.131434 23.4862L0.323216 23.4223L5.52771 21.6875C7.4273 22.8471 9.47325 23.4274 11.6637 23.4274C18.134 23.4274 23.4274 18.134 23.4274 11.6637C23.4274 5.19344 18.134 -0.1 11.6637 -0.1C5.19344 -0.1 -0.1 5.19344 -0.1 11.6637C-0.1 13.9996 0.624492 16.3352 1.93021 18.2398L0.196998 23.295ZM5.87658 19.8847L5.84025 19.8665L5.80154 19.8788L2.78138 20.8398L3.73978 17.9646L3.75932 17.906L3.71562 17.8623L3.43104 17.5777C2.27704 15.8437 1.55796 13.8245 1.55796 11.6637C1.55796 6.03288 6.03288 1.55796 11.6637 1.55796C17.2945 1.55796 21.7695 6.03288 21.7695 11.6637C21.7695 17.2945 17.2945 21.7695 11.6637 21.7695C9.64222 21.7695 7.76778 21.1921 6.18227 20.039L6.17557 20.0342L6.16817 20.0305L5.87658 19.8847Z" transform="translate(7.7758 7.77582)" fill="white" stroke="white" stroke-width="0.2"/', i += "</svg>", i += "</a>", i += '<div class="chaty-widget-i-title">', i += "<p>Whatsapp</p>", i += "</div>", i += "</div>"),
+                    "whatsapp" == t && (i += '<div class="chaty-widget-i chaty-main-widget '+a.is_mobile+' '+a.is_desktop+' " data-title="' + a.value + '">', i += '<a target="'+currentTarget+ '" data-mobile-target="'+mobileTarget+'" data-desktop-target="'+desktopTarget+'"  rel="noopener" href="' + a.value + '" >', i += '<svg class="ico_d" width="39" height="39" viewBox="0 0 39 39" fill="none" xmlns="http://www.w3.org/2000/svg">', i += '<circle class="color-element" cx="19.5" cy="19.5" r="19.5" fill="#49E670"/>', i += '<path d="M12.9821 10.1115C12.7029 10.7767 11.5862 11.442 10.7486 11.575C10.1902 11.7081 9.35269 11.8411 6.84003 10.7767C3.48981 9.44628 1.39593 6.25317 1.25634 6.12012C1.11674 5.85403 2.13001e-06 4.39053 2.13001e-06 2.92702C2.13001e-06 1.46351 0.83755 0.665231 1.11673 0.399139C1.39592 0.133046 1.8147 1.01506e-06 2.23348 1.01506e-06C2.37307 1.01506e-06 2.51267 1.01506e-06 2.65226 1.01506e-06C2.93144 1.01506e-06 3.21063 -2.02219e-06 3.35022 0.532183C3.62941 1.19741 4.32736 2.66092 4.32736 2.79397C4.46696 2.92702 4.46696 3.19311 4.32736 3.32616C4.18777 3.59225 4.18777 3.59224 3.90858 3.85834C3.76899 3.99138 3.6294 4.12443 3.48981 4.39052C3.35022 4.52357 3.21063 4.78966 3.35022 5.05576C3.48981 5.32185 4.18777 6.38622 5.16491 7.18449C6.42125 8.24886 7.39839 8.51496 7.81717 8.78105C8.09636 8.91409 8.37554 8.9141 8.65472 8.648C8.93391 8.38191 9.21309 7.98277 9.49228 7.58363C9.77146 7.31754 10.0507 7.1845 10.3298 7.31754C10.609 7.45059 12.2841 8.11582 12.5633 8.38191C12.8425 8.51496 13.1217 8.648 13.1217 8.78105C13.1217 8.78105 13.1217 9.44628 12.9821 10.1115Z" transform="translate(12.9597 12.9597)" fill="#FAFAFA"/>                           <path d="M0.196998 23.295L0.131434 23.4862L0.323216 23.4223L5.52771 21.6875C7.4273 22.8471 9.47325 23.4274 11.6637 23.4274C18.134 23.4274 23.4274 18.134 23.4274 11.6637C23.4274 5.19344 18.134 -0.1 11.6637 -0.1C5.19344 -0.1 -0.1 5.19344 -0.1 11.6637C-0.1 13.9996 0.624492 16.3352 1.93021 18.2398L0.196998 23.295ZM5.87658 19.8847L5.84025 19.8665L5.80154 19.8788L2.78138 20.8398L3.73978 17.9646L3.75932 17.906L3.71562 17.8623L3.43104 17.5777C2.27704 15.8437 1.55796 13.8245 1.55796 11.6637C1.55796 6.03288 6.03288 1.55796 11.6637 1.55796C17.2945 1.55796 21.7695 6.03288 21.7695 11.6637C21.7695 17.2945 17.2945 21.7695 11.6637 21.7695C9.64222 21.7695 7.76778 21.1921 6.18227 20.039L6.17557 20.0342L6.16817 20.0305L5.87658 19.8847Z" transform="translate(7.7758 7.77582)" fill="white" stroke="white" stroke-width="0.2"/', i += "</svg>", i += "</a>", i += '<div class="chaty-widget-i-title">', i += "<p>Whatsapp</p>", i += "</div>", i += "</div>"),
                     "line" == t && (i += '<div class="chaty-widget-i chaty-main-widget '+a.is_mobile+' '+a.is_desktop+' " data-title="' + a.value + ' "target="'+currentTarget+ '" data-mobile-target="'+mobileTarget+'" data-desktop-target="'+desktopTarget+'" >', i += '<a rel="noopener" href="' + a.value + ' "target="'+currentTarget+ '" data-mobile-target="'+mobileTarget+'" data-desktop-target="'+desktopTarget+'" >', i += '<svg class="ico_d" width="39" height="39" viewBox="0 0 39 39" fill="none" xmlns="http://www.w3.org/2000/svg">', i += '<circle class="color-element" cx="19.5" cy="19.5" r="19.5" fill="#38B900"></circle>', i += '<path d="M24 9.36561C24 4.19474 18.6178 0 12 0C5.38215 0 0 4.19474 0 9.36561C0 13.9825 4.25629 17.8606 10.0229 18.5993C10.4073 18.6785 10.9565 18.8368 11.0664 19.1797C11.1762 19.4699 11.1487 19.9184 11.0938 20.235C11.0938 20.235 10.9565 21.0528 10.9291 21.2111C10.8741 21.5013 10.6819 22.3456 11.9725 21.8443C13.2632 21.3167 18.8924 17.9398 21.3913 15.1433C23.1487 13.2702 24 11.4234 24 9.36561Z" transform="translate(7 10)" fill="white"></path>     <path d="M1.0984 0H0.24714C0.10984 0 -2.09503e-07 0.105528 -2.09503e-07 0.211056V5.22364C-2.09503e-07 5.35555 0.10984 5.43469 0.24714 5.43469H1.0984C1.2357 5.43469 1.34554 5.32917 1.34554 5.22364V0.211056C1.34554 0.105528 1.2357 0 1.0984 0Z" transform="translate(15.4577 16.8593)" fill="#38B900" class="color-element"></path>       <path d="M4.66819 0H3.81693C3.67963 0 3.56979 0.105528 3.56979 0.211056V3.19222L1.18078 0.0791458C1.18078 0.0791458 1.18078 0.0527642 1.15332 0.0527642C1.15332 0.0527642 1.15332 0.0527641 1.12586 0.0263821C1.12586 0.0263821 1.12586 0.0263821 1.0984 0.0263821H0.247139C0.10984 0.0263821 4.19006e-07 0.13191 4.19006e-07 0.237438V5.25002C4.19006e-07 5.38193 0.10984 5.46108 0.247139 5.46108H1.0984C1.2357 5.46108 1.34554 5.35555 1.34554 5.25002V2.26885L3.73455 5.38193C3.76201 5.40831 3.76201 5.43469 3.78947 5.43469C3.78947 5.43469 3.78947 5.43469 3.81693 5.43469C3.81693 5.43469 3.81693 5.43469 3.84439 5.43469C3.87185 5.43469 3.87185 5.43469 3.89931 5.43469H4.75057C4.88787 5.43469 4.99771 5.32917 4.99771 5.22364V0.211056C4.91533 0.105528 4.80549 0 4.66819 0Z" transform="translate(17.6819 16.8593)" fill="#38B900" class="color-element"></path>        <path d="M3.62471 4.22112H1.34554V0.237438C1.34554 0.105528 1.2357 0 1.0984 0H0.24714C0.10984 0 -5.23757e-08 0.105528 -5.23757e-08 0.237438V5.25002C-5.23757e-08 5.30278 0.0274599 5.35555 0.0549198 5.40831C0.10984 5.43469 0.16476 5.46108 0.21968 5.46108H3.56979C3.70709 5.46108 3.78947 5.35555 3.78947 5.22364V4.4058C3.87185 4.32665 3.76201 4.22112 3.62471 4.22112Z" transform="translate(10.8993 16.8593)" fill="#38B900" class="color-element"></path>        <path d="M3.56979 1.29272C3.70709 1.29272 3.78947 1.18719 3.78947 1.05528V0.237438C3.78947 0.105528 3.67963 -1.00639e-07 3.56979 -1.00639e-07H0.219679C0.164759 -1.00639e-07 0.10984 0.0263821 0.0549199 0.0527641C0.02746 0.105528 -2.09503e-07 0.158292 -2.09503e-07 0.211056V5.22364C-2.09503e-07 5.2764 0.02746 5.32917 0.0549199 5.38193C0.10984 5.40831 0.164759 5.43469 0.219679 5.43469H3.56979C3.70709 5.43469 3.78947 5.32917 3.78947 5.19726V4.37941C3.78947 4.2475 3.67963 4.14198 3.56979 4.14198H1.29062V3.29775H3.56979C3.70709 3.29775 3.78947 3.19222 3.78947 3.06031V2.24247C3.78947 2.11056 3.67963 2.00503 3.56979 2.00503H1.29062V1.16081H3.56979V1.29272Z" transform="translate(23.421 16.8329)" fill="#38B900" class="color-element"></path>', i += "</svg>", i += "</a>", i += '<div class="chaty-widget-i-title">', i += "<p>Line</p>", i += "</div>", i += "</div>"),
                     "wechat" == t && (i += '<div class="chaty-widget-i chaty-main-widget '+a.is_mobile+' '+a.is_desktop+' " data-title="' + a.value + ' "target="'+currentTarget+ '" data-mobile-target="'+mobileTarget+'" data-desktop-target="'+desktopTarget+'" >', i += '<svg class="ico_d" width="39" height="39" viewBox="0 0 39 39" fill="none" xmlns="http://www.w3.org/2000/svg">', i += '<circle class="color-element" cx="19.5" cy="19.5" r="19.5" fill="#45DC00"></circle>', i += '<path d="M17.3707 6.90938C15.0508 7.03077 13.0281 7.71242 11.3888 9.26248C9.73039 10.8312 8.97307 12.7455 9.18397 15.1172C8.27327 15.0052 7.44884 14.8838 6.61482 14.8184C6.32723 14.7904 5.99171 14.8278 5.74246 14.9585C4.93721 15.4067 4.16071 15.9016 3.24042 16.4619C3.41298 15.7242 3.51843 15.0705 3.71015 14.4449C3.85395 13.9874 3.78685 13.7353 3.35546 13.4364C0.584998 11.5222 -0.594125 8.65553 0.287821 5.69547C1.10266 2.95952 3.09663 1.30674 5.80957 0.447674C9.50991 -0.728879 13.68 0.475687 15.9232 3.33303C16.738 4.36952 17.2365 5.53673 17.3707 6.90938ZM6.69152 5.98494C6.71069 5.44336 6.23137 4.95779 5.65619 4.93912C5.07142 4.92044 4.5921 5.35932 4.57293 5.91958C4.55375 6.48918 5.00431 6.94673 5.58908 6.95607C6.18344 6.97474 6.67234 6.53587 6.69152 5.98494ZM12.2612 4.93912C11.686 4.94846 11.2067 5.42468 11.2163 5.96627C11.2259 6.52653 11.7052 6.9654 12.29 6.9654C12.8843 6.95607 13.3253 6.51719 13.3253 5.93825C13.3157 5.37799 12.846 4.92978 12.2612 4.93912Z" transform="translate(7 9)" fill="white"></path><path d="M12.48 13.2605C11.7418 12.943 11.0708 12.4668 10.3518 12.3921C9.63283 12.3174 8.88509 12.7189 8.13735 12.7936C5.8558 13.0177 3.8139 12.4014 2.13629 10.8887C-1.06556 8.00334 -0.605416 3.57726 3.09492 1.21482C6.38305 -0.886168 11.2146 -0.185839 13.5345 2.72753C15.5572 5.26739 15.3175 8.64764 12.8538 10.786C12.1349 11.4023 11.876 11.9158 12.3362 12.7282C12.4225 12.8776 12.432 13.0737 12.48 13.2605ZM4.11108 5.3701C4.58081 5.3701 4.96426 5.01527 4.98344 4.56706C5.00261 4.09084 4.60957 3.68932 4.12066 3.68932C3.63176 3.68932 3.22913 4.09084 3.2483 4.55772C3.26748 5.00593 3.65093 5.3701 4.11108 5.3701ZM9.5082 3.68932C9.05764 3.68932 8.6646 4.04415 8.64543 4.49236C8.62626 4.96858 9.00971 5.36077 9.48903 5.36077C9.95876 5.36077 10.3326 5.01527 10.3422 4.55772C10.371 4.09084 9.98752 3.68932 9.5082 3.68932Z" transform="translate(17.1057 16.7395)" fill="white"></path>', i += "</svg>", i += '<div class="chaty-widget-i-title">', i += "<p>WeChat: " + e.object_settings.social.wechat + "</p>", i += "</div>", 1 === Object.keys(e.object_settings.social).length && (i += '<div class="snap-wee-title">', i += "<p>WeChat: " + a.value + "</p>", i += "</div>"), i += "</div>")
                 }), i
@@ -134,15 +142,23 @@
 
                     }
                     t("body").append(g)
-                }(e, token), t("body").append('<style>body.hide-cht-widget .chaty-widget.one_widget .chaty-widget-i:not(.no-tooltip):before{display:none} .widget-img{display: flex;align-items: center;height: 100%;overflow: hidden;\n    border-radius: 100%;}.get {opacity: 0;}\n.chaty-widget-show .get {opacity: 1;}\n.none-widget-show .get {opacity: 0;}\n.get a {\n    color: #222 !important;\n    text-decoration: none !important;\n}\n\nbody .one_widget .bofore_del:before {\n    opacity: 0 !important;\n    display: none;\n)\n}\n\n\n.one_widget .chaty-widget-i.i-trigger-open:before {\n    display: none;\n}\n\n.one_widget.chaty-widget .chaty-widget-i {\n}\n.one_widget.chaty-widget:not(.chaty-widget-is-right) .chaty-widget-i:not(.no-tooltip) .chaty-widget-i-title{font-size:17px;left:-3px;top:50%;white-space:nowrap;padding:5px 15px;line-height:21px;color:#333;background-color:#fff;box-shadow:0 1.93465px 7.73859px rgba(0,0,0,0.15);border-radius:10px;}.chaty-widget.one_widget .chaty-widget-i:not(.no-tooltip) .chaty-widget-i-title, .chaty-widget.one_widget .chaty-widget-i:not(.no-tooltip):before {\n    opacity: 1!important;\n}.snap-wee-title{z-index: 20;opacity: 0;padding: 10px 10px 9px 12px !important;\n    font-size: 17px;\n    transform: translate(calc(-100% - 14px), -50%);\n    left: -3px;\n    top: 50%;\n    white-space: nowrap;\n    line-height: 21px;\n    color: #333;\n    background-color: #fff;\n    box-shadow: 0 1.93465px 7.73859px rgba(0,0,0,0.15);\n    border-radius: 10px;\n    position: absolute;}\n@media (min-width: 1024px) {.chaty-widget-i:hover .snap-wee-title{opacity: 1;}}\n.chaty-widget-i.hover .snap-wee-title{opacity: 1;}\n.snap-wee-title:before{content: "";right: -9px;position:absolute;top: 50%;transform: translateY(-50%);height: 0;width: 0;z-index: 11;border-width: 5px 0 5px 10px;border-style: solid;border-color: transparent transparent transparent #fff;}.snap-wee-title p{color: #222;\n    text-decoration: none;\n    margin: 0;\n    padding: 0;}.chaty-widget-i .chaty-widget-i-title p {\n    color: #222 !important;\n    text-decoration: none !important;\n    margin: 0 !important;\n    padding: 0 !important\n}\n\n.chaty-widget-i .i-trigger a {\n    color: #222 !important;\n    text-decoration: none !important;\n}\n\n* {\n    -webkit-tap-highlight-color: transparent !important;\n}\n\n.i-trigger-open svg, .i-trigger-close svg {\n    transition: all 0.5s\n}\n\n.chaty-widget-show .i-trigger-open svg, .chaty-widget-show .i-trigger-close svg {\n    transform: rotate(180deg)\n}\n\n.none-widget-show .i-trigger-ope {\n    -webkit-animation: fadein 1.5s;\n    -moz-animation: fadein 1.5s;\n    -ms-animation: fadein 1.5s;\n    -o-animation: fadein 1.5s; /* animation: fadein 2s; */\n}\n\n.chaty-widget-show .i-trigger-cloe {\n    -webkit-animation: fadein 1.5s;\n    -moz-animation: fadein 1.5s;\n    -ms-animation: fadein 1.5s;\n    -o-animation: fadein 1.5s; /* animation: fadein 2s; */\n}\n\n.chaty-widget .i-trigger-open.chaty-widget-i:not(.no-tooltip) .chaty-widget-i-title {\n    transform: translate(calc(-100% - 12px), -50%);\n}\n\n.chaty-widget-is-right.chaty-widget .i-trigger-open.chaty-widget-i:not(.no-tooltip) .chaty-widget-i-title {\n    right: 0;\n    left: auto;\n    transform: translate(calc(100% + 12px), -50%);\n}\n\n.chaty-widget-is-right.chaty-widget .chaty-widget-i:not(.no-tooltip) .chaty-widget-i-title {\n    right: 0;\n    left: auto;\n    transform: translate(calc(100% + 13px), -50%);\n}\n\n\n.chaty-widget-is-right.chaty-widget.one_widget .chaty-widget-i:not(.no-tooltip):before {\n    left: auto;\n    right: -18px;\n}\n\n.chaty-widget.one_widget .chaty-widget-i:not(.no-tooltip):before {\n    left: -18px;\n}\n\n.one_widget .i-trigger-open .chaty-widget-i-title {\n    padding: 10px 10px 9px 12px !important;\n}\n.one_widget .i-trigger-open.hidetooltip .chaty-widget-i-title {\n    display: none;\n}\n.one_widget .i-trigger-open.hidetooltip .chaty-widget-i:before {\n    display: none;\n}\n\n.chaty-widget .chaty-widget-i.facebook.before:not(.no-tooltip):hover .chaty-widget-i-title, .chaty-widget .chaty-widget-i.before.facebook:not(.no-tooltip):hover:before {\n    opacity: 1;\n    pointer-events: auto\n}\n\n.chaty-widget .chaty-widget-i:not(.no-tooltip) .chaty-widget-i-title, .chaty-widget .chaty-widget-i:not(.no-tooltip).before:before {\n    opacity: 1;\n}\n\n.one_widget .chaty-widget-i svg {\n    position: relative;\n}\n\nbody .chaty-widget-i-title.true {\n    opacity: 1 !important;\n}\n\n.chaty-widget .i-trigger-open:not(.no-tooltip):before {\n    opacity: 1 !important\n}\n\n.chaty-widget .chaty-widget-i.facebook.active:not(.no-tooltip) .chaty-widget-i-title, .chaty-widget .chaty-widget-i.facebook:not(.no-tooltip):hover:before {\n    pointer-events: initial;\n}\n\n.chaty-widget .facebook_header {\n    background-color: #1E88E5;\n    height: 34px;\n    border-top-left-radius: 5px;\n    border-top-right-radius: 5px;\n    padding-left: 9px;display: flex;\n    align-items: center;\n    justify-content: space-between;\n}\n\n.facebook .chaty-widget-i-title {\n    padding: 0 !important\n}\n\nbody .chaty-widget-i .facebook_header p {font-family: Lato, Helvetica, Arial, sans-serif;\n    font-size: 13px;\n    color: #fff !important;\n    position: relative;\n}\n\n.facebook_header svg, .facebook_header p {\n    display: inline-block;\n    vertical-align: bottom;\n    margin: 0;\n}\n\n.chaty-widget .chaty-widget-i .facebook_header svg {\n    height: 30px !important;\n    width: 30px !important;\n}\n\n.chaty-widget {\n    display: none !important;\n}\n\n@media screen and (max-width: 800px) {\n    .i-trigger-close .chaty-widget-i-title {\n        display: none;\n    }\n}\n\n@media screen and (max-width: 480px) {\n    .mobile_none {\n        display: none\n    }\n\n    .chaty-widget.mobile_active {\n        display: block !important;\n    }\n}\n\n@media screen and (min-width: 480px) {\n    .chaty-widget.desktop_active {\n        display: block !important;\n    }\n}\n\n.chaty-widget {\n    position: fixed;\n    z-index: 9999\n}\n\n.chaty-widget .chaty-widget-is {\n    display: flex;\n    flex-wrap: wrap;\n    overflow: hidden;\n    height: 0;\n    position: absolute;\n    pointer-events: none;\n    left: 0;\n    right: auto;\n    bottom: 65px;\n    opacity: 0;\n}\n\n#transition_disabled {\n    -webkit-animation: none !important;\n    -moz-animation: none !important;\n    -ms-animation: none !important;\n    -o-animation: none !important;\n    -webkit-animation: none !important\n}\n\n@keyframes fadeout {\n    from {\n        opacity: 1\n    }\n    to {\n        opacity: 0\n    }\n}\n\n@-moz-keyframes fadeout {\n    from {\n        opacity: 1\n    }\n    to {\n        opacity: 0\n    }\n}\n\n@-webkit-keyframes fadeout {\n    from {\n        opacity: 1\n    }\n    to {\n        opacity: 0\n    }\n}\n\n@-o-keyframes fadeout {\n    from {\n        opacity: 1\n    }\n    to {\n        opacity: 0\n    }\n}\n\n.chaty-widget .chaty-widget-is .chaty-widget-i {\n}\n\n.chaty-widget .i-trigger {\n    position: relative;\n}\n\n.chaty-widget .i-trigger .i-trigger-open, .chaty-widget .i-trigger .i-trigger-close {\n    transition: all 0.2s;\n}\n\n.chaty-widget .i-trigger .i-trigger-close {\n    position: absolute;\n    bottom: -4px;\n    left: 0;\n    right: 0;\n    z-index: 2\n}\n\n.chaty-widget .i-trigger .i-trigger-open {\n    opacity: 1;\n    pointer-events: auto\n}\n\n.chaty-widget .i-trigger .i-trigger-close {\n    opacity: 0;\n    pointer-events: none\n}\n\n.chaty-widget:not(.chaty-widget-show) .chaty-widget-is {\n}\n\n.chaty-widget.chaty-widget-show .i-trigger .i-trigger-open {\n    opacity: 0;\n    pointer-events: none\n}\n\n.chaty-widget.chaty-widget-show .i-trigger .i-trigger-close {\nbox-shadow: none;opacity: 1;\n    pointer-events: auto\n}\n\n.chaty-widget.chaty-widget-show .chaty-widget-is {\n    pointer-events: auto;\n    overflow: visible;\n    opacity: 1;\n    visibility: visible;\n}\n\n@keyframes fadein {\n    from {\n        opacity: 0\n    }\n    to {\n        opacity: 1\n    }\n}\n\n@-moz-keyframes fadein {\n    from {\n        opacity: 0\n    }\n    to {\n        opacity: 1\n    }\n}\n\n@-webkit-keyframes fadein {\n    from {\n        opacity: 0\n    }\n    to {\n        opacity: 1\n    }\n}\n\n@-ms-keyframes fadein {\n    from {\n        opacity: 0\n    }\n    to {\n        opacity: 1\n    }\n}\n\n@-o-keyframes fadein {\n    from {\n        opacity: 0\n    }\n    to {\n        opacity: 1\n    }\n}\n\n.chaty-widget.chaty-widget-show .chaty-widget-is .chaty-widget-i {\n    opacity: 1;\n    overflow: visible\n}\n.chaty-widget .chaty-widget-i .chaty-widget-i{margin:0;}.chaty-widget .chaty-widget-i {\n    border-radius: 50%;\n    vertical-align: top;\n    width: 54px;height: 54px;\n    font-size: 0;\n    position: relative;\n    box-shadow: 0px 3px 6px rgba(0, 0, 0, 0.25);\n    margin: 4px\n}\n\n.chaty-widget .chaty-widget-i svg {\n    cursor: pointer;\n    width: 100%;\n    height: 100%;display:block;\n    position: relative;\n}\n\nbody .i-trigger-open .chaty-widget-i-title {\n    padding: 5px 16px 5px 17px !important;\n}\n\n.chaty-widget:not(.chaty-widget-is-right) .i-trigger-open:before {\n    left: -13px !important\n}\n\n.chaty-widget:not(.chaty-widget-is-right) .i-trigger-open:before {\n}\n\n.one_widget.chaty-widget.chaty-widget-is-right .i-trigger-open:before {\n    right: -12px !important\n}\n\nbody .one_widget .i-trigger-open .chaty-widget-i-title.face_title {\n    padding: 0 !important\n}\n\n.one_widget.chaty-widget .chaty-widget-i:not(.no-tooltip) .chaty-widget-i-title {\n    transform: translate(calc(-100% - 14px), -50%);\n}\n\n.chaty-widget .chaty-widget-i:not(.no-tooltip) .chaty-widget-i-title, .chaty-widget .chaty-widget-i:not(.no-tooltip):before {\n    content: none;\n    position: absolute;\n    opacity: 0;\n    pointer-events: none;\n    z-index: 10\n}\n\n.chaty-widget .chaty-widget-i:not(.no-tooltip):before {\n    content: "";\n    left: -14px;\n    top: 50%;\n    transform: translateY(-50%);\n    height: 0;\n    width: 0;\n    z-index: 11;\n    border-width: 5px 0 5px 10px;\n    border-style: solid;\n    border-color: transparent transparent transparent #fff\n}\n\n.chaty-widget .chaty-widget-i:not(.no-tooltip) .chaty-widget-i-title {\n    text-align: center;\n    font-size: 17px;\n    left: 0;\n    top: 50%;\n    transform: translate(calc(-100% - 13px), -50%);\n    white-space: nowrap;\n    padding: 5px 15px;\n    line-height: 21px;\n    color: #333;\n    background-color: #fff;\n    box-shadow: 0 1.93465px 7.73859px rgba(0, 0, 0, 0.15);\n    border-radius: 10px\n}\n\n.chaty-widget .chaty-widget-i:not(.no-tooltip):hover .chaty-widget-i-title, .chaty-widget .chaty-widget-i:not(.no-tooltip):hover:before {\n    opacity: 1;\n    pointer-events: auto\n}\n\n.chaty-widget .chaty-widget-i.facebook:not(.no-tooltip):hover .chaty-widget-i-title, .chaty-widget .chaty-widget-i.facebook:not(.no-tooltip):hover:before {\n    opacity: 0;\n    pointer-events: auto\n}\n\n.chaty-widget .chaty-widget-i .color-element {\n    transition: all .2s\n}\n\n.chaty-widget:not(.chaty-widget-is-right) .chaty-widget-is {\n    position: absolute;\n    right: 0;\n    left: auto;\n    bottom: 65px;\n    justify-content: flex-end\n}\n\n.chaty-widget.chaty-widget-is-right .i-trigger-open.chaty-widget-i:before {\n    right: -13px;\n    left: auto;\n    border-width: 5px 10px 5px 0;\n    border-color: transparent #fff transparent transparent\n}\n\n.chaty-widget.chaty-widget-is-right .chaty-widget-i:before {\n    right: -14px;\n    left: auto;\n    border-width: 5px 10px 5px 0;\n    border-color: transparent #fff transparent transparent\n}\n\n.chaty-widget.chaty-widget-is-right .chaty-widget-i.facebook.active .chaty-widget-i-title {\n    position: fixed;\n    transform: initial !important;\n    right: auto;\n    top: calc(100% - 484px);\n}\n\n.chaty-widget .chaty-widget-i.facebook.active .chaty-widget-i-title {min-width:250px;padding:0;\n    position: fixed;\n    transform: initial;\n    right: 29px;\n    left: auto;\n    top: calc(100% - 484px);\n}\n\n.one_widget.chaty-widget.chaty-widget-is-right .chaty-widget-i .chaty-widget-i-title {\n    right: 0;\n    left: auto;\n    transform: translate(calc(100% + 17px), -50%) !important\n}</style>')), function () {
+                }(e, token), t("body").append('<style></style>')), function () {
                     var n = t(".chaty-widget"), o = e.object_settings.widget_size ? e.object_settings.widget_size : 54, s = +e.object_settings.widget_size + 8;
 
                     function c() {
                         var t = n.position().top, e = n.find(".chaty-widget-is .chaty-widget-i").length;
-                        if (e * s > t) {
-                            var i = Math.round(Math.sqrt(e)), a = Math.ceil(Math.sqrt(e));
-                            n.find(".chaty-widget-is").css({height: a * s, width: i * s}), r(a)
-                        } else r()
+                        if(jQuery("body").hasClass("chaty-in-desktop")) {
+                            e = n.find(".chaty-widget-is .chaty-widget-i.is-in-desktop").length;
+                        } else {
+                            e = n.find(".chaty-widget-is .chaty-widget-i.is-in-mobile").length;
+                        }
+                        // if (e * s > (jQuery(window).height() - (chaty_settings.object_settings.widget_size+8))) {
+                        //     var i = Math.round(Math.sqrt(e)), a = Math.ceil(Math.sqrt(e));
+                        //     n.find(".chaty-widget-is").css({height: a * s, width: i * s}), r(a);
+                        //     n.find(".chaty-widget-is").height(e*(parseInt(s)+8));
+                        //     n.find(".chaty-widget-is").width(parseInt(s)+8);
+                        // } else
+                        r()
                     }
 
                     function l() {
@@ -152,14 +168,16 @@
                     function r(t) {
                         var e;
                         if(jQuery("body").hasClass("chaty-in-desktop")) {
-                            e = t || n.find(".chaty-widget-is .chaty-widget-i.is-in-desktop").length;
+                            e = n.find(".chaty-widget-is .chaty-widget-i.is-in-desktop").length;
                         } else {
-                            e = t || n.find(".chaty-widget-is .chaty-widget-i.is-in-mobile").length;
+                            e = n.find(".chaty-widget-is .chaty-widget-i.is-in-mobile").length;
                         }
                         n.find(".chaty-widget-i").css({
                             height: o + "px",
                             width: o + "px"
-                        }), n.find(".chaty-widget-is").css({top: "-" + 100 * e + "%"})
+                        }), n.find(".chaty-widget-is").css({top: "-" + 100 * e + "%"});
+                        jQuery(".chaty-widget-is").height(e*(parseInt(o)+8));
+                        jQuery(".chaty-widget-is").width(parseInt(o)+8);
                     }
 
                     l(), c(), jQuery(window).resize(function () {
@@ -220,7 +238,7 @@
                     } else {
                         jQuery(".chaty-widget").removeClass("hide-widget").addClass("desktop_active").addClass("mobile_active");;
                         if(activeWidget == 1) {
-                            jQuery(".chaty-close-settings").hide();
+                            jQuery(".i-trigger .chaty-widget-i").hide();
                             if(jQuery("body").hasClass("chaty-in-desktop")) {
                                 htmlToAdd = jQuery(".chaty-widget-is .chaty-widget-i.is-in-desktop:first").clone();
                                 jQuery(".i-trigger").html(htmlToAdd);
@@ -233,7 +251,7 @@
                         } else {
                             jQuery(".chaty-widget").removeClass("one_widget");
                             jQuery(".i-trigger .chaty-main-widget").remove();
-                            jQuery(".chaty-close-settings").show();
+                            jQuery(".i-trigger .chaty-widget-i").show();
                         }
                     }
 
@@ -252,6 +270,113 @@
                         });
                         jQuery("body").append("<style>.chaty-widget-is{top:0!important;}</style>");
                     }
+
+                    var widget_status = get_chaty_cookie("cta_widget_status");
+                    if(widget_status == "yes") {
+                        jQuery(".chaty-widget").removeClass("hide-widget");
+                        show_chaty_widget();
+                    } else {
+                        /* set animation */
+                        if (chaty_settings.object_settings.time_trigger == "no" && chaty_settings.object_settings.exit_intent == "no" && chaty_settings.object_settings.on_page_scroll == "no") {
+                            jQuery(".chaty-widget").removeClass("hide-widget");
+                            if(chaty_settings.object_settings.display_state == "open" && chaty_settings.object_settings.has_close_button == "no") {
+                                chaty_settings.object_settings.has_close_button = "no";
+                            } else {
+                                chaty_settings.object_settings.display_state = "hover";
+                                chaty_settings.object_settings.has_close_button = "yes";
+                            }
+                            show_chaty_widget();
+                        } else {
+                            jQuery(".chaty-widget").addClass("hide-widget");
+                            if (chaty_settings.object_settings.time_trigger == "yes") {
+                                setTimeout(function () {
+                                    if (!isWidgetEnabled) {
+                                        jQuery(".chaty-widget").removeClass("hide-widget");
+                                        show_chaty_widget();
+                                    }
+                                }, parseInt(chaty_settings.object_settings.trigger_time) * 1000);
+                            }
+                            if (chaty_settings.object_settings.exit_intent == "yes") {
+                                function addEvent(obj, evt, fn) {
+                                    if (obj.addEventListener) {
+                                        obj.addEventListener(evt, fn, false);
+                                    }
+                                    else if (obj.attachEvent) {
+                                        obj.attachEvent("on" + evt, fn);
+                                    }
+                                }
+
+                                addEvent(document, 'mouseout', function(evt) {
+                                    if (evt.toElement == null && evt.relatedTarget == null ) {
+                                        var widget_status = get_chaty_cookie("cta_exit_intent_shown");
+                                        if (widget_status == null) {
+                                            set_chaty_cookie("cta_exit_intent_shown","yes",1);
+                                            isWidgetEnabled = true;
+                                            jQuery(".chaty-widget").removeClass("hide-widget");
+                                            jQuery(".chaty-widget").addClass("chaty-animation-widget");
+                                            jQuery(".chaty-animation-widget").append("<div class='chaty-nav'></div>");
+                                            if(chaty_settings.object_settings.display_state == "open" && chaty_settings.object_settings.has_close_button == "no") {
+                                                chaty_settings.object_settings.has_close_button = "no";
+                                            } else {
+                                                chaty_settings.object_settings.display_state = "open";
+                                                chaty_settings.object_settings.has_close_button = "yes";
+                                            }
+                                            show_chaty_widget();
+                                            if (chaty_settings.object_settings.position == "left") {
+                                                jQuery(".chaty-widget").addClass("left-position");
+                                            } else if (chaty_settings.object_settings.position == "right") {
+                                                jQuery(".chaty-widget").addClass("right-position");
+                                            } else if (chaty_settings.object_settings.position == "custom") {
+                                                if (e.object_settings.pos_side == "left") {
+                                                    jQuery(".chaty-widget").addClass("left-position");
+                                                } else {
+                                                    jQuery(".chaty-widget").addClass("right-position");
+                                                }
+                                            }
+                                            removeAnimation();
+                                            setTimeout(function () {
+                                                jQuery(".chaty-animation-widget").addClass("active");
+                                            }, 100);
+                                            setTimeout(function () {
+                                                jQuery(".chaty-nav").remove();
+                                            }, 2500);
+                                        }
+                                    }
+                                });
+                            }
+                            if (chaty_settings.object_settings.on_page_scroll == "yes") {
+                                if (parseInt(chaty_settings.object_settings.page_scroll) > 0) {
+                                    jQuery(window).scroll(function () {
+                                        if (!isWidgetEnabled) {
+                                            var scrollHeight = jQuery(document).height() - jQuery(window).height();
+                                            var scrollPos = jQuery(window).scrollTop();
+                                            if (scrollPos != 0) {
+                                                if (((scrollPos / scrollHeight) * 100) >= parseInt(chaty_settings.object_settings.page_scroll)) {
+                                                    jQuery(".chaty-widget").removeClass("hide-widget");
+                                                    show_chaty_widget();
+                                                }
+                                            }
+                                        }
+                                    });
+                                }
+                            }
+                        }
+                    }
+                    jQuery(".chaty-widget.one_widget, .i-trigger, .chaty-widget-i").mouseenter(function () {
+                        set_cta_status();
+                        removeAnimation();
+                        if(jQuery(".chaty-widget").hasClass("one_widget")) {
+                            jQuery(".chaty-widget-i-title").remove();
+                            jQuery(".chaty-widget").addClass("hide-cta-arrow");
+                        }
+                    });
+                    if(jQuery(".chaty-widget").hasClass("one_widget")) {
+                        if(get_chaty_cookie("display_cta") == "none") {
+                            set_cta_status();
+                            jQuery(".chaty-widget-i-title").remove();
+                            jQuery(".chaty-widget").addClass("hide-cta-arrow");
+                        }
+                    }
                 }(), t(document).ready(function () {
                     (1 !== Object.keys(e.object_settings.social).length || !e.object_settings.social.snapchat && !e.object_settings.social.wechat || e.object_settings.cta || (t(".chaty-widget-i-title").detach(), t(".chaty-widget-i").addClass("bofore_del")), t(".chaty-widget-i-title").hasClass("one_go")) && (t(".chaty-widget-i-title p").text(t(".chaty-widget-i-title.one_go").html()), "none" == i("display_cta") && (t(".chaty-widget-i-title").hasClass("face_title") ? (t(".facebook_two_mess").detach(), t(".chaty-widget-i").addClass("bofore_del")) : (t(".chaty-widget-i-title").detach(), t(".chaty-widget-i").addClass("bofore_del"))));
                     window.matchMedia("only screen and (max-width: 760px)").matches && t(".i-trigger-open").addClass("active_clos");
@@ -261,49 +386,119 @@
                         }
                     });
                 });
-                jQuery.ajax({
-                    url: chaty_settings.object_settings.ajax_url,
-                    data: "action=chaty_check_for_mobile&time="+Math.random(),
-                    type: "post",
-                    success: function(response) {
-                        jQuery("body").removeClass("chaty-in-desktop").removeClass("chaty-in-mobile");
-                        if(response == "yes") {
-                            jQuery("body").addClass("chaty-in-mobile");
-                        } else {
-                            jQuery("body").addClass("chaty-in-desktop");
+            });
+            function set_cta_status() {
+                var n = new Date;
+                setInterval(function () {
+                    n.setTime(n.getTime() + 1e3), document.cookie = "display_cta=none; expires=" + n.toGMTString() + "; path=/"
+                }, 500);
+            }
+
+            function set_chaty_cookie(name,value,days) {
+                var expires = "";
+                if (days) {
+                    var date = new Date();
+                    date.setTime(date.getTime() + (days * 24 * 60 * 60 * 1000));
+                    expires = "; expires=" + date.toUTCString();
+                }
+                document.cookie = name + "=" + (value || "") + expires + "; path=/";
+            }
+            function get_chaty_cookie(name) {
+                var nameEQ = name + "=";
+                var ca = document.cookie.split(';');
+                for(var i=0;i < ca.length;i++) {
+                    var c = ca[i];
+                    while (c.charAt(0)==' ') c = c.substring(1,c.length);
+                    if (c.indexOf(nameEQ) == 0) return c.substring(nameEQ.length,c.length);
+                }
+                return null;
+            }
+            function show_chaty_widget() {
+                set_chaty_cookie("cta_widget_status", "yes", 1);
+                isWidgetEnabled = 1;
+                var activeWidget = 0;
+                if(jQuery("body").hasClass("chaty-in-desktop")) {
+                    activeWidget = jQuery(".chaty-widget-is .chaty-widget-i.is-in-desktop").length;
+                } else {
+                    activeWidget = jQuery(".chaty-widget-is .chaty-widget-i.is-in-mobile").length;
+                }
+                var chatyAnimation = get_chaty_cookie("chaty-animation");
+                if(chatyAnimation != null) {
+                    chaty_settings.object_settings.animation_class = "";
+                }
+                if(chaty_settings.object_settings.animation_class != "") {
+                    if(chaty_settings.object_settings.animation_class != "sheen") {
+                        if (activeWidget > 1) {
+                            jQuery(".i-trigger .chaty-widget-i svg, .i-trigger .chaty-widget-i .widget-img").removeClass("chaty-animation-" + chaty_settings.object_settings.animation_class).removeClass("start-now");
+                            setTimeout(function () {
+                                jQuery(".i-trigger .chaty-widget-i svg, .i-trigger .chaty-widget-i .widget-img").addClass("chaty-animation-" + chaty_settings.object_settings.animation_class).addClass("start-now");
+                            }, 1000);
+                            animationTimer = setInterval(function () {
+                                jQuery(".i-trigger .chaty-widget-i svg, .i-trigger .chaty-widget-i .widget-img").removeClass("chaty-animation-" + chaty_settings.object_settings.animation_class).removeClass("start-now");
+                                setTimeout(function () {
+                                    jQuery(".i-trigger .chaty-widget-i svg, .i-trigger .chaty-widget-i .widget-img").addClass("chaty-animation-" + chaty_settings.object_settings.animation_class).addClass("start-now");
+                                }, 1000);
+                            }, 5000);
+                        } else if (activeWidget == 1) {
+                            jQuery(".chaty-main-widget svg, .chaty-main-widget img").removeClass("chaty-animation-" + chaty_settings.object_settings.animation_class).removeClass("start-now");
+                            setTimeout(function () {
+                                jQuery(".chaty-main-widget svg, .chaty-main-widget img").addClass("chaty-animation-" + chaty_settings.object_settings.animation_class).addClass("start-now");
+                            }, 1000);
+                            animationTimer = setInterval(function () {
+                                jQuery(".chaty-main-widget svg, .chaty-main-widget img").removeClass("chaty-animation-" + chaty_settings.object_settings.animation_class).removeClass("start-now");
+                                setTimeout(function () {
+                                    jQuery(".chaty-main-widget svg, .chaty-main-widget img").addClass("chaty-animation-" + chaty_settings.object_settings.animation_class).addClass("start-now");
+                                }, 1000);
+                            }, 5000);
                         }
-                        jQuery(".i-trigger").find(".chaty-main-widget").remove();
-                        jQuery(".chaty-close-settings").show();
-                        var activeWidget = 0;
-                        if(jQuery("body").hasClass("chaty-in-desktop")) {
-                            activeWidget = jQuery(".chaty-widget-is .chaty-widget-i.is-in-desktop").length;
-                        } else {
-                            activeWidget = jQuery(".chaty-widget-is .chaty-widget-i.is-in-mobile").length;
+                    } else {
+                        if(!jQuery(".i-trigger .chaty-widget-i .wrap-svg").length) {
+                            jQuery(".i-trigger .chaty-widget-i svg").wrap(function() {
+                                return "<div class='wrap-svg'></div>";
+                            });
                         }
-                        if(activeWidget == 0) {
-                            jQuery(".chaty-widget").addClass("hide-widget").removeClass("desktop_active");
-                        } else {
-                            jQuery(".chaty-widget").removeClass("hide-widget").addClass("desktop_active");
-                            if(activeWidget == 1) {
-                                jQuery(".chaty-close-settings").hide();
-                                if(jQuery("body").hasClass("chaty-in-desktop")) {
-                                    htmlToAdd = jQuery(".chaty-widget-is .chaty-widget-i.is-in-desktop").clone();
-                                    jQuery(".i-trigger").html(htmlToAdd);
-                                } else {
-                                    htmlToAdd = jQuery(".chaty-widget-is .chaty-widget-i.is-in-mobile").clone();
-                                    jQuery(".i-trigger").html(htmlToAdd);
-                                }
-                                jQuery(".i-trigger .chaty-widget-i-title p").text(chaty_settings.object_settings.cta);
-                                jQuery(".chaty-widget").addClass("one_widget");
-                            } else {
-                                jQuery(".chaty-widget").removeClass("one_widget");
-                                jQuery(".i-trigger .chaty-main-widget").remove();
-                                jQuery(".chaty-close-settings").show();
-                            }
+                        jQuery(".i-trigger .chaty-widget-i .wrap-svg").removeClass("chaty-animation-sheen").removeClass("start-now");
+                        setTimeout(function () {
+                            jQuery(".i-trigger .chaty-widget-i .wrap-svg").addClass("chaty-animation-sheen").addClass("start-now");
+                        }, 10);
+                        animationTimer = setInterval(function () {
+                            jQuery(".i-trigger .chaty-widget-i .wrap-svg").removeClass("chaty-animation-sheen").removeClass("start-now");
+                            setTimeout(function () {
+                                jQuery(".i-trigger .chaty-widget-i .wrap-svg").addClass("chaty-animation-sheen").addClass("start-now");
+                            }, 10);
+                        }, 5000);
+                    }
+                }
+
+                if(chaty_settings.object_settings.display_state == "open") {
+                    if(chaty_settings.object_settings.has_close_button == "no") {
+                        if(activeWidget > 1) {
+                            removeAnimation();
+                            jQuery(".chaty-widget").find(".i-trigger-open").removeClass("active_clos");
+                            jQuery(".chaty-widget").find(".i-trigger-open").trigger("click");
+                            jQuery(".chaty-widget-is").addClass("has-no-close-btn");
+                            jQuery(".i-trigger").remove();
+                        }
+                    } else {
+                        if(activeWidget > 1) {
+                            removeAnimation();
+                            jQuery(".chaty-widget").find(".i-trigger-open").removeClass("active_clos");
+                            jQuery(".chaty-widget").find(".i-trigger-open").trigger("click");
                         }
                     }
-                });
-            })
+                }
+            }
+
+            function removeAnimation() {
+                if(animationTimer) {
+                    clearInterval(animationTimer);
+                    animationTimer = 0;
+                }
+                set_chaty_cookie("chaty-animation","stop",1);
+                jQuery(".chaty-animation-" + chaty_settings.object_settings.animation_class).removeClass("chaty-animation-" + chaty_settings.object_settings.animation_class).removeClass("start-now");
+                jQuery(".start-now").removeClass("start-now");
+                chaty_settings.object_settings.animation_class = "";
+            }
         }(jQuery)
     }, 12: function (t, e) {
     }

@@ -1,6 +1,6 @@
 <section class="section">
     <h1 class="section-title">
-        <strong><?php esc_attr_e('Step', CHT_OPT);?> 3:</strong> <?php esc_attr_e('Launch it!', CHT_OPT);?>
+        <?php esc_attr_e('Launch it!', CHT_OPT);?>
     </h1>
 
     <div class="form-horizontal">
