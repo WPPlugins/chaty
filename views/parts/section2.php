@@ -242,7 +242,7 @@
                 $cta =nl2br(get_option('cht_cta'));
                 $cta = str_replace(array("\r","\n"),"",$cta);
             ?>
-            <textarea type="text" data-gramm_editor="false"  class="test_textarea" cols="40" rows="2" name="cht_cta" value="<?php echo $cta ?>" placeholder="<?php esc_attr_e('Message us!', CHT_OPT);?>" onkeydown="return limitLines(this, event)"><?php esc_attr_e($cta); ?></textarea>
+            <textarea class="test_textarea" cols="40" rows="2" name="cht_cta" data-value="<?php echo esc_attr($cta) ?>" ><?php echo esc_attr($cta) ?></textarea>
             </div>
         </div>
 

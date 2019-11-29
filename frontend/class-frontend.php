@@ -348,6 +348,9 @@ class CHT_Frontend extends CHT_Admin_Base
                         $is_mobile = isset($value['is_mobile']) ? "is-in-mobile" : 0;
                         $is_desktop = isset($value['is_desktop']) ? "is-in-desktop" : 0;
 
+                        if(empty($mobile_url)) {
+                            $mobile_url = $value['value'];
+                        }
                         if(!empty($value['value'])) {
                             $data = array(
                                 "value" => $value['value'],

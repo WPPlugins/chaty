@@ -5,7 +5,7 @@
   Description: Chat with your website visitors via their favorite channels. Show a chat icon on the bottom of your site and communicate with your customers.
   Author: Premio
   Author URI: https://premio.io/downloads/chaty/
-  Version: 2.4
+  Version: 2.4.1
   License: GPL2
 */
 
@@ -23,7 +23,7 @@ define('CHT_INC', CHT_DIR . '/includes');
 define('CHT_PRO_URL', admin_url("admin.php?page=chaty-app-upgrade"));
 define('CHT_PLUGIN_URL', plugin_dir_url(__FILE__));
 define('CHT_PLUGIN_BASE', plugin_basename(CHT_FILE));
-define('CHT_VERSION', "2.4");
+define('CHT_VERSION', "2.4.1");
 
 if (!function_exists('wp_doing_ajax')) {
     function wp_doing_ajax()
@@ -129,7 +129,7 @@ function cht_install()
         update_option('cht_active', '1');
         update_option('cht_position', 'right');
         update_option('cht_cta', 'Contact us');
-        update_option('cht_numb_slug', ',Phone,Whatsapp,Facebook Messenger');
+        update_option('cht_numb_slug', ',Phone,Whatsapp');
         update_option('cht_social_whatsapp', '');
         update_option('cht_social_phone', '');
         update_option('cht_widget_size', '54');

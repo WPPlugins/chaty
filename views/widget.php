@@ -24,28 +24,28 @@ $cta = str_replace('"',"&#34;",$cta);
 $font_family = get_option('cht_widget_font');
 
 
-$animation_class = get_option("chaty_attention_effect".$this->widget_number);
+$animation_class = get_option("chaty_attention_effect");
 $animation_class = empty($animation_class)?"":$animation_class;
 
-$time_trigger = get_option("chaty_trigger_on_time".$this->widget_number);
+$time_trigger = get_option("chaty_trigger_on_time");
 $time_trigger = empty($time_trigger)?"no":$time_trigger;
 
-$trigger_time = get_option("chaty_trigger_time".$this->widget_number);
+$trigger_time = get_option("chaty_trigger_time");
 $trigger_time = (empty($trigger_time) || !is_numeric($trigger_time) || $trigger_time < 0)?"0":$trigger_time;
 
-$exit_intent = get_option("chaty_trigger_on_exit".$this->widget_number);
+$exit_intent = get_option("chaty_trigger_on_exit");
 $exit_intent = empty($exit_intent)?"no":$exit_intent;
 
-$on_page_scroll = get_option("chaty_trigger_on_scroll".$this->widget_number);
+$on_page_scroll = get_option("chaty_trigger_on_scroll");
 $on_page_scroll = empty($on_page_scroll)?"no":$on_page_scroll;
 
-$page_scroll = get_option("chaty_trigger_on_page_scroll".$this->widget_number);
+$page_scroll = get_option("chaty_trigger_on_page_scroll");
 $page_scroll = (empty($page_scroll) || !is_numeric($page_scroll) || $page_scroll < 0)?"0":$page_scroll;
 
-$state = get_option("chaty_default_state".$this->widget_number);
+$state = get_option("chaty_default_state");
 $state = empty($state)?"click":$state;
 
-$has_close_button = get_option("cht_close_button".$this->widget_number);
+$has_close_button = get_option("cht_close_button");
 $has_close_button = empty($has_close_button)?"yes":$has_close_button;
 
 if($state == "open") {

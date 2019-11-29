@@ -557,7 +557,11 @@ class CHT_Admin_Base
 
             // register field section one
             foreach ($this->socials as $social) {
-                register_setting($this->plugin_slug, 'cht_social_' . $social['slug']);
+                 register_setting($this->plugin_slug, 'cht_social_' . $social['slug']);
+            }
+
+            if(isset($_POST['cht_4_cta'])) {
+                $_POST['cht_cta'] = $_POST['cht_4_cta'];
             }
 
             // register field section two
