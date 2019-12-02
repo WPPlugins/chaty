@@ -626,9 +626,7 @@ body .one_widget .i-trigger-open .chaty-widget-i-title.face_title {
     bottom: 0 !important;
     top: auto !important;
 }
-.chaty-widget:not(.chaty-widget-is-right) .chaty-widget-is.has-no-close-btn + .get a{
-    margin-left: -60px;
-}
+
 .chaty-widget.hide-tooltip-arrow .chaty-widget-i:before {
     display: none !important;
 }
@@ -637,5 +635,8 @@ body .no-tooltip .chaty-widget-i-title.true {
 }
 .chaty-widget.hide-cta-arrow .chaty-widget-i:after, .chaty-widget.hide-cta-arrow .chaty-widget-i:before {
     content: "";
+    display: none;
+}
+.chaty-widget-i.hide-chaty-arrow:before {
     display: none;
 }

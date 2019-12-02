@@ -93,6 +93,7 @@ if($len > 0 && $len < 3) {
     .chaty-in-desktop .chaty-main-widget.is-in-desktop { display: block; }
     .chaty-in-mobile .chaty-main-widget.is-in-mobile { display: block; }
     .chaty-widget.hide-widget { display: none !important; }
+    .chaty-widget, .chaty-widget .get, .chaty-widget .get a { width: <?php echo esc_attr($cht_widget_size+8); ?>px }
     <?php if(!empty($font_family)) { ?>
     .chaty-widget { font-family: <?php echo esc_attr($font_family) ?>; }
     <?php } ?>
