@@ -267,6 +267,10 @@
                             jQuery("body").addClass("hide-cht-widget");
                         });
                         jQuery("body").append("<style>.chaty-widget-is{top:0!important;}</style>");
+
+                        jQuery(".chaty-main-widget").addClass("i-trigger-open").addClass("single-button");
+
+                        jQuery(".chaty-widget-show .i-trigger-open.single-button svg").css("transform","rotate(0deg)");
                     }
 
                     var widget_status = get_chaty_cookie("cta_widget_status");

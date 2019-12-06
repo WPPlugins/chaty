@@ -640,3 +640,7 @@ body .no-tooltip .chaty-widget-i-title.true {
 .chaty-widget-i.hide-chaty-arrow:before {
     display: none;
 }
+.chaty-widget-show .i-trigger-open.single-button svg {
+    transform: rotate(0deg) !important;
+    -webkit-transform: rotate(0deg) !important;
+}

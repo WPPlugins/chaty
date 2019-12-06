@@ -29,7 +29,7 @@ $days = array(
                     "hover" => "Hover to open",
                     "open" => "Opened by default"
                 );
-                $state = get_option('chaty_default_state'.$this->widget_index);
+                $state = get_option('chaty_default_state');
                 $state = empty($state)?"click":$state;
                 ?>
                 <select name="chaty_default_state" id="chaty_default_state" class="chaty-select">
@@ -44,7 +44,7 @@ $days = array(
             <div>
                 <label class="switch">
                     <span class="switch__label"><?php esc_attr_e('Off', CHT_OPT);?></span>
-                    <?php $close_button = get_option('cht_close_button'.$this->widget_index); ?>
+                    <?php $close_button = get_option('cht_close_button'); ?>
                     <?php $close_button = empty($close_button)?"yes":$close_button; ?>
                     <input type="hidden" name="cht_close_button" value="no" >
                     <input data-gramm_editor="false" type="checkbox" id="cht_close_button" name="cht_close_button" value="yes" <?php checked($close_button, "yes") ?> >
@@ -56,8 +56,8 @@ $days = array(
         <div class="form-horizontal__item">
             <label class="form-horizontal__item-label"><?php esc_attr_e('Trigger', CHT_OPT);?>:</label>
             <div class="trigger-block">
-                <?php $checked = get_option('chaty_trigger_on_time'.$this->widget_index) ?>
-                <?php $time = get_option('chaty_trigger_time'.$this->widget_index); ?>
+                <?php $checked = get_option('chaty_trigger_on_time') ?>
+                <?php $time = get_option('chaty_trigger_time'); ?>
                 <?php $time = empty($time)?"0":$time; ?>
                 <?php $checked = empty($checked)?"yes":$checked; ?>
                 <input type="hidden" name="chaty_trigger_on_time" value="no" >
@@ -71,8 +71,8 @@ $days = array(
                         Display after <input type="number" id="chaty_trigger_time" name="chaty_trigger_time" value="<?php echo esc_attr($time) ?>"> seconds on the page
                     </div>
                 </div>
-                <?php $checked = get_option('chaty_trigger_on_exit'.$this->widget_index) ?>
-                <?php $time = get_option('chaty_trigger_on_exit'.$this->widget_index); ?>
+                <?php $checked = get_option('chaty_trigger_on_exit') ?>
+                <?php $time = get_option('chaty_trigger_on_exit'); ?>
                 <?php $time = empty($time)?"0":$time; ?>
                 <?php $checked = empty($checked)?"no":$checked; ?>
                 <div class="trigger-option-block">
@@ -86,8 +86,8 @@ $days = array(
                         Display when visitor is about to leave the page
                     </div>
                 </div>
-                <?php $checked = get_option('chaty_trigger_on_scroll'.$this->widget_index) ?>
-                <?php $time = get_option('chaty_trigger_on_page_scroll'.$this->widget_index); ?>
+                <?php $checked = get_option('chaty_trigger_on_scroll') ?>
+                <?php $time = get_option('chaty_trigger_on_page_scroll'); ?>
                 <?php $time = empty($time)?"0":$time; ?>
                 <?php $checked = empty($checked)?"no":$checked; ?>
                 <div class="trigger-option-block">
