@@ -3,7 +3,7 @@ Contributors: galdub, tomeraharon, premio
 Tags: whatsapp, facebook messenger, click to chat, chat, chat button, call now button, messenger, whatsapp button, chat icon, messenger chat icon, contact button, click to call
 Requires at least: 3.1
 Tested up to: 5.3
-Stable tag: 2.4.3
+Stable tag: 2.4.4
 Plugin URI: https://premio.io/downloads/chaty/
 
 Let your visitors contact you via Facebook Messenger, Whatsapp, Telegram, Viber, Email, Phone call, SMS and more with customizable chat & call buttons
@@ -65,15 +65,17 @@ Launch a Poptin popup
 3. Add a  custom Call-To-Action beside your widget.
 4. Set a display trigger - decide when the widget will appear for the first time. You can show it after a few seconds, on page scroll, or use our powerful exit intent trigger. When you choose more than one trigger, the widget will appear when the first trigger takes place. The exit intent trigger will help you get your website's visitors' attention when they plan to leave your website.
 5. Attention effect - choose from 5 stunning attention effects including bounce, waggle, sheen, spin, and fade. Your attention effect will help you capture the attention of your website visitors. Once the see your chat widget, your conversation rate will increase significantly.
-6. Choose between 7 different colors.
-7. Change the size of the widget.
-8. Choose between 4 beautiful chat button designs.
-9. You decide if you want to show the widget on mobile & desktop or both!
-10. Select your default state - you can show all your chat channels in an "open-state", or show the widget and let the visitors click on it or hover over it (you decide) to open the chat widget up and see all your chat icons.
-11. Show different channels for mobile and desktop. E.g. On mobile you can display a call now button, Viber button, and a Telegram button, and on desktop, you can display a WhatsApp button and a Facebook Messenger chat button.
-12. Change the channel icons order using drag and drop interface.
-13. New feature: we've added 3 brand new buttons - Instagram, Twitter, LinkedIn, and an option to add 2 custom buttons.
-14. Change the font of your chat widget's call-to-action message and the chat channels tooltips.
+6. Fully customize all chat icons including colors, text on hover, and even upload your own custom image per channel button. You can also translate the "Hide" text to your language now :)
+7. Choose between 7 different colors.
+8. Change the size of the widget.
+9. Choose between 4 beautiful chat button designs.
+10. You decide if you want to show the widget on mobile & desktop or both!
+11. Select your default state - you can show all your chat channels in an "open-state", or show the widget and let the visitors click on it or hover over it (you decide) to open the chat widget up and see all your chat icons.
+12. Show different channels for mobile and desktop. E.g. On mobile you can display a call now button, Viber button, and a Telegram button, and on desktop, you can display a WhatsApp button and a Facebook Messenger chat button.
+13. Change the channel icons order using drag and drop interface.
+14. New feature: we've added 3 brand new buttons - Instagram, Twitter, LinkedIn, and an option to add 2 custom buttons.
+15. Change the font of your chat widget's call-to-action message and the chat channels tooltips.
+16. Decide if you want the custom chat button open in a new tab or in the current tab.
 
 = What do you get in the Pro plan? =
 Unlock the Pro features for only $25/year
@@ -86,11 +88,9 @@ You will get all the features of the free plan, plus:
 6. Remove the "Get Chaty" link on the chat button
 7. Show (or don't show) the chat widget using targeting rules such as specific pages, pages that contain a string, and pages that start or end with a string
 Available days and hours - display the widget on specific days and hours based on your opening days and hours. E.g. You can show live chat channels like Facebook Messenger and WhatsApp on certain days & hours, and when you're not available for live chat you can display email and Instagram.
-8. Fully customize all chat icons including colors, text on hover, and even upload your own custom image per channel button. You can also translate the "Hide" text to your language now :)
-9. Create a pre-set WhatsApp chat message and pre-set email subject line. When people click on your WhatsApp button or email icon, you pre-set message will be automatically loaded
-10. Fire a Google Analytics event every time one of your channels buttons is clicked. That's great news for you, because now you can fully track any click to call, chat, navigate, and more
-11. Decide if you want the custom chat button open in a new tab or in the current tab.
-12. Create more than one chat widget and show it on specific pages and categories of your website based on page targeting rules. Works great for multi-language websites and WPML plugin, for different products, landing pages, and any other URL targeting rule.
+8. Create a pre-set WhatsApp chat message and pre-set email subject line. When people click on your WhatsApp button or email icon, you pre-set message will be automatically loaded
+9. Fire a Google Analytics event every time one of your channels buttons is clicked. That's great news for you, because now you can fully track any click to call, chat, navigate, and more
+10. Create more than one chat widget and show it on specific pages and categories of your website based on page targeting rules. Works great for multi-language websites and WPML plugin, for different products, landing pages, and any other URL targeting rule.
 <br><a href="https://premio.io/downloads/chaty/?utm_source=wordpressorg" target="_blank" title="Chaty pro plans"><strong>Upgrade to pro</strong></a> to get all pro features :)
 
 = How does each channel work? =
@@ -193,6 +193,9 @@ Yes! You can even decide what chat buttons will show up on each device (desktop/
 6. Chaty works great on mobile!
 
 == Changelog ==
+
+= 2.4.4 =
+Viber mobile Android/iOS bug fixed
 
 = 2.4.3 =
 Preview call-to-action bug and Instagram button bug

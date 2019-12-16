@@ -1,12 +1,10 @@
 <?php
-$social = $this->int_arr();
+$social_channels = $this->int_arr();
 $cht_active = get_option("cht_active");
-$bg_color = $this->get_current_color();?>
-<?php $len = count($this->int_arr());?>
-<?php $cta = $this->getCallToAction();
-?>
+$bg_color = $this->get_current_color();
+$len = count($social_channels);
+$cta = $this->getCallToAction();
 
-<?php
 
 $current_count = get_option("chaty_total_channel_click");
 if($current_count === false || empty($current_count)) {
@@ -48,14 +46,10 @@ $state = empty($state)?"click":$state;
 $has_close_button = get_option("cht_close_button");
 $has_close_button = empty($has_close_button)?"yes":$has_close_button;
 
-if($state == "open") {
-    $cta = "";
-}
-
 $settings = array();
 $settings['isPRO'] = 0;
 $settings['position'] = get_option('cht_position');
-$settings['social'] = $this->int_arr();
+$settings['social'] = $social_channels;
 $settings['pos_side'] = empty($positionSide) ? 'right' : $positionSide;
 $settings['bot'] = ($cht_bottom_spacing) ? $cht_bottom_spacing : '25';
 $settings['side'] = ($cht_side_spacing) ? $cht_side_spacing : '25';
@@ -81,7 +75,7 @@ $settings['display_state'] = $state;
 $settings['has_close_button'] = $has_close_button;
 $data = array();
 $data['object_settings'] = $settings;
-
+//echo "<pre>"; print_r($settings['social']); die;
 if($len > 0 && $len < 3) {
     ob_start()
     ?>
@@ -94,9 +88,16 @@ if($len > 0 && $len < 3) {
     .chaty-in-mobile .chaty-main-widget.is-in-mobile { display: block; }
     .chaty-widget.hide-widget { display: none !important; }
     .chaty-widget, .chaty-widget .get, .chaty-widget .get a { width: <?php echo esc_attr($cht_widget_size+8); ?>px }
+    .facustom-icon { width: <?php echo esc_attr($cht_widget_size); ?>px; line-height: <?php echo esc_attr($cht_widget_size); ?>px; height: <?php echo esc_attr($cht_widget_size); ?>px; font-size: <?php echo esc_attr(intval($cht_widget_size/2)); ?>px; }
     <?php if(!empty($font_family)) { ?>
     .chaty-widget { font-family: <?php echo esc_attr($font_family) ?>; }
     <?php } ?>
+    <?php foreach($settings['social'] as $social) {
+        if(!empty($social['color']) && $social['color'] != "#ffffff") {?>
+            .facustom-icon.chaty-btn-<?php echo esc_attr($social['slug']) ?> {background-color: <?php echo esc_attr($social['color']) ?>}
+            .chaty-<?php echo esc_attr($social['slug']) ?> .color-element {fill: <?php echo esc_attr($social['color']) ?>}
+        <?php }
+    } ?>
     body div.chaty-widget.hide-widget { display: none !important; }
     </style>
     <?php
@@ -105,7 +106,7 @@ if($len > 0 && $len < 3) {
         wp_enqueue_style( 'custom-google-fonts', 'https://fonts.googleapis.com/css?family='.urlencode($font_family), false );
     }
     wp_enqueue_style( 'chaty-front-css', CHT_PLUGIN_URL."assets/css/animation.css", array(), CHT_VERSION);
-    wp_enqueue_script("chaty-front-end", CHT_PLUGIN_URL."assets/js/cht-front-script.js", array('jquery'), CHT_VERSION);
+    wp_enqueue_script("chaty-front-end", CHT_PLUGIN_URL."assets/js/cht-front-script.js", array('jquery'), CHT_VERSION, '1.0', true);
     wp_localize_script('chaty-front-end', 'chaty_settings',  $data);
     ?>
 <?php

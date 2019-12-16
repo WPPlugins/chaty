@@ -295,7 +295,7 @@
                     </i>
                     <span class="custom-control-label"></span>
                 </label>
-                <?php $widget_icon = get_option('widget_icon'.$this->widget_index); ?>
+                <?php $widget_icon = get_option('widget_icon'); ?>
                 <?php $disabled = (!$this->is_pro())?"disabled":""; ?>
 
                 <label class="custom-control custom-radio">

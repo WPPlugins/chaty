@@ -73,8 +73,9 @@ $pro_class = (!$is_pro && $cht_license_key !== "")?"none_pro":"";
 
 <script>
     jQuery(document).ready(function(){
+        var inputError = 0;
         jQuery("#cht-form").submit(function () {
-            var chatyError;
+            errorCount = 0;
             phoneNumberReg = /^[\+]?[(]?[0-9]{3}[)]?[-\s\.]?[0-9]{3}[-\s\.]?[0-9]{4,6}$/;
             if (jQuery("#cht-form #Whatsapp").length && jQuery("#cht-form #Whatsapp").val() != "") {
                 InputVal = jQuery.trim(jQuery("#cht-form #Whatsapp").val());
@@ -127,21 +128,43 @@ $pro_class = (!$is_pro && $cht_license_key !== "")?"none_pro":"";
                     }
                 }
             }
-            return true;
+
+            inputError = 0;
+            if(jQuery("#channels-selected-list > li:not(#chaty-social-close").find(".channels__input").length) {
+                jQuery("#channels-selected-list > li:not(#chaty-social-close").find(".channels__input").each(function(){
+                    if(jQuery.trim(jQuery(this).val()) == "") {
+                        inputError++;
+                    }
+                });
+                if(inputError == jQuery("#channels-selected-list > li:not(#chaty-social-close").find(".channels__input").length) {
+                    if(confirm("You need to fill out at least one channel details for Chaty to show up on your website. Click cancel to keep editing.")) {
+                        return true;
+                    } else {
+                        jQuery("#channels-selected-list > li:not(#chaty-social-close").find(".channels__input").each(function(){
+                            if(jQuery.trim(jQuery(this).val()) == "") {
+                                inputError = 1;
+                            }
+                        });
+                        jQuery("#channels-selected-list > li:not(#chaty-social-close").find(".channels__input").addClass("border-red");
+                        jQuery("#channels-selected-list > li:not(#chaty-social-close) .channels__input:first").focus();
+                        return false;
+                    }
+                }
+            }
         }); 
     });
 
     function check_for_number_chaty(phoneNumber, validationFor) {
-        if(phoneNumber != "") {
-            if(phoneNumber[0] == "+") {
-                phoneNumber = phoneNumber.substr(1,phoneNumber.length)
+        if (phoneNumber != "") {
+            if (phoneNumber[0] == "+") {
+                phoneNumber = phoneNumber.substr(1, phoneNumber.length)
             }
-            if(validationFor == "Phone") {
+            if (validationFor == "Phone") {
                 if (phoneNumber[0] == "*") {
                     phoneNumber = phoneNumber.substr(1, phoneNumber.length)
                 }
             }
-            if(isNaN(phoneNumber)) {
+            if (isNaN(phoneNumber)) {
                 return true;
             }
         }

@@ -232,6 +232,18 @@
                 }
                 $value['title'] = $social['title'];
                 $status = 0;
+                if(!isset($value['bg_color']) || empty($value['bg_color'])) {
+                    $value['bg_color'] = $social['color'];                  // Initialize background color value if not exists. 2.1.0 change
+                }
+                if(!isset($value['image_id'])) {
+                    $value['image_id'] = '';                                // Initialize custom image id if not exists. 2.1.0 change
+                }
+                if(!isset($value['title']) || $value['title'] == "") {
+                    $value['title'] = $social['title'];                     // Initialize title if not exists. 2.1.0 change
+                }
+                if(!isset($value['fa_icon'])) {
+                    $value['fa_icon'] = "";                     // Initialize title if not exists. 2.1.0 change
+                }
                 if($social['slug'] == "Whatsapp"){
                     $val = $value['value'];
                     $val = str_replace("+","", $val);
@@ -265,7 +277,7 @@
                             <div class="move-icon">
                                 <img src="<?php echo esc_url($image_url) ?>" >
                             </div>
-                            <div class="icon icon-md active" data-title="<?php echo esc_attr($social['title']); ?>">
+                            <div class="icon icon-md active" data-label="<?php echo esc_attr($social['title']); ?>" data-title="<?php echo esc_attr($social['title']); ?>">
                                 <span class="default-chaty-icon custom-icon-<?php echo esc_attr($social['slug']) ?> default_image_<?php echo esc_attr($social['slug']) ?>" >
                                     <svg width="39" height="39" viewBox="0 0 39 39" fill="none" xmlns="http://www.w3.org/2000/svg">
                                         <?php echo $social['svg']; ?>
@@ -332,15 +344,22 @@
                             <div class="chaty-setting-col">
                                 <label>Icon Appearance</label>
                                 <div>
-                                    <input readonly type="text" name="" class="chaty-color-field" value="" style="background-color: <?php esc_attr_e($social['color']) ?>" />
-                                    <a href="javascript:;" class="upload-chaty-icon"><span class="dashicons dashicons-upload"></span> Custom Image</a>
+                                    <input type="text" name="cht_social_<?php echo esc_attr($social['slug']); ?>[bg_color]" class="chaty-color-field" value="<?php esc_attr_e($value['bg_color']) ?>" />
+                                    <div class="pro-features">
+                                        <div class="pro-item">
+                                            <a target="_blank" href="<?php echo esc_url($this->getUpgradeMenuItemUrl());?>" class="upload-chaty-icon"><span class="dashicons dashicons-upload"></span> Custom Image</a>
+                                        </div>
+                                        <div class="pro-button">
+                                            <a target="_blank" href="<?php echo esc_url($this->getUpgradeMenuItemUrl());?>"><?php esc_attr_e('Upgrade to Pro', CHT_OPT);?></a>
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
                             <div class="clear clearfix"></div>
-                            <div class="chaty-setting-col">
+                             <div class="chaty-setting-col">
                                 <label>On Hover Text</label>
                                 <div>
-                                    <input readonly type="text" name="" class="chaty-title" value="<?php esc_attr_e($value['title']) ?>">
+                                    <input type="text" class="chaty-title" name="cht_social_<?php echo esc_attr($social['slug']); ?>[title]" value="<?php esc_attr_e($value['title']) ?>">
                                 </div>
                             </div>
                             <div class="clear clearfix"></div>
@@ -351,7 +370,14 @@
                                 <div class="chaty-setting-col">
                                     <label>Pre Set Message</label>
                                     <div>
-                                        <input id="cht_social_message_<?php echo esc_attr($social['slug']); ?>" type="text" name="cht_social_<?php echo esc_attr($social['slug']); ?>[pre_set_message]" value="<?php esc_attr_e($pre_set_message) ?>" >
+                                        <div class="pro-features">
+                                            <div class="pro-item">
+                                                <input disabled id="cht_social_message_<?php echo esc_attr($social['slug']); ?>" type="text" name="" value="<?php esc_attr_e($pre_set_message) ?>" >
+                                            </div>
+                                            <div class="pro-button">
+                                                <a target="_blank" href="<?php echo esc_url($this->getUpgradeMenuItemUrl());?>"><?php esc_attr_e('Upgrade to Pro', CHT_OPT);?></a>
+                                            </div>
+                                        </div>
                                     </div>
                                 </div>
                             <?php } else if($social['slug'] == "Email") { ?>
@@ -359,7 +385,14 @@
                                 <div class="chaty-setting-col">
                                     <label>Mail Subject</label>
                                     <div>
-                                        <input id="cht_social_message_<?php echo esc_attr($social['slug']); ?>" type="text" name="" value="" >
+                                        <div class="pro-features">
+                                            <div class="pro-item">
+                                            <input disabled id="cht_social_message_<?php echo esc_attr($social['slug']); ?>" type="text" name="" value="" >
+                                            </div>
+                                            <div class="pro-button">
+                                                <a target="_blank" href="<?php echo esc_url($this->getUpgradeMenuItemUrl());?>"><?php esc_attr_e('Upgrade to Pro', CHT_OPT);?></a>
+                                            </div>
+                                        </div>
                                     </div>
                                 </div>
                             <?php } else if($social['slug'] == "WeChat") { ?>
@@ -367,27 +400,29 @@
                                 <div class="chaty-setting-col">
                                     <label>Upload QR Code</label>
                                     <div>
-                                        <a class="cht-upload-image " id="upload_qr_code" href="javascript:;" >
+                                        <a class="cht-upload-image" id="upload_qr_code" href="<?php echo esc_url($this->getUpgradeMenuItemUrl());?>" >
                                             <span class="dashicons dashicons-upload"></span>
                                         </a>
+                                        <a target="_blank" href="<?php echo esc_url($this->getUpgradeMenuItemUrl());?>"><?php esc_attr_e('Upgrade to Pro', CHT_OPT);?></a>
                                     </div>
                                 </div>
                             <?php } else if($social['slug'] == "Link" || $social['slug'] == "Custom_Link") {
-                                $is_checked = 1;
+                                $is_checked = (!isset($value['new_window']) || $value['new_window'] == 1)?1:0;
                                 ?>
+                                <!-- Advance setting for Custom Link -->
                                 <div class="clear clearfix"></div>
                                 <div class="chaty-setting-col">
                                     <label >Open In a New Tab</label>
                                     <div>
                                         <input type="hidden" name="cht_social_<?php echo esc_attr($social['slug']); ?>[new_window]" value="0" >
                                         <label class="channels__view" for="cht_social_window_<?php echo esc_attr($social['slug']); ?>">
-                                            <input id="cht_social_window_<?php echo esc_attr($social['slug']); ?>" type="checkbox" class="channels__view-check" name="cht_social_<?php echo esc_attr($social['slug']); ?>[new_window]" value="1" checked >
+                                            <input id="cht_social_window_<?php echo esc_attr($social['slug']); ?>" type="checkbox" class="channels__view-check" name="cht_social_<?php echo esc_attr($social['slug']); ?>[new_window]" value="1" <?php checked($is_checked, 1) ?> >
                                             <span class="channels__view-txt">&nbsp;</span>
                                         </label>
                                     </div>
                                 </div>
                             <?php } else if($social['slug'] == "Linkedin") {
-                                $is_checked = "personal";
+                                $is_checked = isset($value['link_type'])?$value['link_type']:"personal";
                                 ?>
                                 <!-- Advance setting for Custom Link -->
                                 <div class="clear clearfix"></div>
@@ -405,11 +440,11 @@
                                     </div>
                                 </div>
                             <?php } ?>
-                            <div class="chaty-pro-feature">
-                                <a target="_blank" href="<?php echo esc_url($this->getUpgradeMenuItemUrl()); ?>">
-                                    <?php esc_attr_e('Upgrade to Pro', CHT_OPT);?>
+                            <!--<div class="chaty-pro-feature">
+                                <a target="_blank" href="<?php /*echo esc_url($this->getUpgradeMenuItemUrl()); */?>">
+                                    <?php /*esc_attr_e('Upgrade to Pro', CHT_OPT);*/?>
                                 </a>
-                            </div>
+                            </div>-->
                         </div>
                         <button class="btn-cancel" data-social="<?php echo esc_attr($social['slug']); ?>">
                             <svg width="14" height="13" viewBox="0 0 14 13" fill="none" xmlns="http://www.w3.org/2000/svg">

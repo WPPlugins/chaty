@@ -15,6 +15,7 @@ class CHT_Admin_Base
 {
     public $page;
     public $socials;
+    public $fa_icons;
     public $colors;
     protected $token;
     protected static $response = null;
@@ -313,6 +314,7 @@ class CHT_Admin_Base
             'subset' => 'latin,latin-ext'
         );
         wp_enqueue_style('google_fonts', add_query_arg($query_args, "//fonts.googleapis.com/css"), array(), null);
+        wp_enqueue_style($this->plugin_slug . 'spectrum', plugins_url('../assets/css/spectrum.min.css', __FILE__), array(), CHT_VERSION);
         wp_enqueue_style($this->plugin_slug, plugins_url('../assets/css/cht-style.css', __FILE__), array(), CHT_VERSION);
     }
 
@@ -322,6 +324,7 @@ class CHT_Admin_Base
         if($is_shown !== false) {
             wp_enqueue_script($this->plugin_slug . '-jq-ui', 'https://ajax.googleapis.com/ajax/libs/jqueryui/1.11.3/jquery-ui.min.js');
             wp_enqueue_script($this->plugin_slug . 'fileinput', plugins_url('../assets/js/fileinput.min.js', __FILE__), array('jquery'), CHT_VERSION);
+            wp_enqueue_script($this->plugin_slug . 'spectrum', plugins_url('../assets/js/spectrum.min.js', __FILE__), array('jquery'), CHT_VERSION);
             wp_enqueue_script($this->plugin_slug . 'pop', plugins_url('../assets/js/popper.min.js', __FILE__), array('jquery'), CHT_VERSION);
             wp_enqueue_script($this->plugin_slug, plugins_url('../assets/js/cht-scripts.min.js', __FILE__), array('jquery', 'wp-color-picker', 'jquery-ui-draggable', 'jquery-ui-droppable', 'jquery-ui-sortable'), CHT_VERSION);
             wp_enqueue_script($this->plugin_slug . 'stick', plugins_url('../assets/js/jquery.sticky.js', __FILE__), array('jquery'), CHT_VERSION);

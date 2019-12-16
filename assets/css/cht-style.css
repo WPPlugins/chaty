@@ -35,7 +35,7 @@ body, i {
 }
 
 i {
-    font-family: icomoon !important;
+    font-family: icomoon;
     speak: none;
     font-style: normal;
     font-weight: 400;
@@ -929,6 +929,9 @@ a:focus {
     line-height: 13px
 }
 
+input.channels__input.border-red {
+    border-color: #dd0000;
+}
 @media (min-width: 1280px) {
     .btn-save-sticky {
         left: calc(50vw - 480px + 1050px / 12 * 7 + 475px);
@@ -2313,7 +2316,8 @@ span.header-tooltip:hover span.header-tooltip-text {
     padding: 22px 8px 42px;
     text-decoration: none;
     vertical-align: top;
-    display: inline-block
+    display: inline-block;
+    max-width: 70px;
 }
 
 .widget-icon__block .custom-control.custom-radio .custom-control-label:before {
@@ -2344,7 +2348,8 @@ span.header-tooltip:hover span.header-tooltip-text {
     }
 
     .widget-icon__block .custom-control.custom-radio:first-child {
-        padding-left: 20px
+        padding-left: 20px;
+        max-width: 90px;
     }
 
     .widget-icon__block .custom-control.custom-radio:last-child {
@@ -3670,7 +3675,7 @@ select.form-fonts, select.chaty-select {
     outline: 0;
     padding: 5px 7px;
     line-height: 26px;
-    background: #ffffff;
+    background-color: #ffffff;
     border-radius: 5px;
     height: 36px;
     -webkit-box-shadow: 0px 0px 15px 0px rgba(234, 234, 234, 1);
@@ -3837,7 +3842,7 @@ p.udner-title strong {
     padding: 0;
 }
 .chaty-setting-col input[type='text'] {
-    width: 310px;
+    width: 300px;
     height: 36px;
     line-height: 36px;
     padding: 0 10px;
@@ -3889,13 +3894,13 @@ p.udner-title strong {
 .chaty-advance-settings:hover .chaty-pro-feature, .chaty-date-time-option:hover .chaty-pro-feature {
     display: inline-block;
 }
-.chaty-advance-settings:hover .chaty-setting-col {
+/*.chaty-advance-settings:hover .chaty-setting-col {
     filter: blur(2px);
     -o-filter: blur(2px);
     -ms-filter: blur(2px);
     -moz-filter: blur(2px);
     -webkit-filter: blur(2px);
-}
+}*/
 .chaty-pro-feature a {
     text-decoration: none;
     background: #ff6624;
@@ -4172,4 +4177,134 @@ select.multiple-options {
     padding: 40px 0 10px 0;
     text-align: center;
     font-weight: bold;
+}
+.select2-container--default .select2-selection--single .select2-selection__rendered {
+    line-height: 36px !important;
+}
+.select2-container {
+    width: 300px !important;
+}
+.select2-container--default .select2-selection--single {
+    border: 1px solid #ddd;
+    height: 38px;
+    line-height: 38px;
+}
+.select2-container--default .select2-selection--single .select2-selection__arrow {
+    height: 36px;
+}
+.select2-results i, .selection i {
+    color: #333333;
+}
+.pro-features {
+    position: relative;
+    display: inline-flex;
+}
+.pro-item {
+    position: relative;
+}
+.pro-button {
+    display: none;
+    position: absolute;
+    width: 100%;
+    top: 0;
+    left: 0;
+    height: 100%;
+    line-height: 36px;
+    text-align: center;
+}
+.pro-button a {
+    /*display: inline-block;
+    background: #fb8a58;
+    color: #fff;
+    text-decoration: none;
+    padding: 0 6px;
+    border-radius: 4px;
+    font-size: 12px;
+    height: 26px;
+    line-height: 26px;*/
+    display: block;
+    line-height: 36px;
+}
+.pro-features:hover .pro-item {
+    opacity:0.25;
+    filter: blur(2px);
+    -o-filter: blur(2px);
+    -ms-filter: blur(2px);
+    -moz-filter: blur(2px);
+    -webkit-filter: blur(2px);
+}
+.pro-features:hover .pro-button {
+    display: block;
+}
+.sp-replacer.sp-light {
+    padding: 0;
+    -webkit-border-radius: 4px;
+    -moz-border-radius: 4px;
+    border-radius: 4px;
+    border: none;
+}
+.sp-preview {
+    padding: 0;
+    margin: 0 5px 0 0;
+    height: 40px;
+    width: 40px;
+    border: none;
+    -webkit-border-radius: 4px;
+    -moz-border-radius: 4px;
+    border-radius: 4px;
+}
+.sp-preview-inner {
+    -webkit-border-radius: 4px;
+    -moz-border-radius: 4px;
+    border-radius: 4px;
+}
+.sp-dd {
+    display: none;
+}
+span.facustom-icon {
+    display: block;
+    width: 50px;
+    height: 50px;
+    font-size: 30px;
+    line-height: 50px;
+    -webkit-border-radius: 50%;
+    -moz-border-radius: 50%;
+    border-radius: 50%;
+}
+span.default-chaty-icon .facustom-icon {
+    display: none;
+}
+span.default-chaty-icon.has-fa-icon .facustom-icon {
+    display: block;
+}
+span.default-chaty-icon.has-fa-icon svg {
+    display: none;
+}
+.preview .page .chaty-widget span.facustom-icon {
+    width: 30px;
+    height: 30px;
+    line-height: 30px;
+    font-size: 20px;
+}
+.preview .page .chaty-widget span.facustom-icon i {
+    line-height: 30px;
+    font-size: 18px;
+}
+.preview.mobiel-view .page .chaty-widget span.facustom-icon {
+    width: 24px;
+    height: 24px;
+    line-height: 24px;
+    font-size: 12px;
+}
+.preview.mobiel-view .page .chaty-widget svg {
+    width: 24px;
+    height: 24px;
+}
+.preview.mobiel-view .page .chaty-widget span.facustom-icon i {
+    line-height: 24px;
+    font-size: 14px;
+}
+.preview.mobiel-view .page .chaty-widget .social-item-box {
+    height: 24px;
+    margin: 0 0 4px 0;
 }
