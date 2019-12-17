@@ -105,7 +105,7 @@ if($len > 0 && $len < 3) {
     if(!empty($font_family)) {
         wp_enqueue_style( 'custom-google-fonts', 'https://fonts.googleapis.com/css?family='.urlencode($font_family), false );
     }
-    wp_enqueue_style( 'chaty-front-css', CHT_PLUGIN_URL."assets/css/animation.css", array(), CHT_VERSION);
+    wp_enqueue_style( 'chaty-front-css', CHT_PLUGIN_URL."assets/css/chaty-front.css", array(), CHT_VERSION);
     wp_enqueue_script("chaty-front-end", CHT_PLUGIN_URL."assets/js/cht-front-script.js", array('jquery'), CHT_VERSION, '1.0', true);
     wp_localize_script('chaty-front-end', 'chaty_settings',  $data);
     ?>
