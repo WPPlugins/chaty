@@ -45,6 +45,8 @@ $state = empty($state)?"click":$state;
 
 $has_close_button = get_option("cht_close_button");
 $has_close_button = empty($has_close_button)?"yes":$has_close_button;
+$button_text = get_option("cht_close_button_text");
+$button_text = ($button_text === false)?"Hide":$button_text;
 
 $settings = array();
 $settings['isPRO'] = 0;
@@ -73,6 +75,7 @@ $settings['on_page_scroll'] = $on_page_scroll;
 $settings['page_scroll'] = $page_scroll;
 $settings['display_state'] = $state;
 $settings['has_close_button'] = $has_close_button;
+$settings['button_text'] = $button_text;
 $data = array();
 $data['object_settings'] = $settings;
 //echo "<pre>"; print_r($settings['social']); die;

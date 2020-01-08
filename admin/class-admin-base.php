@@ -52,6 +52,13 @@ class CHT_Admin_Base
         add_action('wp_ajax_chaty_plugin_deactivate', array($this, 'chaty_plugin_deactivate'));
 
         add_action("wp_ajax_chaty_update_status", array($this, 'chaty_update_status'));
+
+        /* load language files */
+        add_action( 'plugins_loaded', array( $this, 'chaty_text' ) );
+    }
+
+    public function chaty_text() {
+        load_plugin_textdomain("chaty", FALSE, dirname(plugin_basename(__FILE__)).'/languages/');
     }
 
     public function chaty_update_status() {
@@ -539,6 +546,7 @@ class CHT_Admin_Base
         add_settings_field('chaty_trigger_on_scroll', 'CTA trigger on scroll', '', $this->plugin_slug);
         add_settings_field('chaty_trigger_on_page_scroll', 'CTA page scroll', '', $this->plugin_slug);
         add_settings_field('cht_close_button', 'CTA close button', '', $this->plugin_slug);
+        add_settings_field('cht_close_button_text', 'CTA close button text', '', $this->plugin_slug);
 
         // section three
         add_settings_field('cht_active', 'Active', '', $this->plugin_slug);
@@ -590,6 +598,7 @@ class CHT_Admin_Base
             register_setting($this->plugin_slug, 'chaty_trigger_on_scroll', 'chaty_sanitize_options');
             register_setting($this->plugin_slug, 'chaty_trigger_on_page_scroll', 'chaty_sanitize_options');
             register_setting($this->plugin_slug, 'cht_close_button', 'chaty_sanitize_options');
+            register_setting($this->plugin_slug, 'cht_close_button_text', 'chaty_sanitize_options');
 
             add_action('pre_update_option_cht_widget_img', array($this, 'uploadCustomWidget'), 10, 3);
 

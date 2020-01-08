@@ -460,8 +460,10 @@
             <?php
             $is_pro = $this->is_pro();
             $pro_class = ($is_pro)?"pro":"free";
+            $text = get_option("cht_close_button_text");
+            $text = ($text === false)?"Hide":$text;
             ?>
-            <li class="chaty-cls-setting" data-id="" id="chaty-social-close">
+            <li class="chaty-cls-setting" id="chaty-social-close">
                 <div class="channels-selected__item <?php esc_attr_e($pro_class) ?> 1 available">
                     <div class="chaty-default-settings">
                         <div class="move-icon">
@@ -477,10 +479,7 @@
                             </span>
                         </div>
                         <div class="channels__input-box cls-btn-settings">
-                            <input type="text" class="channels__input" name="" value="Hide" data-gramm_editor="false" readonly >
-                            <a target="_blank" href="<?php echo esc_url($this->getUpgradeMenuItemUrl()); ?>">
-                                <?php esc_attr_e('Upgrade to Pro', CHT_OPT);?>
-                            </a>
+                            <input type="text" class="channels__input" name="cht_close_button_text" value="<?php echo esc_attr($text) ?>" data-gramm_editor="false" >
                         </div>
                         <div class="chaty-settings cls-btn">
                             <a href="javascript:;"><span class="dashicons dashicons-admin-generic"></span></a>
