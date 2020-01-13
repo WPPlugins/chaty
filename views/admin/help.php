@@ -20,7 +20,7 @@
     </form>
 </div>
 <div class="chaty-help-btn">
-    <a class="chaty-help-tooltip" href="javascript:;"><img src="<?php echo esc_url(CHT_PLUGIN_URL."assets/images/owner.png") ?>" alt="<?php esc_attr_e("Need help?", CHT_OPT) ?>"  /></a>
+    <a class="chaty-help-tooltip" href="javascript:;"><img src="<?php echo esc_url(CHT_PLUGIN_URL."admin/assets/images/owner.png") ?>" alt="<?php esc_attr_e("Need help?", CHT_OPT) ?>"  /></a>
     <span class="tooltiptext"><?php esc_attr_e("Need help?", CHT_OPT) ?></span>
 </div>
 <script>

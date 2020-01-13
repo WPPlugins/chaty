@@ -223,12 +223,6 @@
             jQuery(this).closest(".rpt_plan").find("a.rpt_foot").attr("href", thisValue);
             thisPrice = jQuery(this).find("option:selected").attr("data-price");
             jQuery(this).closest(".rpt_plan").find(".rpt_price").text("$"+thisPrice);
-            /*firstPrice = jQuery(this).find("option:first").attr("data-price");
-            if(firstPrice == thisPrice) {
-                jQuery(this).closest(".rpt_plan").removeClass("pro-active");
-            } else {
-                jQuery(this).closest(".rpt_plan").addClass("pro-active");
-            }*/
             priceText = jQuery(this).find("option:selected").attr("data-header");
             jQuery(this).closest(".rpt_plan").find(".rpt_desc").text(priceText);
         });

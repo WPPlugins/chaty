@@ -16,6 +16,7 @@ class CHT_Admin_Base
     public $page;
     public $socials;
     public $fa_icons;
+    public $widget_index = '';
     public $colors;
     protected $token;
     protected static $response = null;
@@ -38,7 +39,6 @@ class CHT_Admin_Base
             // Adds all of the options for the administrative settings
             add_action('admin_init', array($this, 'cht_register_inputs'));
             add_action('admin_head', array($this, 'cht_inline_css_admin'));
-            add_action('init', array($this, 'check_page_available'));
         }
 //        add_action('updated_option', array($this, 'cht_clear_all_caches'));
 
@@ -57,36 +57,15 @@ class CHT_Admin_Base
         add_action( 'plugins_loaded', array( $this, 'chaty_text' ) );
     }
 
-    public function chaty_text() {
-        load_plugin_textdomain("chaty", FALSE, dirname(plugin_basename(__FILE__)).'/languages/');
+    public function plugin_action_links($links)
+    {
+        $links['need_help'] = '<a target="_blank" href="https://premio.io/help/chaty/?utm_source=pluginspage" >'.__( 'Need help?', CHT_OPT ).'</a>';
+        $links['go_pro'] = '<a href="' . CHT_PRO_URL . '" class="chaty-plugins-gopro">' . esc_attr__('Upgrade', CHT_OPT) . '</a>';
+        wp_register_style('chaty-admin-custom-style', CHT_PLUGIN_URL . '/assets/css/admin-cht-style.css');
+        wp_enqueue_style('chaty-admin-custom-style');
+
+        return $links;
     }
-
-    public function chaty_update_status() {
-        if(!empty($_REQUEST['nonce']) && wp_verify_nonce($_REQUEST['nonce'], 'chaty_update_status')) {
-            $status = filter_input(INPUT_POST, 'status', FILTER_SANITIZE_STRING);
-            $email = filter_input(INPUT_POST, 'email', FILTER_SANITIZE_STRING);
-            update_option("chaty_update_message", 2);
-            if($status == 1) {
-                $url = 'https://go.premio.io/api/update.php?email='.$email.'&plugin=chaty';
-                $handle = curl_init();
-                curl_setopt($handle, CURLOPT_URL, $url);
-                curl_setopt($handle, CURLOPT_RETURNTRANSFER, true);
-                $response = curl_exec($handle);
-                curl_close($handle);
-            }
-        }
-
-    }
-
-    public static function get_current_count() {
-        $current_count = get_option("chaty_total_channel_click");
-        if($current_count === false || empty($current_count)) {
-            return 0;
-        }
-        return intval($current_count);
-    }
-
-    /* sending message to plugin owner why plugin is deactivated */
 
     /* chaty_plugin_deactivate start */
     public function chaty_plugin_deactivate()
@@ -169,6 +148,15 @@ class CHT_Admin_Base
         wp_die();
     }
 
+    /* function to sanitize input values */
+    public static function chaty_sanitize_options($value)
+    {
+        $value = stripslashes($value);
+        $value = filter_var($value, FILTER_SANITIZE_STRING);
+        return $value;
+    }
+
+    // add popup model html on Plugin List page
     public function add_deactivate_modal()
     {
         global $pagenow;
@@ -177,112 +165,7 @@ class CHT_Admin_Base
             return;
         }
 
-        include CHT_DIR . '/views/modals/chaty-deactivate-form.php';
-    }
-
-    public function plugin_action_links($links)
-    {
-        $links['need_help'] = '<a target="_blank" href="https://premio.io/help/chaty/?utm_source=pluginspage" >'.__( 'Need help?', CHT_OPT ).'</a>';
-        $links['go_pro'] = '<a href="' . CHT_PRO_URL . '" class="chaty-plugins-gopro">' . esc_attr__('Upgrade', CHT_OPT) . '</a>';
-        wp_register_style('chaty-admin-custom-style', CHT_PLUGIN_URL . '/assets/css/admin-cht-style.css');
-        wp_enqueue_style('chaty-admin-custom-style');
-
-        return $links;
-    }
-
-    public function wcp_admin_send_message_to_owner()
-    {
-        $response = array();
-        $response['status'] = 0;
-        $response['error'] = 0;
-        $response['errors'] = array();
-        $response['message'] = "";
-        $errorArray = [];
-        $errorMessage = esc_attr__("%s is required", CHT_OPT);
-
-        $textarea_text = filter_input(INPUT_POST, 'textarea_text', FILTER_SANITIZE_STRING);
-        $user_email = filter_input(INPUT_POST, 'user_email', FILTER_SANITIZE_EMAIL);
-        $nonce = filter_input(INPUT_POST, 'nonce', FILTER_SANITIZE_STRING);
-
-        if (empty($textarea_text)) {
-            $error = array(
-                "key" => "textarea_text",
-                "message" => esc_attr__("Please enter your message", "wcp")
-            );
-            $errorArray[] = $error;
-        }
-        if (empty($user_email)) {
-            $error = array(
-                "key" => "user_email",
-                "message" => sprintf($errorMessage, esc_attr__("Email", "wcp"))
-            );
-            $errorArray[] = $error;
-        } else if (!filter_var($user_email, FILTER_VALIDATE_EMAIL)) {
-            $error = array(
-                'key' => "user_email",
-                "message" => "Email is not valid"
-            );
-            $errorArray[] = $error;
-        }
-        if (empty($errorArray)) {
-            if (empty($nonce)) {
-                $error = array(
-                    'key' => "nonce",
-                    "message" => "Your request is not valid"
-                );
-                $errorArray[] = $error;
-            } else if (!wp_verify_nonce($nonce, "chaty_send_message_to_owner")) {
-                $error = array(
-                    'key' => "nonce",
-                    "message" => "Your request is not valid"
-                );
-                $errorArray[] = $error;
-            }
-        }
-        if (empty($errorArray)) {
-            global $current_user;
-            $text_message = $textarea_text;
-            $email = $user_email;
-            $domain = site_url();
-            $user_name = $current_user->first_name . " " . $current_user->last_name;
-            $subject = "Chaty request: " . $domain;
-            $headers = "MIME-Version: 1.0\r\n";
-            $headers .= "Content-Type: text/html; charset=UTF-8\r\n";
-            $headers .= 'From: ' . $user_name . ' <' . $email . '>' . PHP_EOL;
-            $headers .= 'Reply-To: ' . $user_name . ' <' . $email . '>' . PHP_EOL;
-            $headers .= 'X-Mailer: PHP/' . phpversion();
-            ob_start();
-            ?>
-            <table border="0" cellspacing="0" cellpadding="5">
-                <tr>
-                    <th>Domain</th>
-                    <td><?php echo esc_url($domain) ?></td>
-                </tr>
-                <tr>
-                    <th>Email</th>
-                    <td><?php esc_attr_e($email, CHT_OPT) ?></td>
-                </tr>
-                <tr>
-                    <th>Message</th>
-                    <td><?php esc_attr_e(nl2br($text_message), CHT_OPT) ?></td>
-                </tr>
-            </table>
-            <?php
-            $message = ob_get_clean();
-            $email_id = "gal@premio.io";
-            $status = wp_mail($email_id, $subject, $message, $headers);
-            if ($status) {
-                $response['status'] = 1;
-            } else {
-                $response['status'] = 0;
-                $response['message'] = "Not able to send mail";
-            }
-        } else {
-            $response['error'] = 1;
-            $response['errors'] = $errorArray;
-        }
-        echo json_encode($response);
-        wp_die();
+        include CHT_DIR . '/views/admin/chaty-deactivate-form.php';
     }
 
     public function del_space($text)
@@ -303,8 +186,8 @@ class CHT_Admin_Base
                 } 
             #toplevel_page_chaty-app .dashicons-before{
                 background-color: #A0A3A8;              
-                -webkit-mask: url('<?php echo esc_url(plugins_url('../icon/chaty.svg', __FILE__)) ?>') no-repeat center;
-                mask: url('<?php echo esc_url(plugins_url('../icon/chaty.svg', __FILE__)) ?>') no-repeat center;
+                -webkit-mask: url('<?php echo esc_url(plugins_url('chaty/admin/assets/images/chaty.svg')) ?>') no-repeat center;
+                mask: url('<?php echo esc_url(plugins_url('chaty/admin/assets/images/chaty.svg')) ?>') no-repeat center;
             }
             .current#toplevel_page_chaty-app .dashicons-before{
                 background-color: #fff; 
@@ -314,6 +197,7 @@ class CHT_Admin_Base
         echo ob_get_clean();
     }
 
+    /* admin css files */
     public function enqueue_styles()
     {
         $query_args = array(
@@ -321,20 +205,21 @@ class CHT_Admin_Base
             'subset' => 'latin,latin-ext'
         );
         wp_enqueue_style('google_fonts', add_query_arg($query_args, "//fonts.googleapis.com/css"), array(), null);
-        wp_enqueue_style($this->plugin_slug . 'spectrum', plugins_url('../assets/css/spectrum.min.css', __FILE__), array(), CHT_VERSION);
-        wp_enqueue_style($this->plugin_slug, plugins_url('../assets/css/cht-style.css', __FILE__), array(), CHT_VERSION);
+        wp_enqueue_style($this->plugin_slug . 'spectrum', plugins_url('../admin/assets/css/spectrum.min.css', __FILE__), array(), CHT_VERSION);
+        wp_enqueue_style($this->plugin_slug, plugins_url('../admin/assets/css/cht-style.css', __FILE__), array(), CHT_VERSION);
     }
 
+    /* admin js files */
     public function enqueue_scripts()
     {
         $is_shown = get_option("chaty_update_message");
         if($is_shown !== false) {
             wp_enqueue_script($this->plugin_slug . '-jq-ui', 'https://ajax.googleapis.com/ajax/libs/jqueryui/1.11.3/jquery-ui.min.js');
-            wp_enqueue_script($this->plugin_slug . 'fileinput', plugins_url('../assets/js/fileinput.min.js', __FILE__), array('jquery'), CHT_VERSION);
-            wp_enqueue_script($this->plugin_slug . 'spectrum', plugins_url('../assets/js/spectrum.min.js', __FILE__), array('jquery'), CHT_VERSION);
-            wp_enqueue_script($this->plugin_slug . 'pop', plugins_url('../assets/js/popper.min.js', __FILE__), array('jquery'), CHT_VERSION);
-            wp_enqueue_script($this->plugin_slug, plugins_url('../assets/js/cht-scripts.min.js', __FILE__), array('jquery', 'wp-color-picker', 'jquery-ui-draggable', 'jquery-ui-droppable', 'jquery-ui-sortable'), CHT_VERSION);
-            wp_enqueue_script($this->plugin_slug . 'stick', plugins_url('../assets/js/jquery.sticky.js', __FILE__), array('jquery'), CHT_VERSION);
+            wp_enqueue_script($this->plugin_slug . 'fileinput', plugins_url('../admin/assets/js/fileinput.min.js', __FILE__), array('jquery'), CHT_VERSION);
+            wp_enqueue_script($this->plugin_slug . 'spectrum', plugins_url('../admin/assets/js/spectrum.min.js', __FILE__), array('jquery'), CHT_VERSION);
+            wp_enqueue_script($this->plugin_slug . 'pop', plugins_url('../admin/assets/js/popper.min.js', __FILE__), array('jquery'), CHT_VERSION);
+            wp_enqueue_script($this->plugin_slug, plugins_url('../admin/assets/js/cht-scripts.min.js', __FILE__), array('jquery', 'wp-color-picker', 'jquery-ui-draggable', 'jquery-ui-droppable', 'jquery-ui-sortable'), CHT_VERSION);
+            wp_enqueue_script($this->plugin_slug . 'stick', plugins_url('../admin/assets/js/jquery.sticky.js', __FILE__), array('jquery'), CHT_VERSION);
             wp_localize_script($this->plugin_slug . 'stick', 'cht_nonce_ajax',
                 array(
                     'cht_nonce' => wp_create_nonce('cht_nonce_ajax')
@@ -352,7 +237,7 @@ class CHT_Admin_Base
                 'manage_options',
                 $this->plugin_slug,
                 array($this, 'display_cht_admin_page'),
-                plugins_url('chaty/icon/chaty.svg')
+                plugins_url('chaty/admin/assets/images/chaty.svg')
             );
 
             add_submenu_page(
@@ -389,43 +274,36 @@ class CHT_Admin_Base
         add_action('admin_print_scripts-' . $this->page, array($this, 'enqueue_scripts'));
     }
 
-    public function chaty_widget_page()
-    {
-        include_once CHT_DIR . '/views/parts/chaty_widget.php';
-    }
-
-    public function check_page_available()
-    {
-
-    }
-
+    /* returns upgrade menu item url */
     public function getUpgradeMenuItemUrl()
     {
         return CHT_PRO_URL;
     }
 
+    public function chaty_widget_page()
+    {
+        include_once CHT_DIR . '/views/admin/chaty_widget.php';
+    }
 
+    /* chaty admin page for settings */
     public function display_cht_admin_page()
     {
         $is_shown = get_option("chaty_update_message");
         if($is_shown === false) {
-            include_once CHT_DIR . '/views/update.php';
+            include_once CHT_DIR . '/views/admin/update.php';
         } else {
-            $fonts = self::get_font_list();
-            $current_count = self::get_current_count();
             $channel_class = "";
-            if($current_count <= 35) {
-                $channel_class = "update-chaty-counter";
-            }
-            include_once CHT_DIR . '/views/admin.php';
+            $fonts = self::get_font_list();
+            include_once CHT_DIR . '/views/admin/admin.php';
         }
     }
 
     public function display_cht_admin_upgrade_page()
     {
-        include_once CHT_DIR . '/views/upgrade.php';
+        include_once CHT_DIR . '/views/admin/upgrade.php';
     }
 
+    /* returns EDD token */
     protected function get_token()
     {
         return get_option('cht_license_key');
@@ -440,18 +318,16 @@ class CHT_Admin_Base
 
     public function is_pro($token = '')
     {
-        if ($token === '') {
-            $token = $this->get_token();
-        }
         return false;
     }
 
     public function data_has_expired()
     {
-        return strtotime(date('Y-m-d')) > strtotime(date('Y-m-d', strtotime($this->data_activ())));
+        return strtotime(date('Y-m-d')) > strtotime(date('Y-m-d', strtotime($this->active_license())));
     }
 
-    public function data_activ()
+    /* checking for license is expired or not */
+    public function active_license()
     {
         if (!$this->is_pro()) return;
         $body = null;
@@ -461,6 +337,7 @@ class CHT_Admin_Base
         if (isset($body->expired_date)) return $body->expired_date->date;
     }
 
+    /* checking for license key */
     public function data_check()
     {
         if ($this->is_pro()) {
@@ -468,6 +345,7 @@ class CHT_Admin_Base
         };
     }
 
+    /* get current color for widget */
     public function get_current_color()
     {
         $def_color = get_option('cht_color');
@@ -482,6 +360,7 @@ class CHT_Admin_Base
         return $color;
     }
 
+    /* checking for widget position */
     public function get_position_style()
     {
         $position = get_option('cht_position');
@@ -502,13 +381,6 @@ class CHT_Admin_Base
         }
 
         return $pos_style;
-    }
-
-    public static function chaty_sanitize_options($value)
-    {
-        $value = stripslashes($value);
-        $value = filter_var($value, FILTER_SANITIZE_STRING);
-        return $value;
     }
 
     public function cht_register_inputs()
@@ -617,25 +489,20 @@ class CHT_Admin_Base
         }
     }
 
+    /* checking for devices desktop/mobile */
     public function device()
     {
         return 'desktop_active mobile_active';
-//        if (isset(get_option('cht_devices')['desktop']) && isset(get_option('cht_devices')['mobile'])) {
-//            return 'desktop_active mobile_active';
-//        } else if (isset(get_option('cht_devices')['mobile'])) {
-//            return 'mobile_active';
-//        } else if (isset(get_option('cht_devices')['desktop'])) {
-//            return 'desktop_active';
-//        }
-//        return 'none';
     }
 
+    /* return custom widget URL if uploaded */
     public function getCustomWidgetImg()
     {
         $value = get_option('cht_widget_img');
         return isset($value['url']) ? $value['url'] : '';
     }
 
+    /* uploads custom widget image */
     public function uploadCustomWidget($value, $old_value, $option)
     {
         $option = !empty($option) ? $option : 'cht_widget_img';
@@ -665,6 +532,7 @@ class CHT_Admin_Base
         return '';
     }
 
+    /* returns CTA text */
     public function getCallToAction()
     {
         if (get_option('cht_cta')) {
@@ -1596,6 +1464,121 @@ class CHT_Admin_Base
             'Zilla Slab' => 'Google Fonts',
             'Zilla Slab Highlight' => 'Google Fonts',
         );
+    }
+
+    public function chaty_text() {
+        load_plugin_textdomain("chaty", FALSE, dirname(plugin_basename(__FILE__)).'/languages/');
+    }
+
+    public function chaty_update_status() {
+        if(!empty($_REQUEST['nonce']) && wp_verify_nonce($_REQUEST['nonce'], 'chaty_update_status')) {
+            $status = filter_input(INPUT_POST, 'status', FILTER_SANITIZE_STRING);
+            $email = filter_input(INPUT_POST, 'email', FILTER_SANITIZE_STRING);
+            update_option("chaty_update_message", 2);
+            if($status == 1) {
+                $url = 'https://go.premio.io/api/update.php?email='.$email.'&plugin=chaty';
+                $handle = curl_init();
+                curl_setopt($handle, CURLOPT_URL, $url);
+                curl_setopt($handle, CURLOPT_RETURNTRANSFER, true);
+                $response = curl_exec($handle);
+                curl_close($handle);
+            }
+        }
+    }
+
+    public function wcp_admin_send_message_to_owner()
+    {
+        $response = array();
+        $response['status'] = 0;
+        $response['error'] = 0;
+        $response['errors'] = array();
+        $response['message'] = "";
+        $errorArray = [];
+        $errorMessage = esc_attr__("%s is required", CHT_OPT);
+
+        $textarea_text = filter_input(INPUT_POST, 'textarea_text', FILTER_SANITIZE_STRING);
+        $user_email = filter_input(INPUT_POST, 'user_email', FILTER_SANITIZE_EMAIL);
+        $nonce = filter_input(INPUT_POST, 'nonce', FILTER_SANITIZE_STRING);
+
+        if (empty($textarea_text)) {
+            $error = array(
+                "key" => "textarea_text",
+                "message" => esc_attr__("Please enter your message", "wcp")
+            );
+            $errorArray[] = $error;
+        }
+        if (empty($user_email)) {
+            $error = array(
+                "key" => "user_email",
+                "message" => sprintf($errorMessage, esc_attr__("Email", "wcp"))
+            );
+            $errorArray[] = $error;
+        } else if (!filter_var($user_email, FILTER_VALIDATE_EMAIL)) {
+            $error = array(
+                'key' => "user_email",
+                "message" => "Email is not valid"
+            );
+            $errorArray[] = $error;
+        }
+        if (empty($errorArray)) {
+            if (empty($nonce)) {
+                $error = array(
+                    'key' => "nonce",
+                    "message" => "Your request is not valid"
+                );
+                $errorArray[] = $error;
+            } else if (!wp_verify_nonce($nonce, "chaty_send_message_to_owner")) {
+                $error = array(
+                    'key' => "nonce",
+                    "message" => "Your request is not valid"
+                );
+                $errorArray[] = $error;
+            }
+        }
+        if (empty($errorArray)) {
+            global $current_user;
+            $text_message = $textarea_text;
+            $email = $user_email;
+            $domain = site_url();
+            $user_name = $current_user->first_name . " " . $current_user->last_name;
+            $subject = "Chaty request: " . $domain;
+            $headers = "MIME-Version: 1.0\r\n";
+            $headers .= "Content-Type: text/html; charset=UTF-8\r\n";
+            $headers .= 'From: ' . $user_name . ' <' . $email . '>' . PHP_EOL;
+            $headers .= 'Reply-To: ' . $user_name . ' <' . $email . '>' . PHP_EOL;
+            $headers .= 'X-Mailer: PHP/' . phpversion();
+            ob_start();
+            ?>
+            <table border="0" cellspacing="0" cellpadding="5">
+                <tr>
+                    <th>Domain</th>
+                    <td><?php echo esc_url($domain) ?></td>
+                </tr>
+                <tr>
+                    <th>Email</th>
+                    <td><?php esc_attr_e($email, CHT_OPT) ?></td>
+                </tr>
+                <tr>
+                    <th>Message</th>
+                    <td><?php esc_attr_e(nl2br($text_message), CHT_OPT) ?></td>
+                </tr>
+            </table>
+            <?php
+            $message = ob_get_clean();
+            $email_id = "gal@premio.io";
+            $status = wp_mail($email_id, $subject, $message, $headers);
+            if ($status) {
+                $response['status'] = 1;
+            } else {
+                $response['status'] = 0;
+                $response['message'] = "Not able to send mail";
+            }
+        } else {
+            $response['error'] = 1;
+            $response['errors'] = $errorArray;
+        }
+        echo json_encode($response);
+        wp_die();
     }
 }
 

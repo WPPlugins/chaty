@@ -7,6 +7,7 @@
         <?php
             // Color
             $color = $this->get_current_color();
+            $color = empty($color)?'#A886CD':$color;
         ?>
         <div class="form-horizontal__item">
             <label class="align-top form-horizontal__item-label"><?php esc_attr_e('Color', 'chaty'); ?>:</label>
@@ -15,40 +16,32 @@
                     <div class="color-picker">
                         <div class="color-picker-radio">
                             <label style="background-color: #A886CD">
-                                <input type="checkbox" name="cht_color" value="#A886CD" title="Purple"
-                                       <?php
-                                       if (!$color) {
-                                           esc_attr_e('checked');
-                                       } elseif($color === '#A886CD') {
-                                           esc_attr_e('checked');
-                                       }
-                                       ?>
-                                >
+                                <input type="checkbox" name="cht_color" value="#A886CD" title="Purple" <?php checked($color, '#A886CD') ?> >
                                 <span></span>
                             </label>
 
                             <label style="background-color: #86CD91">
-                                <input type="checkbox" name="cht_color" value="#86CD91" title="Green" <?php checked($color, '#86CD91') ?> >
+                                <input type="checkbox" name="cht_color" value="#86CD91" title="Green" <?php checked($color, '#86CD91') ?>  />
                                 <span></span>
                             </label>
 
                             <label style="background-color: #4F6ACA">
-                                <input type="checkbox" name="cht_color" value="#4F6ACA" title="Blue" <?php checked($color, '#4F6ACA') ?> >
+                                <input type="checkbox" name="cht_color" value="#4F6ACA" title="Blue" <?php checked($color, '#4F6ACA') ?> />
                                 <span></span>
                             </label>
 
                             <label style="background-color: #FF6060">
-                                <input type="checkbox" name="cht_color" value="#FF6060" title="Red" <?php checked($color, '#FF6060') ?> >
+                                <input type="checkbox" name="cht_color" value="#FF6060" title="Red" <?php checked($color, '#FF6060') ?>  >
                                 <span></span>
                             </label>
 
                             <label style="background-color: #000">
-                                <input type="checkbox" name="cht_color" value="#000" title="Black" <?php checked($color, '#000') ?> >
+                                <input type="checkbox" name="cht_color" value="#000" title="Black" <?php checked($color, '#000') ?>  >
                                 <span></span>
                             </label>
 
                             <label style="background-color: #EEF075">
-                                <input type="checkbox" name="cht_color" value="#EEF075" title="Yellow" <?php checked($color, '#EEF075') ?> >
+                                <input type="checkbox" name="cht_color" value="#EEF075" title="Yellow" <?php checked($color, '#EEF075') ?>  >
                                 <span></span>
                             </label>
 
@@ -62,16 +55,16 @@
                             <?php if ($this->is_pro()) : ?>
                                 <div>
                                     <?php
-                                      $os = array("#86CD91", "#A886CD", "#4F6ACA", "#FF6060", "#000", "#EEF075", "#FF95EE");
-                                        if (in_array($color, $os)) {
-                                          $color = '';
-                                        }
+                                    $os = array("#86CD91", "#A886CD", "#4F6ACA", "#FF6060", "#000", "#EEF075", "#FF95EE");
+                                    if (in_array($color, $os)) {
+                                        $color = '';
+                                    }
                                     ?>
-                                    <?php if($color): ?>
-                                        <div class="circle" style="background-color: <?php esc_attr_e($color);?> ">
-                                        </div><?php esc_attr_e('Custom color', CHT_OPT);?>
+                                    <?php if ($color): ?>
+                                        <div class="circle" style="background-color: <?php esc_attr_e($color); ?> "></div>
+                                        <?php esc_attr_e('Custom color', CHT_OPT); ?>
                                     <?php else: ?>
-                                       <div class="circle">?</div><?php esc_attr_e('Custom color', CHT_OPT);?>
+                                        <div class="circle">?</div><?php esc_attr_e('Custom color', CHT_OPT); ?>
                                     <?php endif ?>
                                 </div>
                                 <div>
@@ -82,21 +75,18 @@
 
                                 <div>
                                     <div class="circle">?</div>
-                                    <?php esc_attr_e('Custom color', CHT_OPT);?>
-                                    <?php $image_url = $this->getUpgradeMenuItemUrl(); ?>
-                                    <a target="_blank" href="<?php echo esc_url($image_url);?>">
-                                        (<?php esc_attr_e('upgrade to pro', CHT_OPT);?>)
+                                    <?php esc_attr_e('Custom color', CHT_OPT); ?>
+                                    <a target="_blank" href="<?php echo esc_url($this->getUpgradeMenuItemUrl()); ?>">
+                                        (<?php esc_attr_e('Upgrade to Pro', CHT_OPT); ?>)
                                     </a>
                                 </div>
-
                                 <div>
-                                  <input type="input" name="cht_custom_colo" placeholder="HEX code: #ffffff"
-                                           value="" readonly style="cursor:not-allowed;width: 172px;"
-                                  />
-                                    <button class="btn-red"><?php esc_attr_e('Ok', CHT_OPT);?></button>
+                                    <input type="input" name="cht_custom_colo" placeholder="HEX code: #ffffff" value="" readonly style="cursor:not-allowed;width: 172px;" />
+                                    <button class="btn-red"><?php esc_attr_e('Ok', CHT_OPT); ?></button>
                                 </div>
                             <?php endif; ?>
                         </div>
+                        <?php $color = $this->get_current_color(); ?>
                         <button class="color-picker-btn-close">
                             <svg width="12" height="7" viewBox="0 0 12 7" fill="none" xmlns="http://www.w3.org/2000/svg">
                                 <path d="M0 0L4.31505 3.77708L8.63008 0" transform="translate(1.37436 1.31006)" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -106,22 +96,22 @@
                     </div>
 
                     <button class="color-picker-btn">
-                        <span class="circle" style="background-color: <?php esc_attr_e($color); ?>"></span>
+                        <?php $color = !empty($color) ? $color : '#A886CD'; ?>
+                        <span class="circle" style="background-color: <?php esc_attr_e($color) ?>"></span>
                         <span class="text">
                             <?php
-                                if (!empty($color)) {
-                                    $colors = $this->colors;
-                                    if (isset($colors[$color])) {
-                                        esc_attr_e($colors[$color]);
-                                    } else {
-                                        esc_attr_e('Custom', CHT_OPT);
-                                    }
+                            if (!empty($color)) {
+                                $colors = $this->colors;
+                                if (isset($colors[$color])) {
+                                    esc_attr_e($colors[$color]);
                                 } else {
-                                    esc_attr_e('Purple', CHT_OPT);
+                                    esc_attr_e('Custom', CHT_OPT);
                                 }
+                            } else {
+                                esc_attr_e('Purple', CHT_OPT);
+                            }
                             ?>
                         </span>
-
                         <svg width="12" height="7" viewBox="0 0 12 7" fill="none" xmlns="http://www.w3.org/2000/svg">
                             <path d="M0 0L4.31505 3.77708L8.63008 0" transform="translate(1.37436 1.31006)" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
                             <path d="M0 0L4.31505 3.77708L8.63008 0" transform="translate(1.37436 1.31006)" stroke="#4F4F4F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -135,119 +125,113 @@
         <div class="form-horizontal__item">
             <label class="align-top form-horizontal__item-label">Position:</label>
             <div>
-                <?php $position = get_option('cht_position'); ?>
-                <label class="custom-control custom-radio">
-                    <input type="radio" name="cht_position" class="custom-control-input" <?php checked($position, "left") ?> value="left" />
-                    <span class="custom-control-label"><?php esc_attr_e('Left', CHT_OPT);?></span>
+                <?php $position = get_option('cht_position'.$this->widget_index); ?>
+                <label class="custom-control custom-radio" for="left-position">
+                    <input type="radio" id="left-position" name="cht_position" class="custom-control-input" <?php checked($position, "left") ?> value="left" />
+                    <span class="custom-control-label"><?php esc_attr_e('Left', CHT_OPT); ?></span>
                 </label>
 
-                <label class="custom-control custom-radio">
-                    <input type="radio" name="cht_position" class="custom-control-input" <?php checked($position, "right") ?> value="right" />
-                    <span class="custom-control-label"><?php esc_attr_e('Right', CHT_OPT);?></span>
+                <label class="custom-control custom-radio" for="right-position">
+                    <input type="radio" id="right-position" name="cht_position" class="custom-control-input" <?php checked($position, "right") ?> value="right" />
+                    <span class="custom-control-label"><?php esc_attr_e('Right', CHT_OPT); ?></span>
                 </label>
 
                 <?php if ($this->is_pro()) : ?>
-                    <label class="custom-control custom-radio">
-                        <input type="radio" id="positionCustom" name="cht_position" class="custom-control-input position-pro-radio" <?php checked($position, "custom") ?> value="custom" />
+                    <label class="custom-control custom-radio" for="positionCustom">
+                        <input type="radio" id="positionCustom" name="cht_position" class="custom-control-input position-pro-radio" <?php checked($position, "custom") ?>  value="custom" />
                         <span class="custom-control-label">
-                            <?php esc_attr_e('Custom', CHT_OPT);?>
+                            <?php esc_attr_e('Custom', CHT_OPT); ?>
                         </span>
                     </label>
                 <?php else: ?>
-                    <span class="custom-control custom-radio free-custom-radio">
+                    <span class="custom-control custom-radio free-custom-radio" style="pointer-events: none">
                         <input type="radio" class="custom-control-input" disabled>
-                        <span class="custom-control-label"><?php esc_attr_e('Custom', CHT_OPT);?> </span>
+                        <span class="custom-control-label"><?php esc_attr_e('Custom', CHT_OPT); ?> </span>
                     </span>
-                    <a target="_blank" href="<?php echo esc_url($this->getUpgradeMenuItemUrl());?>">(<?php esc_attr_e('upgrade to pro', CHT_OPT);?>)</a>
+                    <a target="_blank" href="<?php echo esc_url($this->getUpgradeMenuItemUrl()); ?>">(<?php esc_attr_e('Upgrade to Pro', CHT_OPT); ?>)</a>
                 <?php endif; ?>
 
-                <div id="positionPro">
+                <div id="positionPro" style="display: <?php esc_attr_e(($position === 'custom') ? 'block' : 'none'); ?>" >
                     <div class="position-pro">
                         <div>
                             <label>Side selection:</label>
-                            <?php $positionSide = get_option('positionSide') ?>
+                            <?php $positionSide = get_option('positionSide'.$this->widget_index) ?>
                             <?php $pos_custom = empty($positionSide) ? 'right' : $positionSide; ?>
                             <div class="custom-control-group">
                                 <label class="custom-control custom-radio custom-radio-btn">
                                     <input type="radio" value="left" name="positionSide" class="custom-control-input" <?php checked($pos_custom, "left") ?> />
                                     <span class="custom-control-label">
-                                          <svg width="7" height="12" viewBox="0 0 7 12" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                            <path d="M6.92473 5.70473L2.4086 0.20886C2.30824 0.00901022 2.00717 -0.0909147 1.70609 0.108935L0.200717 1.30803C0.100358 1.40796 0 1.50788 0 1.70773C0 1.90758 -9.72047e-08 1.90758 0.100358 2.00751L3.31183 6.00451L0.100358 10.0015C-9.72047e-08 10.1014 0 10.2014 0 10.3013C0 10.4012 0.100358 10.6011 0.200717 10.6011L1.70609 11.8002C1.80645 12 1.90681 12 2.00717 12C2.10753 12 2.30824 11.9001 2.4086 11.8002L6.92473 6.30428C7.02509 6.10443 7.02509 5.90458 6.92473 5.70473Z" transform="translate(7 12) rotate(180)" fill="#E0E0E0"/>
-                                          </svg>
-                                        <?php esc_attr_e('Left', CHT_OPT); ?>
-                                        </span>
+                                        <svg width="7" height="12" viewBox="0 0 7 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                          <path d="M6.92473 5.70473L2.4086 0.20886C2.30824 0.00901022 2.00717 -0.0909147 1.70609 0.108935L0.200717 1.30803C0.100358 1.40796 0 1.50788 0 1.70773C0 1.90758 -9.72047e-08 1.90758 0.100358 2.00751L3.31183 6.00451L0.100358 10.0015C-9.72047e-08 10.1014 0 10.2014 0 10.3013C0 10.4012 0.100358 10.6011 0.200717 10.6011L1.70609 11.8002C1.80645 12 1.90681 12 2.00717 12C2.10753 12 2.30824 11.9001 2.4086 11.8002L6.92473 6.30428C7.02509 6.10443 7.02509 5.90458 6.92473 5.70473Z" transform="translate(7 12) rotate(180)" fill="#E0E0E0"/>
+                                        </svg>
+                                    <?php esc_attr_e('Left', CHT_OPT); ?>
+                                    </span>
                                 </label>
                                 <label class="custom-control custom-radio custom-radio-btn">
                                     <input type="radio" value="right" name="positionSide" class="custom-control-input" <?php checked($pos_custom, "right") ?> />
                                     <span class="custom-control-label">
-                                          <?php esc_attr_e('Right', CHT_OPT); ?>
+                                        <?php esc_attr_e('Right', CHT_OPT); ?>
                                         <svg width="7" height="12" viewBox="0 0 7 12" fill="none" xmlns="http://www.w3.org/2000/svg">
                                             <path d="M6.92473 5.70473L2.4086 0.20886C2.30824 0.00901022 2.00717 -0.0909147 1.70609 0.108935L0.200717 1.30803C0.100358 1.40796 0 1.50788 0 1.70773C0 1.90758 -9.72047e-08 1.90758 0.100358 2.00751L3.31183 6.00451L0.100358 10.0015C-9.72047e-08 10.1014 0 10.2014 0 10.3013C0 10.4012 0.100358 10.6011 0.200717 10.6011L1.70609 11.8002C1.80645 12 1.90681 12 2.00717 12C2.10753 12 2.30824 11.9001 2.4086 11.8002L6.92473 6.30428C7.02509 6.10443 7.02509 5.90458 6.92473 5.70473Z" fill="#E0E0E0"/>
-                                          </svg>
-                                        </span>
+                                        </svg>
+                                    </span>
                                 </label>
                             </div>
                         </div>
 
                         <div>
-                            <?php
-                            $cht_bottom_spacing = get_option('cht_bottom_spacing');
-                            $cht_bottom_spacing = ($cht_bottom_spacing)?$cht_bottom_spacing:25;
-                            ?>
                             <label><?php esc_attr_e('Bottom spacing', CHT_OPT); ?>:</label>
-                            <input type="number" name="cht_bottom_spacing" id="positionBottom" max="2000" value="<?php esc_attr_e($cht_bottom_spacing) ?>" placeholder="25">px
+                            <?php $cht_bottom_spacing = get_option('cht_bottom_spacing'.$this->widget_index) ? get_option('cht_bottom_spacing'.$this->widget_index) : 25; ?>
+                            <input type="number" name="cht_bottom_spacing" id="positionBottom" max="2000" value="<?php esc_attr_e($cht_bottom_spacing)  ?>" placeholder="25">px
                         </div>
 
                         <div>
-                            <?php
-                            $cht_side_spacing = get_option('cht_side_spacing');
-                            $cht_side_spacing = ($cht_side_spacing)?$cht_side_spacing:25;
-                            ?>
                             <label><?php esc_attr_e('Side spacing', CHT_OPT); ?>:</label>
+                            <?php $cht_side_spacing = get_option('cht_side_spacing'.$this->widget_index) ? get_option('cht_side_spacing'.$this->widget_index) : 25; ?>
                             <input type="number" name="cht_side_spacing" id="positionSide" max="2000" value="<?php esc_attr_e($cht_side_spacing) ?>" placeholder="25">px
                         </div>
                     </div>
                 </div>
             </div>
-
         </div>
 
         <?php // Call to Action ?>
         <div class="form-horizontal__item">
-            <label class="align-top form-horizontal__item-label"><?php esc_attr_e('Call to action', CHT_OPT);?>:</label>
-            <div> <script type="text/javascript">
-              var keynum, lines = 1;
-              function limitLines(obj, e) {
-                // IE
-                if(window.event) {
-                  keynum = e.keyCode;
-                // Netscape/Firefox/Opera
-                } else if(e.which) {
-                  keynum = e.which;
-                }
-                if(keynum == 13) {
-                    var text = jQuery(".test_textarea").val();
-                    var lines = text.split(/\r|\r\n|\n/);
-                    var count = lines.length;
-                    console.log(count); // Outputs 4
-                  if(count >= obj.rows) {
-                    return false;
-                  }else{
-                    lines++;
-                  }
-                }
-              }
-            </script>
-            <?php
-                $cta =nl2br(get_option('cht_cta'));
+            <label class="align-top form-horizontal__item-label"><?php esc_attr_e('Call to action', CHT_OPT); ?>:</label>
+            <div>
+                <script type="text/javascript">
+                    var keynum, lines = 1;
+                    function limitLines(obj, e) {
+                        // IE
+                        if (window.event) {
+                            keynum = e.keyCode;
+                            // Netscape/Firefox/Opera
+                        } else if (e.which) {
+                            keynum = e.which;
+                        }
+                        if (keynum == 13) {
+                            var text = jQuery(".test_textarea").val();
+                            var lines = text.split(/\r|\r\n|\n/);
+                            var count = lines.length;
+                            console.log(count); // Outputs 4
+                            if (count >= obj.rows) {
+                                return false;
+                            } else {
+                                lines++;
+                            }
+                        }
+                    }
+                </script>
+                <?php
+                $cta =nl2br(get_option('cht_cta'.$this->widget_index));
                 $cta = str_replace(array("\r","\n"),"",$cta);
-            ?>
-            <textarea class="test_textarea" cols="40" rows="2" name="cht_cta" data-value="<?php echo esc_attr($cta) ?>" ><?php echo esc_attr($cta) ?></textarea>
+                ?>
+                <textarea type="text" data-gramm_editor="false" data-value="<?php echo esc_attr($cta) ?>" class="test_textarea" cols="40" rows="2" name="cht_cta" value="<?php echo esc_attr_e(wp_unslash($cta)) ?>" placeholder="<?php esc_attr_e('Message us!', CHT_OPT); ?>" onkeydown="return limitLines(this, event)"><?php esc_attr_e($cta) ?></textarea>
             </div>
         </div>
 
         <div class="form-horizontal__item flex-center">
-            <label class="form-horizontal__item-label"><span class="icon label-tooltip" data-label="The attention effect will appear on your site until your website visitors engage with the widget for the first time. After the first engagement, the attention effect will not appear again."><span class="dashicons dashicons-editor-help"></span></span> <?php esc_attr_e('Attention effect', CHT_OPT);?>:</label>
+            <label class="form-horizontal__item-label"><span class="icon label-tooltip" data-title="The attention effect will appear on your site until your website visitors engage with the widget for the first time. After the first engagement, the attention effect will not appear again."><span class="dashicons dashicons-editor-help"></span></span> <?php esc_attr_e('Attention effect', CHT_OPT);?>:</label>
             <div>
                 <?php
                 $group = '';
@@ -259,7 +243,7 @@
                     "spin" => "Spin",
                     "fade" => "Fade"
                 );
-                $effect = get_option('chaty_attention_effect');
+                $effect = get_option('chaty_attention_effect'.$this->widget_index);
                 $effect = empty($effect)?"":$effect;
                 ?>
                 <select name="chaty_attention_effect" class="chaty-select" id="chaty_attention_effect" data-effect="<?php echo esc_attr($effect) ?>">
@@ -269,8 +253,6 @@
                 </select>
             </div>
         </div>
-
-        <?php $disabled = (!$this->is_pro())?'disabled':""; ?>
 
         <div class="form-horizontal__item widget-icon__block">
             <label class="form-horizontal__item-label">Widget icon:</label>
@@ -295,7 +277,7 @@
                     </i>
                     <span class="custom-control-label"></span>
                 </label>
-                <?php $widget_icon = get_option('widget_icon'); ?>
+                <?php $widget_icon = get_option('widget_icon'.$this->widget_index); ?>
                 <?php $disabled = (!$this->is_pro())?"disabled":""; ?>
 
                 <label class="custom-control custom-radio">
@@ -318,7 +300,7 @@
 
 
                 <label class="custom-control custom-radio">
-                    <input type="radio" name="widget_icon" class="custom-control-input js-widget-i" value="chat-bubble" data-type="chat-bubble" data-gramm_editor="false" <?php checked($widget_icon, "chat-bubble") ?> />
+                <input type="radio" name="widget_icon" class="custom-control-input js-widget-i" value="chat-bubble" data-type="chat-bubble" data-gramm_editor="false" <?php checked($widget_icon, "chat-bubble") ?> />
                     <i class="icon-chat" data-type="chat-bubble">
                         <svg version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="-496.9 507.1 54 54" style="enable-background:new -496.9 507.1 54 54;" xml:space="preserve">
                             <style type="text/css">.st1 { fill: #FFFFFF; }</style>
@@ -347,28 +329,28 @@
                     <span class="custom-control-label"></span>
                 </label>
 
-                <?php if (!$this->is_pro()): ?>
+            <?php if (!$this->is_pro()): ?>
                 <div class="custom-control custom-radio upgrade-upload-btn">
-                    <?php else: ?>
-                    <label class="custom-control custom-radio" id="image-upload-content">
-                        <?php endif; ?>
-                        <div class="form-group" id="image-upload">
-                            <div id="elPreviewImage"></div>
-                            <div class="file-loading">
-                                <input type="file" id="testUpload" name="cht_widget_img" <?php if (!$this->is_pro()) echo 'disabled'; ?> >
-                            </div>
-                            <div id="errorBlock" class="help-block"></div>
+            <?php else: ?>
+                <label class="custom-control custom-radio" id="image-upload-content">
+                    <?php endif; ?>
+                    <div class="form-group" id="image-upload">
+                        <div id="elPreviewImage"></div>
+                        <div class="file-loading">
+                            <input type="file" id="testUpload" name="cht_widget_img" <?php if (!$this->is_pro()) echo 'disabled'; ?> >
                         </div>
-                        <?php if ($this->is_pro()): ?>
-                            <input type="radio" name="widget_icon" class="custom-control-input js-widget-i js-upload" value="chat-image" data-gramm_editor="false" <?php checked($widget_icon, "chat-image") ?> <?php esc_attr_e($disabled) ?>  data-type="chat-image" id="uploadInput" >
-                            <span class="custom-control-label"></span>
-                        <?php endif; ?>
-                        <?php if (!$this->is_pro()): ?>
+                        <div id="errorBlock" class="help-block"></div>
+                    </div>
+                    <?php if ($this->is_pro()): ?>
+                        <input type="radio" name="widget_icon" class="custom-control-input js-widget-i js-upload" value="chat-image" data-gramm_editor="false" <?php checked($widget_icon, "chat-image") ?> <?php esc_attr_e($disabled) ?>  data-type="chat-image" id="uploadInput" >
                         <span class="custom-control-label"></span>
-                        <a class="upgrade-link" target="_blank" href="<?php echo esc_url($this->getUpgradeMenuItemUrl()); ?>"><?php esc_attr_e('upgrade to pro', CHT_OPT); ?></a>
+                    <?php endif; ?>
+                <?php if (!$this->is_pro()): ?>
+                    <span class="custom-control-label"></span>
+                    <a class="upgrade-link" target="_blank" href="<?php echo esc_url($this->getUpgradeMenuItemUrl()); ?>"><?php esc_attr_e('Upgrade to Pro', CHT_OPT); ?></a>
                 </div>
-                <?php else: ?>
-            </label>
+            <?php else: ?>
+                </label>
             <?php endif; ?>
 
 
@@ -404,55 +386,56 @@
                 }(jQuery));
             </script>
         </div>
+    </div>
 
-        <div class="form-horizontal__item">
-            <label class="form-horizontal__item-label">Font Family:</label>
-            <div>
-                <?php
-                $font = get_option('cht_widget_font');
-                $font = empty($font)?"":$font;
-                ?>
-                <select name="cht_widget_font" class="form-fonts">
-                    <option value="">Select font family</option>
-                    <?php $group = '';
-                    foreach ($fonts as $key => $value):
-                        if ($value != $group) {
-                            echo '<optgroup label="' . $value . '">';
-                            $group = $value;
-                        }
-                        ?>
-                        <option value="<?php echo $key; ?>" <?php selected($font, $key); ?>><?php echo $key; ?></option>
-                    <?php endforeach; ?>
-                </select>
-            </div>
+    <div class="form-horizontal__item">
+        <label class="form-horizontal__item-label">Font Family:</label>
+        <div>
+            <?php
+            $font = get_option('cht_widget_font'.$this->widget_index);
+            $font = empty($font)?"":$font;
+            ?>
+            <select name="cht_widget_font" class="form-fonts">
+                <option value="">Select font family</option>
+                <?php $group = '';
+                foreach ($fonts as $key => $value):
+                    if ($value != $group) {
+                        echo '<optgroup label="' . $value . '">';
+                        $group = $value;
+                    }
+                    ?>
+                    <option value="<?php echo $key; ?>" <?php selected($font, $key); ?>><?php echo $key; ?></option>
+                <?php endforeach; ?>
+            </select>
         </div>
+    </div>
 
-        <div class="form-horizontal__item">
-            <label class="form-horizontal__item-label">Widget size:</label>
-            <div>
-                <?php
-                $cht_widget_size = get_option("cht_widget_size");
-                $cht_widget_size = ($cht_widget_size)?$cht_widget_size: 54 ;
-                ?>
-                <input type="number" min="24" max="100" name="cht_widget_size" class="widget-size__input" data-gramm_editor="false" value="<?php esc_attr_e($cht_widget_size) ?>" />
-                <span class="custom-control-label">
-                    px
-                </span>
-            </div>
+    <div class="form-horizontal__item">
+        <label class="form-horizontal__item-label">Widget size:</label>
+        <div>
+            <?php
+            $size = get_option('cht_widget_size'.$this->widget_index);
+            $size = empty($size)?54:$size;
+            ?>
+            <input type="number" min="24" max="100" name="cht_widget_size" class="widget-size__input" data-gramm_editor="false" value="<?php echo esc_attr($size); ?>" />
+            <span class="custom-control-label">px</span>
         </div>
+    </div>
 
     <div class="form-horizontal__item flex-center">
+        <input type="hidden" name="cht_google_analytics" value="0" >
         <label class="form-horizontal__item-label"><?php esc_attr_e('Google Analytics', CHT_OPT);?>:</label>
         <div>
             <label class="switch">
                 <?php
-                $checked = get_option('cht_google_analytics');
+                $checked = get_option('cht_google_analytics'.$this->widget_index);
                 ?>
                 <span class="switch__label"><?php esc_attr_e('Off', CHT_OPT);?></span>
-                <input disabled data-gramm_editor="false" type="checkbox" name="cht_google_analytics" value="1" <?php echo (!empty($checked)) ? 'checked' : ''; ?>>
+
+                <input data-gramm_editor="false" type="checkbox" name="cht_google_analytics" value="1" <?php checked($checked, 1) ?> <?php esc_attr_e($disabled) ?> >
                 <span class="switch__styled"></span>
-                <span class="switch__label"><?php esc_attr_e('On', CHT_OPT);?></span>&nbsp;&nbsp;
-                <a target="_blank" href="<?php echo esc_url($this->getUpgradeMenuItemUrl());?>">(<?php esc_attr_e('upgrade to pro', CHT_OPT);?>)</a>
+                <span class="switch__label"><?php esc_attr_e('On', CHT_OPT);?></span>
+                <?php if (!$this->is_pro()): ?><a target="_blank" href="<?php echo esc_url($this->getUpgradeMenuItemUrl()); ?>">(<?php esc_attr_e('Upgrade to Pro', CHT_OPT); ?>)</a><?php endif ?>
             </label>
         </div>
     </div>
@@ -465,11 +448,18 @@
             <label class="form-horizontal__item-label">Credit:</label>
             <div>
                 <label class="custom-control custom-checkbox free-custom-checkbox">
-                    <input type="checkbox" class="custom-control-input" disabled data-gramm_editor="false" >
-                    <span class="custom-control-label"><?php esc_attr_e('Remove "Get widget" link', CHT_OPT);?></span>
+                    <input type="checkbox" class="custom-control-input" disabled data-gramm_editor="false" />
+                    <span class="custom-control-label"><?php esc_attr_e('Remove "Get widget" link', CHT_OPT); ?></span>
                 </label>
-                <a target="_blank" href="<?php echo esc_url($this->getUpgradeMenuItemUrl());?>">(<?php esc_attr_e('upgrade to pro', CHT_OPT);?>)</a>
+                <a target="_blank" href="<?php echo esc_url($this->getUpgradeMenuItemUrl()); ?>">(<?php esc_attr_e('Upgrade to Pro', CHT_OPT); ?>)</a>
             </div>
         <?php endif; ?>
     </div>
+    <input type="hidden" id="chaty_site_url" value="<?php echo site_url("/") ?>" >
+    <?php $request_data = filter_input_array(INPUT_GET); ?>
+    <?php if(isset($request_data['page']) && $request_data['page'] == "chaty-widget-settings") { ?>
+        <input type="hidden" name="widget" value="new-widget" >
+    <?php } else if(isset($request_data['widget']) && !empty($request_data['widget']) && is_numeric($request_data['widget']) && $request_data['widget'] > 0) { ?>
+        <input type="hidden" name="widget" value="<?php esc_attr_e($request_data['widget']) ?>" >
+    <?php } ?>
 </section>

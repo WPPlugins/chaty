@@ -4,6 +4,7 @@
     </h1>
 
     <div class="form-horizontal">
+        <input type="hidden" name="cht_active" value="0"  >
         <div class="form-horizontal__item flex-center">
             <label class="form-horizontal__item-label"><?php esc_attr_e('Active', CHT_OPT);?>:</label>
             <div>

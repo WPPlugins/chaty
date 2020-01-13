@@ -1726,6 +1726,9 @@ input:checked + .chaty-slider:before {
 .main .form-horizontal__item.hide-show-button.active {
     display: flex;
 }
+.custom-chaty-image {
+    display: none;
+}
 .chaty-channels .social-item-box .custom-chaty-image {
     display: none;
 }
@@ -4307,4 +4310,7 @@ span.default-chaty-icon.has-fa-icon svg {
 .preview.mobiel-view .page .chaty-widget .social-item-box {
     height: 24px;
     margin: 0 0 4px 0;
+}
+label.custom-control.custom-radio:before {
+    display: none;
 }

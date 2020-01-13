@@ -1,6 +1,93 @@
 body.hide-cht-widget .chaty-widget.one_widget .chaty-widget-i:not(.no-tooltip):before {
     display: none
 }
+.facebook .chaty-widget-i-title {
+    padding: 0 !important;
+}
+.widget-img img {
+    max-height: 100%;
+    max-width: 100%;
+    height: auto;
+    margin: 0 auto;
+}
+/*.chaty-widget .chaty-widget-i svg, .chaty-widget .chaty-widget-i .wrap-svg {
+    border-radius: 50%;
+}*/
+.widget-img {
+    text-align: center;
+}
+.widget-img img {
+    object-fit: cover
+}
+.chaty-widget .chaty-widget-i.facebook.active.before .chaty-widget-i-title.fb-title {
+    display: none !important;
+}
+.wechat-box img {
+    object-fit: cover;
+    max-width: 220px;
+    height: auto;
+    width: 100%;
+}
+.wechat-box-head svg {
+    cursor: pointer;
+    width: 30px;
+    height: 30px;
+}
+.wechat-box-head SVG {
+    cursor: pointer;
+    width: 30PX;
+    height: 30px;
+    fill: #fff;
+    font-weight: bold;
+}
+.wechat-box-head {
+    width: 100%;
+    display: inline-block;
+    vertical-align: bottom;
+    color: #fff;
+    padding: 0 0 0 10px;
+    line-height: 34px;
+    background: #34a700;
+    height: 34px;
+}
+.wechat-box {
+    display: inline-block;
+    vertical-align: bottom;
+    position: relative;
+    padding: 10px
+}
+.wechat-qr-code {
+    display: inline-block;
+    vertical-align: bottom;
+    background: #fff;
+    border-radius: 5px;
+    -webkit-box-shadow: 0px 0px 5px 0px rgba(204, 204, 204, 1);
+    -moz-box-shadow: 0px 0px 5px 0px rgba(204, 204, 204, 1);
+    box-shadow: 0px 0px 5px 0px rgba(204, 204, 204, 1);
+    -webkit-border-radius: 5px;
+    -moz-border-radius: 5px;
+    border-radius: 5px;
+    max-width: 250px;
+    height: auto;
+    overflow: hidden;
+    position: fixed;
+    bottom: 30px;
+    left: 100px;
+    padding: 0px;
+    z-index: 100001;
+}
+.chaty-social-img {
+    display: block;
+    -webkit-border-radius: 50%;
+    -moz-border-radius: 50%;
+    border-radius: 50%;
+}
+.chaty-social-img img {
+    object-fit: cover;
+    -webkit-border-radius: 50%;
+    -moz-border-radius: 50%;
+    border-radius: 50%;
+}
 .widget-img {
     display: flex;
     align-items: center;
@@ -9,13 +96,10 @@ body.hide-cht-widget .chaty-widget.one_widget .chaty-widget-i:not(.no-tooltip):b
     border-radius: 100%;
 }
 .get {
-    opacity: 0;
+    opacity: 1;
 }
 .chaty-widget-show .get {
     opacity: 1;
-}
-.none-widget-show .get {
-    opacity: 0;
 }
 .get a {
     color: #222 !important;
@@ -24,13 +108,11 @@ body.hide-cht-widget .chaty-widget.one_widget .chaty-widget-i:not(.no-tooltip):b
 body .one_widget .bofore_del:before {
     opacity: 0 !important;
     display: none;
-)
 }
-
 /*.one_widget .chaty-widget-i.i-trigger-open:before {
     display: none;
-}*/
-/*.one_widget.chaty-widget .chaty-widget-i {
+}
+.one_widget.chaty-widget .chaty-widget-i {
 }*/
 .one_widget.chaty-widget:not(.chaty-widget-is-right) .chaty-widget-i:not(.no-tooltip) .chaty-widget-i-title {
     font-size: 17px;
@@ -134,7 +216,6 @@ body .one_widget .bofore_del:before {
     left: auto;
     transform: translate(calc(100% + 13px), -50%);
 }
-
 .chaty-widget-is-right.chaty-widget.one_widget .chaty-widget-i:not(.no-tooltip):before {
     left: auto;
     right: -18px;
@@ -180,9 +261,6 @@ body .chaty-widget-i-title.true {
     align-items: center;
     justify-content: space-between;
 }
-.facebook .chaty-widget-i-title {
-    padding: 0 !important
-}
 body .chaty-widget-i .facebook_header p {
     font-family: Lato, Helvetica, Arial, sans-serif;
     font-size: 13px;
@@ -225,6 +303,7 @@ body .chaty-widget-i .facebook_header p {
 }
 .chaty-widget .chaty-widget-is {
     display: flex;
+    z-index: 1111;
     flex-wrap: wrap;
     overflow: hidden;
     height: 0;
@@ -277,6 +356,7 @@ body .chaty-widget-i .facebook_header p {
 .chaty-widget .chaty-widget-is .chaty-widget-i {
 }
 .chaty-widget .i-trigger {
+    cursor: pointer;
     position: relative;
 }
 .chaty-widget .i-trigger .i-trigger-open, .chaty-widget .i-trigger .i-trigger-close {
@@ -367,7 +447,7 @@ body .chaty-widget-i .facebook_header p {
     width: 54px;
     height: 54px;
     position: relative;
-    margin: 4px
+    margin: 4px;
 }
 .chaty-widget .chaty-widget-i svg, .chaty-widget .chaty-widget-i .wrap-svg {
     cursor: pointer;
@@ -375,6 +455,7 @@ body .chaty-widget-i .facebook_header p {
     height: 100%;
     display: block;
     position: relative;
+    box-shadow: 0px 3px 6px rgba(0, 0, 0, 0.25);
     box-shadow: 0px 3px 6px rgba(0, 0, 0, 0.25);
     border-radius: 50%;
     -wekit-border-radius: 50%;
@@ -384,7 +465,7 @@ body .i-trigger-open .chaty-widget-i-title {
     padding: 5px 16px 5px 17px !important;
 }
 .chaty-widget:not(.chaty-widget-is-right) .i-trigger-open:before {
-    left: -17px !important
+    left: -18px !important
 }
 .chaty-widget:not(.chaty-widget-is-right) .i-trigger-open:before {
 }
@@ -460,7 +541,7 @@ body .one_widget .i-trigger-open .chaty-widget-i-title.face_title {
     border-width: 5px 10px 5px 0;
     border-color: transparent #fff transparent transparent
 }
-.chaty-widget.chaty-widget-is-right .chaty-widget-i.facebook.active .chaty-widget-i-title {
+.chaty-widget.chaty-widget-is-right .chaty-widget-i.facebook.active .chaty-widget-i-title.face_title {
     position: fixed;
     transform: initial !important;
     right: auto;
@@ -626,15 +707,10 @@ body .one_widget .i-trigger-open .chaty-widget-i-title.face_title {
     bottom: 0 !important;
     top: auto !important;
 }
-
 .chaty-widget.hide-tooltip-arrow .chaty-widget-i:before {
     display: none !important;
 }
 body .no-tooltip .chaty-widget-i-title.true {
-    display: none;
-}
-.chaty-widget.hide-cta-arrow .chaty-widget-i:after, .chaty-widget.hide-cta-arrow .chaty-widget-i:before {
-    content: "";
     display: none;
 }
 .chaty-widget-i.hide-chaty-arrow:before {
@@ -651,5 +727,5 @@ body .no-tooltip .chaty-widget-i-title.true {
     -webkit-border-radius: 50%;
     text-align: center;
     color: #ffffff;
-    box-shadow: 0px 3px 6px rgba(0, 0, 0, 0.25);
+    /*box-shadow: 0px 3px 6px rgba(0, 0, 0, 0.25);*/
 }

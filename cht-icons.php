@@ -7,7 +7,7 @@
   Author URI: https://premio.io/downloads/chaty/
   Text Domain: chaty
   Domain Path: /languages
-  Version: 2.4.6
+  Version: 2.4.7
   License: GPL2
 */
 
@@ -17,7 +17,9 @@ if (!defined('ABSPATH')) {
 
 
 define('CHT_FILE', __FILE__); // this file
-define('CHT_OPT', 'chaty');
+if(!defined('CHT_OPT')) {
+    define('CHT_OPT', 'chaty');
+}
 define('CHT_DIR', dirname(CHT_FILE)); // our directory
 define('CHT_ADMIN_INC', CHT_DIR . '/admin');
 define('CHT_FRONT_INC', CHT_DIR . '/frontend');
@@ -25,7 +27,7 @@ define('CHT_INC', CHT_DIR . '/includes');
 define('CHT_PRO_URL', admin_url("admin.php?page=chaty-app-upgrade"));
 define('CHT_PLUGIN_URL', plugin_dir_url(__FILE__));
 define('CHT_PLUGIN_BASE', plugin_basename(CHT_FILE));
-define('CHT_VERSION', "2.4.6");
+define('CHT_VERSION', "2.4.7");
 
 if (!function_exists('wp_doing_ajax')) {
     function wp_doing_ajax()
@@ -106,10 +108,8 @@ if(is_admin()) {
 }
 
 require_once CHT_INC . '/class-cht-icons.php';
-require_once CHT_FRONT_INC . '/class-frontend.php';
-
+require_once CHT_INC . '/class-frontend.php';
 require_once CHT_INC . '/class-affiliate.php';
-
 
 
 add_action('activated_plugin', 'cht_activation_redirect');

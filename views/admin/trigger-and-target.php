@@ -111,7 +111,7 @@ $days = array(
                         <div class="chaty-date-time-option last" data-index="__count__">
                             <div class="date-time-content">
                                 <div class="day-select">
-                                    <select class="cht-required" id="url_shown_on___count___option">
+                                    <select class="cht-free-required" id="url_shown_on___count___option">
                                         <?php foreach ($days as $key=>$value) { ?>
                                             <option value="<?php echo esc_attr($key) ?>"><?php echo esc_attr($value) ?></option>
                                         <?php } ?>
@@ -121,19 +121,19 @@ $days = array(
                                     From
                                 </div>
                                 <div class="day-time">
-                                    <input type="text" class="cht-required time-picker" value=""  id="start_time___count__" />
+                                    <input type="text" class="cht-free-required time-picker" value=""  id="start_time___count__" />
                                 </div>
                                 <div class="day-label">
                                     To
                                 </div>
                                 <div class="day-time">
-                                    <input type="text" class="cht-required time-picker" value="" id="end_time___count__" />
+                                    <input type="text" class="cht-free-required time-picker" value="" id="end_time___count__" />
                                 </div>
                                 <div class="day-label">
                                     <span class="gmt-data">GMT</span>
                                 </div>
                                 <div class="day-time">
-                                    <select class="cht-required gmt-data" id="url_shown_on___count___option">
+                                    <select class="cht-free-required gmt-data" id="url_shown_on___count___option">
                                         <?php for($i=12; $i>=-12;$i--) { ?>
                                             <option <?php selected($i, 0) ?> value="<?php echo esc_attr($i) ?>"><?php echo esc_attr($i>0?"+":"").esc_attr($i) ?></option>
                                         <?php } ?>
@@ -170,13 +170,13 @@ $days = array(
                     <div class="chaty-page-option">
                         <div class="url-content">
                             <div class="url-select">
-                                <select class="cht-required" id="url_shown_on___count___option">
+                                <select class="cht-free-required" id="url_shown_on___count___option">
                                     <option value="show_on">Show on</option>
                                     <option value="not_show_on">Don't show on</option>
                                 </select>
                             </div>
                             <div class="url-option">
-                                <select class="url-options cht-required" id="url_rules___count___option">
+                                <select class="url-options cht-free-required" id="url_rules___count___option">
                                     <option selected="selected" disabled value="">Select Rule</option>
                                 </select>
                             </div>
@@ -184,7 +184,7 @@ $days = array(
                                 <span class='chaty-url'><?php echo esc_url(site_url("/")); ?></span>
                             </div>
                             <div class="url-values">
-                                <input type="text" class="cht-required" value="" id="url_rules___count___value" />
+                                <input type="text" class="cht-free-required" value="" id="url_rules___count___value" />
                             </div>
                             <div class="url-buttons">
                                 <a class="remove-chaty" href="javascript:;">
