@@ -37,14 +37,14 @@
                                 <div class="rpt_feature rpt_feature_0-8"><a href="javascript:void(0)" class="rpt_tooltip">No "Get Chaty" credit</a></div>
                                 <div class="rpt_feature rpt_feature_0-7"><a href="javascript:void(0)" class="rpt_tooltip"><span class="intool"><b></b>QR code for WeChat, customizable WhatsApp message, customizable email subject, and remove the credit link</span>And more<span class="rpt_tooltip_plus" style="color:#5500ff !important;"> +</span></a></div>
 
-                                <?php $pro_url = "https://go.premio.io/?edd_action=add_to_cart&download_id=185&edd_options[price_id]=" ?>
+                                <?php $pro_url = "https://go.premio.io/checkout/?edd_action=add_to_cart&download_id=185&edd_options[price_id]=" ?>
                                 <div class="rpt_feature rpt_feature_0-9">
                                     <select data-key="0" class="multiple-options">
                                         <option data-header="Renewals for 25% off" data-price="25" value="<?php echo esc_url($pro_url."1") ?>">
                                             <?php esc_html_e("Updates & support for 1 year") ?>
                                         </option>
-                                        <option data-header="For 3 years" data-price="49" value="<?php echo esc_url($pro_url."4") ?>">
-                                            <?php esc_html_e("Updates & support for 3 years") ?>
+                                        <option data-header="For 2 years" data-price="39" value="<?php echo esc_url($pro_url."13") ?>">
+                                            <?php esc_html_e("Updates & support for 2 years") ?>
                                         </option>
                                         <option data-header="For lifetime" data-price="79" value="<?php echo esc_url($pro_url."5") ?>">
                                             <?php esc_html_e("Updates & support for lifetime") ?>
@@ -53,12 +53,12 @@
                                 </div>
                             </div>
                             <div style="clear:both;"></div>
-                            <a target="_blank" href="https://go.premio.io/?edd_action=add_to_cart&amp;download_id=185&amp;edd_options[price_id]=1" style="background:#9679d3" class="rpt_foot rpt_foot_0">
+                            <a target="_blank" href="https://go.premio.io/checkout/?edd_action=add_to_cart&amp;download_id=185&amp;edd_options[price_id]=1" style="background:#9679d3" class="rpt_foot rpt_foot_0">
                                 <?php _e('Buy now', CHT_OPT); ?>
                             </a>
                         </div>
                         <div class="rpt_plan  rpt_plan_1 rpt_recommended_plan">
-                            <div style="text-align:left;" class="rpt_title rpt_title_1">Plus<img class="rpt_recommended" src="<?php echo CHT_PLUGIN_URL ?>assets/images/rpt_recommended.png" style="top: 27px;"></div>
+                            <div style="text-align:left;" class="rpt_title rpt_title_1">Plus<img class="rpt_recommended" src="<?php echo CHT_PLUGIN_URL ?>admin/assets/images/rpt_recommended.png" style="top: 27px;"></div>
                             <div class="rpt_head rpt_head_1">
                                 <div class="rpt_description rpt_description_1 title-text">
                                     <?php _e('For businesses with multiple websites', CHT_OPT); ?>
@@ -83,11 +83,11 @@
                                 <div class="rpt_feature rpt_feature_0-7"><a href="javascript:void(0)" class="rpt_tooltip"><span class="intool"><b></b>QR code for WeChat, customizable WhatsApp message, customizable email subject, and remove the credit link</span>And more<span class="rpt_tooltip_plus" style="color:#5500ff !important;"> +</span></a></div>
                                 <div class="rpt_feature rpt_feature_0-9">
                                     <select data-key="0" class="multiple-options">
-                                        <option data-header="Renewals for 25% off" data-price="49" value="<?php echo esc_url($pro_url."2") ?>">
+                                        <option data-header="Renewals for 25% off" data-price="59" value="<?php echo esc_url($pro_url."2") ?>">
                                             <?php esc_html_e("Updates & support for 1 year") ?>
                                         </option>
-                                        <option data-header="For 3 years" data-price="99" value="<?php echo esc_url($pro_url."6") ?>">
-                                            <?php esc_html_e("Updates & support for 3 years") ?>
+                                        <option data-header="For 2 years" data-price="89" value="<?php echo esc_url($pro_url."14") ?>">
+                                            <?php esc_html_e("Updates & support for 2 years") ?>
                                         </option>
                                         <option data-header="For lifetime" data-price="149" value="<?php echo esc_url($pro_url."7") ?>">
                                             <?php esc_html_e("Updates & support for lifetime") ?>
@@ -96,7 +96,7 @@
                                 </div>
                             </div>
                             <div style="clear:both;"></div>
-                            <a target="_blank" href="https://go.premio.io/?edd_action=add_to_cart&amp;download_id=185&amp;edd_options[price_id]=2" style="background:#9679d3" class="rpt_foot rpt_foot_1">
+                            <a target="_blank" href="https://go.premio.io/checkout/?edd_action=add_to_cart&amp;download_id=185&amp;edd_options[price_id]=2" style="background:#9679d3" class="rpt_foot rpt_foot_1">
                                 <?php _e('Buy now', CHT_OPT); ?>
                             </a>
                         </div>
@@ -131,8 +131,8 @@
                                         <option data-header="Renewals for 25% off" data-price="99" value="<?php echo esc_url($pro_url."10") ?>">
                                             <?php esc_html_e("Updates & support for 1 year") ?>
                                         </option>
-                                        <option data-header="For 3 years" data-price="179" value="<?php echo esc_url($pro_url."11") ?>">
-                                            <?php esc_html_e("Updates & support for 3 years") ?>
+                                        <option data-header="For 2 years" data-price="149" value="<?php echo esc_url($pro_url."15") ?>">
+                                            <?php esc_html_e("Updates & support for 2 years") ?>
                                         </option>
                                         <option data-header="For lifetime" data-price="249" value="<?php echo esc_url($pro_url."12") ?>">
                                             <?php esc_html_e("Updates & support for lifetime") ?>
@@ -141,7 +141,7 @@
                                 </div>
                             </div>
                             <div style="clear:both;"></div>
-                            <a target="_blank" href="https://go.premio.io/?edd_action=add_to_cart&amp;download_id=185&amp;edd_options[price_id]=10" style="background:#9679d3" class="rpt_foot rpt_foot_2">
+                            <a target="_blank" href="https://go.premio.io/checkout/?edd_action=add_to_cart&amp;download_id=185&amp;edd_options[price_id]=10" style="background:#9679d3" class="rpt_foot rpt_foot_2">
                                 <?php _e('Buy now', CHT_OPT); ?>
                             </a>
                         </div>
@@ -158,7 +158,7 @@
                         </p>
                     </form>
                     <div class="payments">
-                        <img src="<?php echo CHT_PLUGIN_URL ?>assets/images/payment.png" alt="Payment" class="payment-img" />
+                        <img src="<?php echo CHT_PLUGIN_URL ?>admin/assets/images/payment.png" alt="Payment" class="payment-img" />
                     </div>
                 </div>
 
