@@ -55,13 +55,15 @@ class CHT_Admin_Base
 
         /* load language files */
         add_action( 'plugins_loaded', array( $this, 'chaty_text' ) );
+
+        add_action("wp_ajax_update_popup_status", array($this, 'update_popup_status'));
     }
 
     public function plugin_action_links($links)
     {
         $links['need_help'] = '<a target="_blank" href="https://premio.io/help/chaty/?utm_source=pluginspage" >'.__( 'Need help?', CHT_OPT ).'</a>';
         $links['go_pro'] = '<a href="' . CHT_PRO_URL . '" class="chaty-plugins-gopro">' . esc_attr__('Upgrade', CHT_OPT) . '</a>';
-        wp_register_style('chaty-admin-custom-style', CHT_PLUGIN_URL . '/assets/css/admin-cht-style.css');
+        wp_register_style('chaty-admin-custom-style', CHT_PLUGIN_URL . '/assets/css/admin-cht-style.min.css');
         wp_enqueue_style('chaty-admin-custom-style');
 
         return $links;
@@ -206,7 +208,8 @@ class CHT_Admin_Base
         );
         wp_enqueue_style('google_fonts', add_query_arg($query_args, "//fonts.googleapis.com/css"), array(), null);
         wp_enqueue_style($this->plugin_slug . 'spectrum', plugins_url('../admin/assets/css/spectrum.min.css', __FILE__), array(), CHT_VERSION);
-        wp_enqueue_style($this->plugin_slug, plugins_url('../admin/assets/css/cht-style.css', __FILE__), array(), CHT_VERSION);
+        /* WP change this */
+        wp_enqueue_style($this->plugin_slug, plugins_url('../admin/assets/css/cht-style.min.css', __FILE__), array(), CHT_VERSION);
     }
 
     /* admin js files */
@@ -218,8 +221,9 @@ class CHT_Admin_Base
             wp_enqueue_script($this->plugin_slug . 'fileinput', plugins_url('../admin/assets/js/fileinput.min.js', __FILE__), array('jquery'), CHT_VERSION);
             wp_enqueue_script($this->plugin_slug . 'spectrum', plugins_url('../admin/assets/js/spectrum.min.js', __FILE__), array('jquery'), CHT_VERSION);
             wp_enqueue_script($this->plugin_slug . 'pop', plugins_url('../admin/assets/js/popper.min.js', __FILE__), array('jquery'), CHT_VERSION);
+            wp_enqueue_script($this->plugin_slug . 'stick', plugins_url('../admin/assets/js/jquery.sticky.min.js', __FILE__), array('jquery'), CHT_VERSION);
+            /* WP change this */
             wp_enqueue_script($this->plugin_slug, plugins_url('../admin/assets/js/cht-scripts.min.js', __FILE__), array('jquery', 'wp-color-picker', 'jquery-ui-draggable', 'jquery-ui-droppable', 'jquery-ui-sortable'), CHT_VERSION);
-            wp_enqueue_script($this->plugin_slug . 'stick', plugins_url('../admin/assets/js/jquery.sticky.js', __FILE__), array('jquery'), CHT_VERSION);
             wp_localize_script($this->plugin_slug . 'stick', 'cht_nonce_ajax',
                 array(
                     'cht_nonce' => wp_create_nonce('cht_nonce_ajax')
@@ -295,6 +299,10 @@ class CHT_Admin_Base
             $channel_class = "";
             $fonts = self::get_font_list();
             include_once CHT_DIR . '/views/admin/admin.php';
+            $popup_status = get_option("chaty_intro_popup");
+            if($popup_status == "show") {
+                include_once CHT_DIR . '/views/admin/chaty-popup.php';
+            }
         }
     }
 
@@ -1484,6 +1492,14 @@ class CHT_Admin_Base
                 curl_close($handle);
             }
         }
+    }
+
+    public function update_popup_status() {
+        if(!empty($_REQUEST['nonce']) && wp_verify_nonce($_REQUEST['nonce'], 'chaty_update_popup_status')) {
+            update_option("chaty_intro_popup", "hide");
+        }
+        echo esc_attr("1");
+        die;
     }
 
     public function wcp_admin_send_message_to_owner()

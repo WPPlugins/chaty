@@ -115,7 +115,7 @@ class CHT_Frontend extends CHT_Admin_Base
                         </div>
                         <!-- Social Media input  -->
                         <div class="channels__input-box">
-                            <input type="text" class="channels__input" name="cht_social_<?php echo esc_attr($social['slug']); ?>[value]" value="<?php esc_attr_e($value['value']); ?>" data-gramm_editor="false" id="<?php echo esc_attr($social['slug']); ?>" />
+                            <input placeholder="<?php esc_attr_e($social['example']); ?>" type="text" class="channels__input" name="cht_social_<?php echo esc_attr($social['slug']); ?>[value]" value="<?php esc_attr_e($value['value']); ?>" data-gramm_editor="false" id="<?php echo esc_attr($social['slug']); ?>" />
                         </div>
                         <?php
                         $channel_id = $this->del_space($social['slug']);
@@ -143,7 +143,11 @@ class CHT_Frontend extends CHT_Admin_Base
 
                         <!-- example for social media -->
                         <div class="input-example">
-                            <?php esc_attr_e('For example', CHT_OPT); ?>: <?php echo esc_attr($social['example']); ?>
+                            <?php esc_attr_e('For example', CHT_OPT); ?>:
+                            <?php if($social['slug'] == "Poptin") { ?>
+                                <br/>
+                            <?php } ?>
+                            <?php esc_attr_e($social['example']); ?>
                         </div>
 
                         <!-- checking for extra help message for social media -->
@@ -369,7 +373,7 @@ class CHT_Frontend extends CHT_Admin_Base
                     <!-- advance setting fields: end -->
 
                     <!-- remove social media setting button: start -->
-                    <button class="btn-cancel" data-social="<?php echo esc_attr($social['slug']); ?>">
+                    <button type="button" class="btn-cancel" data-social="<?php echo esc_attr($social['slug']); ?>">
                         <svg width="14" height="13" viewBox="0 0 14 13" fill="none"
                              xmlns="http://www.w3.org/2000/svg">
                             <rect width="15.6301" height="2.24494" rx="1.12247" transform="translate(2.26764 0.0615997) rotate(45)" fill="white"/>

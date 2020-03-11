@@ -1,3 +1,4 @@
+
 <div class="preview-section-chaty  wrap">
     <svg class="read-only" aria-hidden="true" width="39" height="39" viewBox="0 0 39 39" fill="none" xmlns="http://www.w3.org/2000/svg">
         <defs>
@@ -177,6 +178,7 @@
     $social_app = trim($social_app, ",");
     $social_app = explode(",", $social_app);
     $social_app = array_unique($social_app);
+    $imageUrl = plugin_dir_url("")."chaty/admin/assets/images/chaty-default.png";
     ?>
     <input type="hidden" id="default_image" value="<?php echo esc_url($imageUrl)  ?>" />
     <div class="channels-icons">
@@ -306,7 +308,7 @@
 
                                 <!-- Social Media input  -->
                                 <div class="channels__input-box">
-                                    <input type="text" class="channels__input" name="cht_social_<?php echo esc_attr($social['slug']); ?>[value]" value="<?php esc_attr_e(wp_unslash($value['value'])); ?>" data-gramm_editor="false" id="<?php echo esc_attr($social['slug']); ?>" />
+                                    <input type="text" class="channels__input" placeholder="<?php esc_attr_e($social['example']); ?>" name="cht_social_<?php echo esc_attr($social['slug']); ?>[value]" value="<?php esc_attr_e(wp_unslash($value['value'])); ?>" data-gramm_editor="false" id="<?php echo esc_attr($social['slug']); ?>" />
                                 </div>
                                 <div>
                                     <?php
@@ -335,7 +337,11 @@
 
                                 <!-- example for social media -->
                                 <div class="input-example">
-                                    <?php esc_attr_e('For example', CHT_OPT); ?>: <?php esc_attr_e($social['example']); ?>
+                                    <?php esc_attr_e('For example', CHT_OPT); ?>:
+                                    <?php if($social['slug'] == "Poptin") { ?>
+                                        <br/>
+                                    <?php } ?>
+                                    <?php esc_attr_e($social['example']); ?>
                                 </div>
 
                                 <!-- checking for extra help message for social media -->
@@ -570,7 +576,7 @@
 
 
                             <!-- remove social media setting button: start -->
-                            <button class="btn-cancel" data-social="<?php echo esc_attr($social['slug']); ?>">
+                            <button type="button" class="btn-cancel" data-social="<?php echo esc_attr($social['slug']); ?>">
                                 <svg width="14" height="13" viewBox="0 0 14 13" fill="none" xmlns="http://www.w3.org/2000/svg">
                                     <rect width="15.6301" height="2.24494" rx="1.12247" transform="translate(2.26764 0.0615997) rotate(45)" fill="white"/>
                                     <rect width="15.6301" height="2.24494" rx="1.12247" transform="translate(13.3198 1.649) rotate(135)" fill="white"/>
@@ -614,7 +620,7 @@
                             <?php esc_attr_e('On hover Close button text', CHT_OPT); ?>
                         </div>
                     </div>
-                    <button class="btn-cancel close-btn-set" data-social="<?php echo esc_attr($social['slug']); ?>">
+                    <button type="button" class="btn-cancel close-btn-set" data-social="<?php echo esc_attr($social['slug']); ?>">
                         <svg width="14" height="13" viewBox="0 0 14 13" fill="none"
                              xmlns="http://www.w3.org/2000/svg">
                             <rect width="15.6301" height="2.24494" rx="1.12247" transform="translate(2.26764 0.0615997) rotate(45)" fill="white"/>

@@ -181,8 +181,9 @@ if($len >= 1 && !empty($settings['social'])) {
     if(!empty($font_family)) {
         wp_enqueue_style( 'custom-google-fonts', 'https://fonts.googleapis.com/css?family='.urlencode($font_family), false, false );
     }
-    wp_enqueue_style( 'chaty-front-css', CHT_PLUGIN_URL."css/chaty-front.css", array(), CHT_VERSION);
-    wp_enqueue_script( "chaty-front-end", CHT_PLUGIN_URL."js/cht-front-script.js", array( 'jquery' ), rand());
+    /* WP change this */
+    wp_enqueue_style( 'chaty-front-css', CHT_PLUGIN_URL."css/chaty-front.min.css", array(), CHT_VERSION);
+    wp_enqueue_script( "chaty-front-end", CHT_PLUGIN_URL."js/cht-front-script.min.js", array( 'jquery' ), rand());
     wp_localize_script('chaty-front-end', 'chaty_settings',  $data);
 }
 ?>
