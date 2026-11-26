@@ -1,3 +1,15 @@
+<?php
+/**
+ * Chaty Deactivate Form
+ *
+ * @author  : Premio <contact@premio.io>
+ * @license : GPL2
+ * */
+
+if (defined('ABSPATH') === false) {
+    exit;
+}
+?>
 <style>
     .chaty-hidden {
         overflow: hidden;
@@ -105,34 +117,38 @@
         width: 100%;
         margin: 0 0 15px 0;
     }
+    .chaty-serveypanel .form-control input {
+        width: 100%;
+        margin: 0 0 15px 0;
+    }
 </style>
 <!-- modal for plugin deactivation popup -->
 <div class="chaty-popup-overlay">
     <div class="chaty-serveypanel">
         <!-- form start -->
         <form action="#" method="post" id="chaty-deactivate-form">
-            <div class="chaty-popup-header">
-                <h2><?php esc_attr_e('Quick feedback about Chaty', CHT_PRO_OPT); ?> 🙏</h2>
+            <div class="chaty-popup-header font-medium">
+                <h2><?php esc_html_e('Quick feedback about Chaty', 'chaty'); ?> 🙏</h2>
             </div>
             <div class="chaty-popup-body">
-                <h3><?php esc_attr_e('Your feedback will help us improve the product, please tell us why did you decide to deactivate Chaty :)', CHT_PRO_OPT); ?></h3>
+                <h3><?php esc_html_e('Your feedback will help us improve the product, please tell us why did you decide to deactivate Chaty :)', 'chaty'); ?></h3>
                 <div class="form-control">
-                    <input type="email" value="<?php echo get_option( 'admin_email' ) ?>" placeholder="<?php echo _e("Email address", CHT_PRO_OPT) ?>" id="chaty-deactivation-email_id">
+                    <input type="email" value="<?php echo esc_attr(get_option('admin_email')) ?>" placeholder="<?php esc_html_e("Email address", 'chaty') ?>" id="chaty-deactivation-email_id">
                 </div>
                 <div class="form-control">
                     <label></label>
-                    <textarea placeholder="<?php esc_attr_e("Your comment", CHT_PRO_OPT) ?>" id="chaty-deactivation-comment"></textarea>
+                    <textarea placeholder="<?php esc_html_e("Your comment", 'chaty') ?>" id="chaty-deactivation-comment"></textarea>
                 </div>
             </div>
             <div class="chaty-popup-footer">
                 <label class="chaty-anonymous">
-                    <input type="checkbox"/><?php esc_attr_e('Anonymous feedback', CHT_PRO_OPT); ?>
+                    <input type="checkbox"/><?php esc_html_e('Anonymous feedback', 'chaty'); ?>
                 </label>
                 <input type="button" class="button button-secondary button-skip chaty-popup-skip-feedback" value="Skip &amp; Deactivate">
                 <div class="action-btns">
                     <span class="chaty-spinner"><img src="<?php echo esc_url(admin_url('/images/spinner.gif')); ?>" alt=""></span>
                     <input type="submit" class="button button-secondary button-deactivate chaty-popup-allow-deactivate" value="Submit &amp; Deactivate" disabled="disabled">
-                    <a href="#" class="button button-primary chaty-popup-button-close"><?php esc_attr_e('Cancel', CHT_PRO_OPT); ?></a>
+                    <a href="#" class="button button-primary chaty-popup-button-close"><?php esc_html_e('Cancel', 'chaty'); ?></a>
                 </div>
             </div>
         </form>
@@ -142,9 +158,9 @@
 <script>
     (function ($) {
         $(function () {
-            var pluginSlug = 'chaty-pro';
+            var chatyPluginSlug = 'chaty';
             // Code to fire when the DOM is ready.
-            $(document).on('click', 'tr[data-slug="' + pluginSlug + '"] .deactivate', function (e) {
+            $(document).on('click', 'tr[data-slug="' + chatyPluginSlug + '"] .deactivate', function (e) {
                 e.preventDefault();
                 $('.chaty-popup-overlay').addClass('chaty-active');
                 $('body').addClass('chaty-hidden');
@@ -152,7 +168,7 @@
             $(document).on('click', '.chaty-popup-button-close', function () {
                 close_popup();
             });
-            $(document).on('click', ".chaty-serveypanel,tr[data-slug='" + pluginSlug + "'] .deactivate", function (e) {
+            $(document).on('click', ".chaty-serveypanel,tr[data-slug='" + chatyPluginSlug + "'] .deactivate", function (e) {
                 e.stopPropagation();
             });
             $(document).click(function () {
@@ -193,7 +209,7 @@
                         action: 'chaty_plugin_deactivate',
                         reason: _reason,
                         email_id: email_id,
-                        nonce: '<?php esc_attr_e(wp_create_nonce("chaty_deactivate_nonce")) ?>'
+                        nonce: '<?php echo esc_attr(wp_create_nonce("chaty_deactivate_nonce")) ?>'
                     },
                     beforeSend: function () {
                         $(".chaty-spinner").show();
@@ -202,11 +218,11 @@
                 }).done(function () {
                     $(".chaty-spinner").hide();
                     $(".chaty-popup-allow-deactivate").removeAttr("disabled");
-                    window.location.href = $("tr[data-slug='" + pluginSlug + "'] .deactivate a").attr('href');
+                    window.location.href = $("tr[data-slug='" + chatyPluginSlug + "'] .deactivate a").attr('href');
                 });
             });
             $('.chaty-popup-skip-feedback').on('click', function (e) {
-                window.location.href = $("tr[data-slug='" + pluginSlug + "'] .deactivate a").attr('href');
+                window.location.href = $("tr[data-slug='" + chatyPluginSlug + "'] .deactivate a").attr('href');
             });
             function close_popup() {
                 $('.chaty-popup-overlay').removeClass('chaty-active');
